@@ -1,0 +1,39 @@
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { dirname } from 'node:path'
+import { buildHead, shouldNoindex } from './head.mjs'
+
+const { render, routes } = await import('../dist-server/entry-server.js')
+const template = await readFile('dist/index.html', 'utf8')
+const manifest = JSON.parse(await readFile('dist/.vite/manifest.json', 'utf8'))
+
+const pageSources = {
+  home: 'src/pages/HomePage.vue',
+  devplay: 'src/pages/DevPlayPage.vue',
+  notFound: 'src/pages/NotFoundPage.vue',
+}
+
+for (const route of routes) {
+  const { html, htmlLang, title, description } = await render(route)
+  const chunk = manifest[pageSources[route.page]]
+  if (!chunk) throw new Error(`Chunk ausente no manifest: ${pageSources[route.page]}`)
+
+  const head = buildHead({
+    title,
+    description,
+    noindex: shouldNoindex(route.page, process.env.CONTEXT),
+    styles: chunk.css,
+    preloads: [chunk.file],
+  })
+  const page = template
+    .replace('<html lang="pt-BR">', `<html lang="${htmlLang}">`)
+    .replace('<!--head-->', () => head)
+    .replace('<!--app-->', () => html)
+
+  const target = `dist/${route.file}`
+  await mkdir(dirname(target), { recursive: true })
+  await writeFile(target, page)
+  console.log(`pré-renderizada ${route.path} -> ${target}`)
+}
+
+await rm('dist/.vite', { recursive: true })
+await rm('dist-server', { recursive: true })
