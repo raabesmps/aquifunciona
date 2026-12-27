@@ -14,7 +14,13 @@ Raabe Sampaio's portfolio with two doors: a page for recruiters and a playable b
 | `/en/devplay` | EN | DevPlay |
 | anything else | PT or EN (`/en/*`) | 404 with a real 404 status |
 
-Pages are a skeleton for now; `[PLACEHOLDER]` marks content that is still missing.
+The content is real and shown as plain reading; the visual design, the cat and the book are still to come. `[PLACEHOLDER]` marks text that is still missing.
+
+## Content
+
+Every fact (profile, stack, projects, experience, education and certificates) lives in [`src/content/`](src/content), with both languages side by side. Interface labels live in [`src/i18n/`](src/i18n). A missing language breaks the typecheck.
+
+The résumé PDF (PT and EN) is generated at build time from that same content, into `dist/cv/`. No PDF is committed.
 
 ## Running it
 

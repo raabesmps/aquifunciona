@@ -1,23 +1,45 @@
 /**
- * Textos do esqueleto. Só há rótulos de interface; o conteúdo da Raabe
- * entra na issue #4. Onde falta texto dela, há um marcador [PLACEHOLDER].
+ * Rótulos de interface. O conteúdo (perfil, projetos, experiência etc.) fica em
+ * src/content. Onde falta texto da Raabe, há um marcador [PLACEHOLDER].
  */
 export const pt = {
   htmlLang: 'pt-BR',
   skipToContent: 'Pular para o conteúdo',
   languageSwitch: { label: 'Read in English', lang: 'en' },
+  sections: {
+    summary: 'Resumo',
+    stack: 'Stack',
+    projects: 'Projetos',
+    experience: 'Experiência',
+    education: 'Formação',
+    certificates: 'Certificados',
+    languages: 'Idiomas',
+    contact: 'Contato',
+  },
+  labels: {
+    mainStack: 'Stack principal',
+    downloadCv: 'Baixar currículo (PDF)',
+    email: 'E-mail',
+    moreProjects: 'Mais projetos',
+    challenge: 'Desafio',
+    solution: 'Solução',
+    result: 'Resultado',
+    now: 'Agora',
+    inProgress: 'em andamento',
+    live: 'Ver ao vivo',
+    code: 'Código',
+    devlog: 'Ler o devlog',
+    tech: 'Tecnologias',
+  },
   home: {
-    title: 'Raabe Sampaio',
-    description: '[PLACEHOLDER: descrição da página inicial]',
-    heading: 'Raabe Sampaio',
-    body: '[PLACEHOLDER: apresentação, nível, stack e contatos]',
+    title: 'Raabe Sampaio · Desenvolvedora Full Stack',
     devplayLink: 'Abrir o /devplay',
   },
   devplay: {
     title: 'DevPlay · Raabe Sampaio',
     description: '[PLACEHOLDER: descrição do DevPlay]',
     heading: 'DevPlay',
-    body: '[PLACEHOLDER: o livro da stack]',
+    body: '[PLACEHOLDER: abertura do livro da stack]',
     homeLink: 'Voltar ao início',
   },
   notFound: {

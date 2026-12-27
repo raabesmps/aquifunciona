@@ -1,0 +1,78 @@
+import type { Lang } from '../routes'
+
+/** Texto traduzível. Os dois idiomas são obrigatórios: faltou um, o typecheck quebra. */
+export type Text = Readonly<Record<Lang, string>>
+
+/** Ano e mês, no formato AAAA-MM. */
+export type Month = `${number}-${number}`
+
+export interface Profile {
+  name: string
+  role: Text
+  level: Text
+  availability: Text
+  tagline: Text
+  /** Resumo usado no currículo. */
+  summary: Text
+  headline: Text
+  contactInvite: Text
+  mainStack: readonly string[]
+  /** Separado para não aparecer inteiro no repositório (coleta automática). */
+  email: { user: string; domain: string }
+  linkedin: string
+  github: string
+  languages: readonly Text[]
+}
+
+export interface StackArea {
+  id: string
+  title: Text
+  items: readonly Text[]
+}
+
+export interface Project {
+  id: string
+  name: Text
+  summary: Text
+  tech: readonly string[]
+  url: string
+  repo: string
+  /** Só nos projetos que têm demo publicada com versão. */
+  version?: string
+  inProgress?: boolean
+  devlog?: string
+  /** Projetos em destaque têm o caso contado. */
+  story?: {
+    challenge: Text
+    solution: Text
+    outcome: { kind: 'result' | 'now'; text: Text }
+  }
+}
+
+export interface Job {
+  id: string
+  company: string
+  role: Text
+  start: Month
+  end: Month
+  context?: Text
+  tech: readonly string[]
+  highlights: readonly { value: string; label: Text }[]
+  details: readonly { title: Text; text: Text }[]
+}
+
+export interface Education {
+  id: string
+  course: Text
+  institution: string
+  start: Month
+  end: Month
+  inProgress: boolean
+}
+
+export interface Certificate {
+  id: string
+  name: Text
+  issuer: Text
+  year: number
+}
