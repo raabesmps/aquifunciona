@@ -28,8 +28,7 @@ const keys = (value: object, prefix = ''): string[] =>
   )
 
 /** O HTML escapa aspas e "&"; desfaz para comparar com o texto do conteúdo. */
-const plain = (html: string) =>
-  html.replace(/<!--.*?-->/g, '').replaceAll('&#39;', "'").replaceAll('&quot;', '"').replaceAll('&amp;', '&')
+const plain = (html: string) => html.replaceAll('&#39;', "'").replaceAll('&quot;', '"').replaceAll('&amp;', '&')
 
 describe('paridade PT/EN', () => {
   it('todo texto do conteúdo tem os dois idiomas preenchidos', () => {
