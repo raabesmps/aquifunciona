@@ -1,0 +1,56 @@
+import { expect, test } from '@playwright/test'
+import { pages } from './pages'
+
+for (const page of pages) {
+  test(`${page.path}: status, idioma, título e sem erro no console`, async ({ page: tab }) => {
+    const errors: string[] = []
+    tab.on('pageerror', (error) => errors.push(error.message))
+    tab.on('console', (message) => {
+      // O próprio 404 do documento aparece no console de alguns navegadores.
+      if (message.type() === 'error' && !(page.status === 404 && message.text().includes('404'))) {
+        errors.push(message.text())
+      }
+    })
+
+    const response = await tab.goto(page.path)
+
+    expect(response?.status()).toBe(page.status)
+    expect(response?.headers()['content-security-policy']).toContain("default-src 'self'")
+    await expect(tab.locator('html')).toHaveAttribute('lang', page.lang)
+    await expect(tab.getByRole('heading', { level: 1 })).toHaveText(page.heading)
+    await tab.waitForLoadState('networkidle')
+    expect(errors).toEqual([])
+  })
+}
+
+test.describe('sem JavaScript', () => {
+  test.use({ javaScriptEnabled: false })
+
+  for (const page of pages) {
+    test(`${page.path} continua legível`, async ({ page: tab }) => {
+      await tab.goto(page.path)
+      await expect(tab.getByRole('heading', { level: 1 })).toHaveText(page.heading)
+    })
+  }
+})
+
+test('a home não baixa o código do devplay', async ({ page }) => {
+  const scripts: string[] = []
+  page.on('request', (request) => {
+    if (request.resourceType() === 'script') scripts.push(request.url())
+  })
+
+  await page.goto('/')
+  await page.waitForLoadState('networkidle')
+
+  expect(scripts.some((url) => url.includes('HomePage'))).toBe(true)
+  expect(scripts.filter((url) => url.includes('DevPlayPage'))).toEqual([])
+})
+
+test('a troca de idioma preserva a página', async ({ page }) => {
+  await page.goto('/devplay')
+  await page.getByRole('link', { name: 'Read in English' }).click()
+  await expect(page).toHaveURL('/en/devplay')
+  await page.getByRole('link', { name: 'Ler em português' }).click()
+  await expect(page).toHaveURL('/devplay')
+})

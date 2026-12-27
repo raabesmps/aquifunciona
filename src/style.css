@@ -1,0 +1,44 @@
+/* Base mínima e acessível. O visual das páginas vem nas issues #5 e #6. */
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  /* Explícitas para o contraste valer (e ser medido) nos temas claro e escuro. */
+  background: Canvas;
+  color: CanvasText;
+}
+
+body {
+  margin: 0 auto;
+  max-width: 40rem;
+  padding: 1rem;
+}
+
+a {
+  display: inline-block;
+  min-height: 24px;
+}
+
+:focus-visible {
+  outline: 3px solid;
+  outline-offset: 2px;
+}
+
+.site-header {
+  text-align: right;
+}
+
+.skip-link {
+  position: absolute;
+  left: -100vw;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 0.25rem;
+}
+
+.placeholder {
+  border: 2px dashed;
+  padding: 0.75rem;
+}

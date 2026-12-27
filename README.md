@@ -1,2 +1,62 @@
 # aquifunciona
-Portfólio de Raabe Sampaio: / para recrutadores, /devplay como livro jogável da stack para devs. Vue 3 + TypeScript, deploy Netlify pelo GitHub.
+
+Portfólio de Raabe Sampaio em duas portas: uma página para quem recruta e um livro jogável sobre a stack para quem desenvolve. [Read in English](README.en.md).
+
+> Em construção. Este repositório **ainda não publica** o site: a produção atual segue no Netlify por upload manual.
+
+## Rotas
+
+| Rota | Idioma | Conteúdo |
+|---|---|---|
+| `/` | PT | Página para recrutadores |
+| `/devplay` | PT | O livro que o gato quer virar |
+| `/en` | EN | Página para recrutadores |
+| `/en/devplay` | EN | DevPlay |
+| qualquer outra | PT ou EN (`/en/*`) | 404 com status 404 |
+
+Hoje as páginas têm só o esqueleto; os trechos marcados com `[PLACEHOLDER]` aguardam conteúdo.
+
+## Como rodar
+
+Requer Node 26 (veja `.nvmrc`).
+
+```bash
+npm ci
+npm run dev      # desenvolvimento
+npm run build    # gera dist/ com as páginas pré-renderizadas
+npm run serve    # serve dist/ em http://localhost:4173, com headers e 404 do netlify.toml
+```
+
+## Verificações (as mesmas do CI)
+
+```bash
+npm run lint
+npm run typecheck
+npm test
+npm run build
+npx playwright install chromium firefox webkit
+npm run test:e2e
+npm run test:a11y
+npm run lighthouse
+npm run links
+```
+
+`test:e2e`, `test:a11y`, `lighthouse` e `links` usam o `dist/` do último `build`. O orçamento do Lighthouse fica em [`lighthouserc.json`](lighthouserc.json); aumentar um teto é uma decisão explícita, feita em PR.
+
+## Estrutura
+
+Vue 3, TypeScript e Vite. Sem router: cada rota é um HTML próprio, gerado por [`scripts/prerender.mjs`](scripts/prerender.mjs) e hidratado no navegador. Cada página é um chunk separado, então o código do `/devplay` não chega à home.
+
+## Como o deploy vai funcionar
+
+Ainda **não está ligado** (issue [#9](https://github.com/raabesmps/aquifunciona/issues/9)). O plano:
+
+1. Pull request gera um preview no Netlify, com `noindex`.
+2. Merge na `main`, só com o CI verde, publica a produção.
+3. O último deploy manual fica como rollback.
+
+A configuração já está versionada em [`netlify.toml`](netlify.toml).
+
+## Legado
+
+A auditoria do site anterior está em [`docs/legado/INVENTARIO.md`](docs/legado/INVENTARIO.md).
