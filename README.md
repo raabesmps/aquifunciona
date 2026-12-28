@@ -14,7 +14,13 @@ Portfólio de Raabe Sampaio em duas portas: uma página para quem recruta e um l
 | `/en/devplay` | EN | DevPlay |
 | qualquer outra | PT ou EN (`/en/*`) | 404 com status 404 |
 
-Hoje as páginas têm só o esqueleto; os trechos marcados com `[PLACEHOLDER]` aguardam conteúdo.
+O conteúdo é real e aparece em leitura corrida; o visual, o gato e o livro ainda vêm. Os trechos marcados com `[PLACEHOLDER]` aguardam texto.
+
+## Conteúdo
+
+Tudo o que é fato (perfil, stack, projetos, experiência, formação e certificados) está em [`src/content/`](src/content), com os dois idiomas lado a lado. Os rótulos de interface ficam em [`src/i18n/`](src/i18n). Faltou um idioma, o typecheck quebra.
+
+O currículo em PDF (PT e EN) é gerado no build a partir do mesmo conteúdo, em `dist/cv/`. Não há PDF versionado.
 
 ## Como rodar
 
@@ -42,6 +48,8 @@ npm run links
 ```
 
 `test:e2e`, `test:a11y`, `lighthouse` e `links` usam o `dist/` do último `build`. O orçamento do Lighthouse fica em [`lighthouserc.json`](lighthouserc.json); aumentar um teto é uma decisão explícita, feita em PR.
+
+Os testes barram telefone no site e no currículo. Há também uma lista de termos bloqueados, lida da variável `FORBIDDEN_TERMS` (um por linha). No CI ela vem de um segredo, cadastrado no Actions e no Dependabot, e a falta dele reprova os testes. PR de fork não recebe segredos e reprova em `unit`.
 
 ## Estrutura
 

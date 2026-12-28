@@ -34,6 +34,21 @@ test.describe('sem JavaScript', () => {
   }
 })
 
+for (const [path, file] of [
+  ['/', '/cv/cv-raabe-sampaio-pt.pdf'],
+  ['/en', '/cv/cv-raabe-sampaio-en.pdf'],
+] as const) {
+  test(`${path} oferece o currículo do idioma`, async ({ page, request }) => {
+    await page.goto(path)
+    const links = page.locator(`a[download][href="${file}"]`)
+    await expect(links.first()).toBeVisible()
+
+    const response = await request.get(file)
+    expect(response.status()).toBe(200)
+    expect(response.headers()['content-type']).toBe('application/pdf')
+  })
+}
+
 test('a home não baixa o código do devplay', async ({ page }) => {
   const scripts: string[] = []
   page.on('request', (request) => {

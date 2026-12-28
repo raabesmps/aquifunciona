@@ -4,7 +4,8 @@ export default defineConfig({
   testDir: 'tests/e2e',
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 1 : 0,
-  reporter: process.env.CI ? 'github' : 'list',
+  // A lista mostra no log do CI qualquer teste que só passou no retry ("flaky").
+  reporter: process.env.CI ? [['list'], ['github']] : 'list',
   use: { baseURL: 'http://localhost:4173' },
   projects: [
     { name: 'chromium', use: devices['Desktop Chrome'] },

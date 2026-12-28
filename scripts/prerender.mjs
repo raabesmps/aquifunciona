@@ -1,8 +1,9 @@
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { dirname } from 'node:path'
+import { renderCv } from './cv-pdf.mjs'
 import { buildHead, shouldNoindex } from './head.mjs'
 
-const { render, routes } = await import('../dist-server/entry-server.js')
+const { buildCv, render, routes } = await import('../dist-server/entry-server.js')
 const template = await readFile('dist/index.html', 'utf8')
 const manifest = JSON.parse(await readFile('dist/.vite/manifest.json', 'utf8'))
 
@@ -33,6 +34,13 @@ for (const route of routes) {
   await mkdir(dirname(target), { recursive: true })
   await writeFile(target, page)
   console.log(`pré-renderizada ${route.path} -> ${target}`)
+}
+
+for (const lang of ['pt', 'en']) {
+  const cv = buildCv(lang)
+  await mkdir(dirname(`dist/${cv.fileName}`), { recursive: true })
+  await writeFile(`dist/${cv.fileName}`, await renderCv(cv))
+  console.log(`currículo gerado -> dist/${cv.fileName}`)
 }
 
 await rm('dist/.vite', { recursive: true })
