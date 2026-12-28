@@ -7,7 +7,7 @@ import { experience } from '../../src/content/experience'
 import { email, profile } from '../../src/content/profile'
 import { projects } from '../../src/content/projects'
 import type { Lang } from '../../src/routes'
-import { forbidden } from './forbidden'
+import { hasForbidden } from './forbidden'
 
 /** Lê o PDF de verdade, como um leitor ou um sistema de triagem faria. */
 async function read(lang: Lang) {
@@ -32,7 +32,7 @@ describe.each(['pt', 'en'] as Lang[])('currículo em PDF (%s)', (lang) => {
     for (const item of certificates) expect(text).toContain(item.name[lang])
   })
 
-  it('não traz telefone nem cidade', async () => {
-    expect((await read(lang)).text).not.toMatch(forbidden)
+  it('não traz telefone nem termo bloqueado', async () => {
+    expect(hasForbidden((await read(lang)).text)).toBe(false)
   })
 })

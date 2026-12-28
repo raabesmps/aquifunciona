@@ -54,6 +54,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+        env:
+          FORBIDDEN_TERMS: ${{ secrets.FORBIDDEN_TERMS }}
 
   build:
     runs-on: ubuntu-24.04

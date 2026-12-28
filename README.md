@@ -49,6 +49,8 @@ npm run links
 
 `test:e2e`, `test:a11y`, `lighthouse` e `links` usam o `dist/` do último `build`. O orçamento do Lighthouse fica em [`lighthouserc.json`](lighthouserc.json); aumentar um teto é uma decisão explícita, feita em PR.
 
+Os testes barram telefone no site e no currículo. Há também uma lista de termos bloqueados, lida da variável `FORBIDDEN_TERMS` (um por linha). No CI ela vem de um segredo, cadastrado no Actions e no Dependabot, e a falta dele reprova os testes. PR de fork não recebe segredos e reprova em `unit`.
+
 ## Estrutura
 
 Vue 3, TypeScript e Vite. Sem router: cada rota é um HTML próprio, gerado por [`scripts/prerender.mjs`](scripts/prerender.mjs) e hidratado no navegador. Cada página é um chunk separado, então o código do `/devplay` não chega à home.

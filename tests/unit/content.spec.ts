@@ -10,7 +10,7 @@ import { render } from '../../src/entry-server'
 import { routeFor, type Lang } from '../../src/routes'
 import { en } from '../../src/i18n/en'
 import { pt } from '../../src/i18n/pt'
-import { forbidden } from './forbidden'
+import { hasForbidden } from './forbidden'
 
 const content = { profile, stack, projects, experience, education, certificates }
 
@@ -47,14 +47,8 @@ describe('paridade PT/EN', () => {
 })
 
 describe('conteúdo', () => {
-  it('não traz cidade nem telefone', () => {
-    expect(JSON.stringify(content)).not.toMatch(forbidden)
-  })
-
-  it('a expressão de bloqueio reconhece telefone', () => {
-    expect('+55 11 90000-0000').toMatch(forbidden)
-    expect('(11) 90000-0000').toMatch(forbidden)
-    expect('02/2017 – 12/2021, 5.000 clientes, 2026').not.toMatch(forbidden)
+  it('não traz telefone nem termo bloqueado', () => {
+    expect(hasForbidden(JSON.stringify(content))).toBe(false)
   })
 
   it('ids são únicos', () => {

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { buildHead, shouldNoindex } from '../../scripts/head.mjs'
 import { render } from '../../src/entry-server'
 import { routes } from '../../src/routes'
-import { forbidden } from './forbidden'
+import { hasForbidden } from './forbidden'
 
 describe('pré-renderização', () => {
   it.each(routes)('$path sai com um único h1 e o idioma certo', async (route) => {
@@ -12,9 +12,9 @@ describe('pré-renderização', () => {
     expect(page.title).not.toBe('')
   })
 
-  it.each(routes)('$path não traz cidade nem telefone', async (route) => {
+  it.each(routes)('$path não traz telefone nem termo bloqueado', async (route) => {
     const page = await render(route)
-    expect(`${page.title} ${page.description} ${page.html}`).not.toMatch(forbidden)
+    expect(hasForbidden(`${page.title} ${page.description} ${page.html}`)).toBe(false)
   })
 })
 
