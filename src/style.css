@@ -3,7 +3,8 @@
   font-family: 'Bricolage';
   font-style: normal;
   font-weight: 800;
-  font-display: swap;
+  /* sem troca depois da pintura: o nome não muda de linha nem empurra a página */
+  font-display: optional;
   src: url('@fontsource/bricolage-grotesque/files/bricolage-grotesque-latin-800-normal.woff2') format('woff2');
 }
 

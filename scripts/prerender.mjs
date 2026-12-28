@@ -11,6 +11,12 @@ const manifest = JSON.parse(await readFile('dist/.vite/manifest.json', 'utf8'))
 const hydrated = new Set(['devplay'])
 const clientScript = /\s*<(script type="module"[^>]*><\/script|link rel="modulepreload"[^>]*)>/g
 
+// A fonte dos títulos chega antes da pintura, junto com a folha de estilo.
+const fonts = Object.values(manifest)
+  .map((entry) => entry.file)
+  .filter((file) => file.endsWith('.woff2'))
+if (fonts.length === 0) throw new Error('Fonte ausente no manifest')
+
 const pageSources = {
   home: 'src/pages/HomePage.vue',
   devplay: 'src/pages/DevPlayPage.vue',
@@ -27,6 +33,7 @@ for (const route of routes) {
     description,
     noindex: shouldNoindex(route.page, process.env.CONTEXT),
     styles: chunk.css,
+    fonts,
     preloads: hydrated.has(route.page) ? [chunk.file] : [],
   })
   const base = hydrated.has(route.page) ? template : template.replace(clientScript, '')

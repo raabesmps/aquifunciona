@@ -70,3 +70,18 @@ test('com movimento reduzido o gato fica parado', async ({ page }) => {
   await page.goto('/')
   expect(await page.evaluate(() => document.getAnimations().length)).toBe(0)
 })
+
+test('a fonte que chega atrasada não empurra a página', async ({ page }) => {
+  await page.route('**/*.woff2', async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 1500))
+    await route.continue()
+  })
+  const font = page.waitForResponse('**/*.woff2')
+  await page.goto('/', { waitUntil: 'domcontentloaded' })
+  const section = page.locator('main > section').first()
+  const top = () => section.evaluate((element) => element.getBoundingClientRect().top)
+  const before = await top()
+  await (await font).finished()
+  await page.evaluate(() => document.fonts.ready)
+  expect(await top()).toBe(before)
+})
