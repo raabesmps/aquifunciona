@@ -9,7 +9,7 @@ const t = dictionaries[props.lang].labels
 </script>
 
 <template>
-  <ul class="links">
+  <ul class="contacts">
     <li><a :href="cvPath(lang)" download>{{ t.downloadCv }}</a></li>
     <li><a :href="profile.linkedin">LinkedIn</a></li>
     <li><a :href="`mailto:${email}`">{{ t.email }}</a></li>

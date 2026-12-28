@@ -17,7 +17,7 @@ const groups = [
     <article v-for="project in group.items" :key="project.id">
       <h3>{{ project.name[lang] }} <small v-if="project.inProgress">({{ t.inProgress }})</small></h3>
       <p>{{ project.summary[lang] }}</p>
-      <p>{{ t.tech }}: {{ project.tech.join(' · ') }}</p>
+      <p class="tech">{{ t.tech }}: {{ project.tech.join(' · ') }}</p>
       <dl v-if="project.story">
         <dt>{{ t.challenge }}</dt>
         <dd>{{ project.story.challenge[lang] }}</dd>

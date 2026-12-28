@@ -12,6 +12,7 @@
       "numberOfRuns": 3
     },
     "assert": {
+      "aggregationMethod": "median-run",
       "assertions": {
         "categories:performance": ["error", { "minScore": 0.95 }],
         "categories:accessibility": ["error", { "minScore": 1 }],
@@ -21,6 +22,7 @@
         "cumulative-layout-shift": ["error", { "maxNumericValue": 0.1 }],
         "total-blocking-time": ["error", { "maxNumericValue": 200 }],
         "resource-summary:script:size": ["error", { "maxNumericValue": 51200 }],
+        "resource-summary:font:size": ["error", { "maxNumericValue": 40960 }],
         "resource-summary:stylesheet:size": ["error", { "maxNumericValue": 15360 }],
         "resource-summary:image:size": ["error", { "maxNumericValue": 102400 }],
         "resource-summary:total:size": ["error", { "maxNumericValue": 153600 }]

@@ -14,7 +14,7 @@ Portfólio de Raabe Sampaio em duas portas: uma página para quem recruta e um l
 | `/en/devplay` | EN | DevPlay |
 | qualquer outra | PT ou EN (`/en/*`) | 404 com status 404 |
 
-O conteúdo é real e aparece em leitura corrida; o visual, o gato e o livro ainda vêm. Os trechos marcados com `[PLACEHOLDER]` aguardam texto.
+A página de recrutadores já tem visual e o gato; o livro do `/devplay` ainda vem. Os trechos marcados com `[PLACEHOLDER]` aguardam texto.
 
 ## Conteúdo
 
@@ -53,7 +53,7 @@ Os testes barram telefone no site e no currículo. Há também uma lista de term
 
 ## Estrutura
 
-Vue 3, TypeScript e Vite. Sem router: cada rota é um HTML próprio, gerado por [`scripts/prerender.mjs`](scripts/prerender.mjs) e hidratado no navegador. Cada página é um chunk separado, então o código do `/devplay` não chega à home.
+Vue 3, TypeScript e Vite. Sem router: cada rota é um HTML próprio, gerado por [`scripts/prerender.mjs`](scripts/prerender.mjs). Só o `/devplay` hidrata no navegador: as páginas de recrutadores e a 404 não carregam JavaScript.
 
 ## Como o deploy vai funcionar
 

@@ -10,15 +10,19 @@ const t = dictionaries[props.lang].labels
 
 <template>
   <article v-for="job in experience" :key="job.id">
-    <h3>{{ job.role[lang] }} · {{ job.company }}</h3>
-    <p>{{ formatPeriod(job.start, job.end) }} ({{ formatDuration(job.start, job.end, lang) }})</p>
+    <h3>{{ job.role[lang] }}</h3>
+    <p><strong>{{ job.company }}</strong></p>
+    <p class="tech">{{ formatPeriod(job.start, job.end) }} ({{ formatDuration(job.start, job.end, lang) }})</p>
     <p v-if="job.focus">{{ job.focus[lang] }}</p>
-    <ul>
+    <ul class="highlights">
       <li v-for="item in job.highlights" :key="item.label.pt"><strong>{{ item.value[lang] }}</strong> {{ item.label[lang] }}</li>
     </ul>
-    <p>{{ t.tech }}: {{ job.tech.join(' · ') }}</p>
-    <ul>
-      <li v-for="detail in job.details" :key="detail.pt">{{ detail[lang] }}</li>
-    </ul>
+    <p class="tech">{{ t.tech }}: {{ job.tech.join(' · ') }}</p>
+    <details>
+      <summary>{{ t.details }}<span class="sr-only">: {{ job.company }}</span></summary>
+      <ul>
+        <li v-for="detail in job.details" :key="detail.pt">{{ detail[lang] }}</li>
+      </ul>
+    </details>
   </article>
 </template>

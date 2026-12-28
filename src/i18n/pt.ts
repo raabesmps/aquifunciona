@@ -32,6 +32,7 @@ export const pt = {
     code: 'Código',
     devlog: 'Ler o devlog',
     tech: 'Tecnologias',
+    details: 'Ver detalhes',
   },
   home: {
     title: 'Raabe Sampaio · Desenvolvedora Full Stack',

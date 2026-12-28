@@ -31,6 +31,7 @@ export const en: Dictionary = {
     code: 'Code',
     devlog: 'Read the devlog',
     tech: 'Technologies',
+    details: 'See details',
   },
   home: {
     title: 'Raabe Sampaio · Full Stack Developer',

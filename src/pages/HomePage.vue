@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import ContactLinks from '../components/ContactLinks.vue'
 import JobList from '../components/JobList.vue'
+import OrangeCat from '../components/OrangeCat.vue'
 import ProjectList from '../components/ProjectList.vue'
 import { certificates, education } from '../content/education'
 import { formatStudy } from '../content/dates'
@@ -13,12 +14,26 @@ const t = dictionaries[props.lang]
 </script>
 
 <template>
-  <h1>{{ profile.name }}</h1>
-  <p>{{ profile.role[lang] }} · {{ profile.level[lang] }} · {{ profile.availability[lang] }}</p>
-  <p>{{ profile.tagline[lang] }}</p>
-  <p>{{ t.labels.mainStack }}: {{ profile.mainStack.join(' · ') }}</p>
-  <ContactLinks :lang="lang" />
-  <p><a :href="routeFor('devplay', lang).path">{{ t.home.devplayLink }}</a></p>
+  <div class="hero">
+    <h1>{{ profile.name }}</h1>
+    <p class="role">{{ profile.role[lang] }}</p>
+    <div class="meta">
+      <p>{{ profile.level[lang] }}</p>
+      <p>{{ profile.availability[lang] }}</p>
+    </div>
+    <p>{{ profile.tagline[lang] }}</p>
+    <div>
+      <p id="main-stack" class="sr-only">{{ t.labels.mainStack }}</p>
+      <ul class="chips" aria-labelledby="main-stack">
+        <li v-for="item in profile.mainStack" :key="item">{{ item }}</li>
+      </ul>
+    </div>
+    <ContactLinks :lang="lang" />
+    <a class="devplay-door" :href="routeFor('devplay', lang).path">
+      <OrangeCat />
+      <span>{{ t.home.devplayLink }}</span>
+    </a>
+  </div>
 
   <section aria-labelledby="projects">
     <h2 id="projects">{{ t.sections.projects }}</h2>

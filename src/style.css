@@ -1,31 +1,103 @@
-/* Base mínima e acessível. O visual das páginas vem nas issues #5 e #6. */
+/* Papel azul-frio, tinta marinho e um único ponto quente: o laranja do gato e do CV. */
+@font-face {
+  font-family: 'Bricolage';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url('@fontsource/bricolage-grotesque/files/bricolage-grotesque-latin-800-normal.woff2') format('woff2');
+}
+
 :root {
+  --bg: #eef2f8;
+  --surface: #fff;
+  --ink: #16213e;
+  --muted: #46527a;
+  --link: #2444c4;
+  --line: #cbd3e6;
+  --cat: #f28c28;
+  --display: 'Bricolage', system-ui, sans-serif;
   color-scheme: light dark;
   font-family: system-ui, sans-serif;
   line-height: 1.5;
-  /* Explícitas para o contraste valer (e ser medido) nos temas claro e escuro. */
-  background: Canvas;
-  color: CanvasText;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #10172b;
+    --surface: #1a2440;
+    --ink: #eef2f8;
+    --muted: #b3bddb;
+    --link: #a3b7ff;
+    --line: #313d62;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 body {
   margin: 0 auto;
-  max-width: 40rem;
-  padding: 1rem;
+  max-width: 46rem;
+  padding: 0.5rem 1rem 3rem;
 }
 
 a {
+  color: var(--link);
   display: inline-block;
   min-height: 24px;
 }
 
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 12vw, 4rem);
+  letter-spacing: -0.02em;
+  margin: 0 0 0.25rem;
+}
+
+h2 {
+  font-size: 1.75rem;
+  margin: 3rem 0 1rem;
+}
+
+h3 {
+  /* 4.6vw mantém o cargo mais longo em uma linha a 360px. */
+  font-size: clamp(1rem, 4.6vw, 1.25rem);
+  margin: 0 0 0.25rem;
+}
+
+p {
+  margin: 0 0 0.5rem;
+  max-width: 70ch;
+  text-wrap: pretty;
+}
+
+ul {
+  padding-left: 1.2rem;
+}
+
 :focus-visible {
-  outline: 3px solid;
+  outline: 3px solid var(--link);
   outline-offset: 2px;
 }
 
 .site-header {
   text-align: right;
+}
+
+.site-header a {
+  padding: 0.5rem 0;
 }
 
 .skip-link {
@@ -36,6 +108,17 @@ a {
 .skip-link:focus {
   left: 1rem;
   top: 0.25rem;
+  background: var(--surface);
+  padding: 0.25rem 0.5rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .placeholder {
@@ -43,10 +126,271 @@ a {
   padding: 0.75rem;
 }
 
+/* Hero: quem é, nível, stack, contato. Cabe na primeira tela de um celular pequeno. */
+.hero {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.hero p {
+  margin: 0;
+}
+
+.hero .role {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.hero .meta {
+  color: var(--muted);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.chips li {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 6px;
+  padding: 0.125rem 0.625rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
 .links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 1rem;
+  gap: 0.25rem 1.25rem;
   list-style: none;
+  margin: 0;
   padding: 0;
+}
+
+.links a {
+  padding: 0.5rem 0;
+}
+
+.contacts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.contacts li:first-child {
+  grid-column: 1 / -1;
+}
+
+.contacts a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.contacts li:first-child a {
+  border-color: var(--cat);
+  background: var(--cat);
+  color: #16213e;
+}
+
+.contacts a:hover {
+  text-decoration: underline;
+}
+
+.devplay-door {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.75rem;
+  justify-self: start;
+  font-weight: 700;
+}
+
+.devplay-door span {
+  padding-bottom: 0.25rem;
+  text-decoration: underline;
+}
+
+.cat {
+  width: 132px;
+  height: auto;
+  overflow: visible;
+}
+
+@media (min-width: 46rem) {
+  body {
+    max-width: 58rem;
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 3rem;
+    padding: 2rem 0;
+  }
+
+  .hero > * {
+    grid-column: 1;
+  }
+
+  .hero .contacts {
+    max-width: 30rem;
+  }
+
+  .hero .devplay-door {
+    grid-column: 2;
+    grid-row: 1 / span 7;
+    align-self: center;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .cat {
+    width: 240px;
+  }
+}
+
+/* Listas de projetos e experiência. */
+article {
+  border-top: 2px solid var(--line);
+  padding: 1.25rem 0;
+}
+
+.tech {
+  color: var(--muted);
+  font-size: 0.925rem;
+}
+
+dt {
+  font-weight: 700;
+  margin-top: 0.5rem;
+}
+
+dd {
+  margin: 0;
+  max-width: 70ch;
+}
+
+.highlights {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.75rem;
+  list-style: none;
+  margin: 0.75rem 0;
+  padding: 0;
+}
+
+.highlights strong {
+  display: block;
+  font-family: var(--display);
+  font-size: 1.75rem;
+  line-height: 1.1;
+}
+
+summary {
+  cursor: pointer;
+  color: var(--link);
+  font-weight: 700;
+  padding: 0.5rem 0;
+}
+
+details li {
+  margin-bottom: 0.5rem;
+  max-width: 70ch;
+}
+
+/*
+ * O gato entra, abana o rabo, cutuca o livro e pisca, tudo em menos de 5 s,
+ * e depois sossega (WCAG 2.2.2). Volta a se mexer com mouse ou foco no convite.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .cat-hop,
+  .cat-tail,
+  .cat-paw,
+  .cat-eyes {
+    transform-box: view-box;
+  }
+
+  .cat-tail {
+    transform-origin: 108px 101px;
+    animation: cat-swish 0.9s ease-in-out 0.6s 4;
+  }
+
+  .cat-paw {
+    animation: cat-tap 0.6s ease-in-out 1.6s 3;
+  }
+
+  .cat-eyes {
+    transform-origin: 84px 42px;
+    animation: cat-blink 1.4s linear 1.8s 2;
+  }
+
+  .cat-hop {
+    animation: cat-hop 0.6s cubic-bezier(0.3, 1.5, 0.5, 1);
+  }
+
+  .devplay-door:hover .cat-tail,
+  .devplay-door:focus-visible .cat-tail {
+    animation: cat-swish-again 0.7s ease-in-out 3;
+  }
+
+  .devplay-door:hover .cat-paw,
+  .devplay-door:focus-visible .cat-paw {
+    animation: cat-tap-again 0.45s ease-in-out 4;
+  }
+}
+
+@keyframes cat-hop {
+  from {
+    transform: translateY(-18px);
+  }
+}
+
+@keyframes cat-swish {
+  50% {
+    transform: rotate(-16deg);
+  }
+}
+
+@keyframes cat-swish-again {
+  50% {
+    transform: rotate(-20deg);
+  }
+}
+
+@keyframes cat-tap {
+  50% {
+    transform: translate(6px, -12px);
+  }
+}
+
+@keyframes cat-tap-again {
+  50% {
+    transform: translate(6px, -12px);
+  }
+}
+
+@keyframes cat-blink {
+  0%,
+  8%,
+  100% {
+    transform: scaleY(1);
+  }
+
+  4% {
+    transform: scaleY(0.1);
+  }
 }

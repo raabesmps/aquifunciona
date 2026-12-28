@@ -49,17 +49,30 @@ for (const [path, file] of [
   })
 }
 
-test('a home não baixa o código do devplay', async ({ page }) => {
+for (const path of ['/', '/en', '/nao-existe']) {
+  test(`${path} não baixa nenhum JavaScript`, async ({ page }) => {
+    const scripts: string[] = []
+    page.on('request', (request) => {
+      if (request.resourceType() === 'script') scripts.push(request.url())
+    })
+
+    await page.goto(path)
+    await page.waitForLoadState('networkidle')
+
+    expect(scripts).toEqual([])
+  })
+}
+
+test('o /devplay carrega o próprio código', async ({ page }) => {
   const scripts: string[] = []
   page.on('request', (request) => {
     if (request.resourceType() === 'script') scripts.push(request.url())
   })
 
-  await page.goto('/')
+  await page.goto('/devplay')
   await page.waitForLoadState('networkidle')
 
-  expect(scripts.some((url) => url.includes('HomePage'))).toBe(true)
-  expect(scripts.filter((url) => url.includes('DevPlayPage'))).toEqual([])
+  expect(scripts.some((url) => url.includes('DevPlayPage'))).toBe(true)
 })
 
 test('a troca de idioma preserva a página', async ({ page }) => {

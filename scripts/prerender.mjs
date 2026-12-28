@@ -7,6 +7,10 @@ const { buildCv, render, routes } = await import('../dist-server/entry-server.js
 const template = await readFile('dist/index.html', 'utf8')
 const manifest = JSON.parse(await readFile('dist/.vite/manifest.json', 'utf8'))
 
+// Só o /devplay terá interação (issue #6). As outras páginas saem sem JavaScript.
+const hydrated = new Set(['devplay'])
+const clientScript = /\s*<(script type="module"[^>]*><\/script|link rel="modulepreload"[^>]*)>/g
+
 const pageSources = {
   home: 'src/pages/HomePage.vue',
   devplay: 'src/pages/DevPlayPage.vue',
@@ -23,9 +27,10 @@ for (const route of routes) {
     description,
     noindex: shouldNoindex(route.page, process.env.CONTEXT),
     styles: chunk.css,
-    preloads: [chunk.file],
+    preloads: hydrated.has(route.page) ? [chunk.file] : [],
   })
-  const page = template
+  const base = hydrated.has(route.page) ? template : template.replace(clientScript, '')
+  const page = base
     .replace('<html lang="pt-BR">', `<html lang="${htmlLang}">`)
     .replace('<!--head-->', () => head)
     .replace('<!--app-->', () => html)

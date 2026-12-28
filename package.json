@@ -23,6 +23,7 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^10.0.1",
+    "@fontsource/bricolage-grotesque": "^6.0.2",
     "@lhci/cli": "^0.18.0",
     "@playwright/test": "1.66",
     "@types/node": "^26.6.12",
