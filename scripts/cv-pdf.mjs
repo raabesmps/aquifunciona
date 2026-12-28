@@ -1,9 +1,6 @@
 /** Desenha o currículo (modelo de src/content/cv.ts) em um PDF com texto selecionável. */
 import PDFDocument from 'pdfkit'
 
-// As fontes padrão do PDF não têm o sinal de menos tipográfico.
-const safe = (text) => text.replaceAll('−', '-')
-
 export function renderCv(cv) {
   const doc = new PDFDocument({
     size: 'A4',
@@ -20,7 +17,7 @@ export function renderCv(cv) {
   })
 
   const write = (text, { font = 'Helvetica', size = 10, ...options } = {}) =>
-    doc.font(font).fontSize(size).text(safe(text), options)
+    doc.font(font).fontSize(size).text(text, options)
   const bold = 'Helvetica-Bold'
 
   write(cv.name, { font: bold, size: 20 })

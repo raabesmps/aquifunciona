@@ -3,7 +3,7 @@ import ContactLinks from '../components/ContactLinks.vue'
 import JobList from '../components/JobList.vue'
 import ProjectList from '../components/ProjectList.vue'
 import { certificates, education } from '../content/education'
-import { formatPeriod } from '../content/dates'
+import { formatStudy } from '../content/dates'
 import { profile } from '../content/profile'
 import { dictionaries } from '../i18n'
 import { routeFor, type Lang } from '../routes'
@@ -34,8 +34,7 @@ const t = dictionaries[props.lang]
     <h2 id="education">{{ t.sections.education }}</h2>
     <ul>
       <li v-for="item in education" :key="item.id">
-        {{ item.course[lang] }} · {{ item.institution }} · {{ formatPeriod(item.start, item.end) }}
-        <span v-if="item.inProgress">({{ t.labels.inProgress }})</span>
+        {{ item.course[lang] }} · {{ item.institution }} · {{ formatStudy(item.start, item.end, t.labels) }}
       </li>
     </ul>
   </section>

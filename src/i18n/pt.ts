@@ -26,6 +26,8 @@ export const pt = {
     result: 'Resultado',
     now: 'Agora',
     inProgress: 'em andamento',
+    enrolled: 'matrícula ativa',
+    startsIn: 'início em',
     live: 'Ver ao vivo',
     code: 'Código',
     devlog: 'Ler o devlog',

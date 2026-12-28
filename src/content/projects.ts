@@ -1,9 +1,23 @@
 import type { Project } from './types'
 
-const HOWLER_VERSION = '1.0.0'
+const HOWLER_VERSION = '1.1.0'
 const site = (name: string) => `https://${name}.aquifunciona.dev.br`
 const repo = (name: string) => `https://github.com/raabesmps/${name}`
 const same = (name: string) => ({ pt: name, en: name })
+
+// Textos do currículo da Raabe. O do Erilea também aparece na página.
+const studyplanText = {
+  pt: 'Implementei rotas no servidor para gerar planos de estudo com base em metas e prazos. Configurei a troca automática entre Gemini e Claude em caso de falha e desenvolvi o acompanhamento de progresso.',
+  en: 'Implemented server routes that generate study plans from goals and deadlines. Set up automatic failover between Gemini and Claude and built progress tracking.',
+}
+const howlerText = {
+  pt: 'Desenvolvi uma aplicação de mensagens de voz de reprodução única por link. Integrei a OpenAI e ajustei o fluxo de compartilhamento a partir do retorno de usuários.',
+  en: 'Built an app for voice messages that play only once from a link. Integrated OpenAI and adjusted the sharing flow based on user feedback.',
+}
+const erileaText = {
+  pt: 'Construí um mapa interativo e medi o impacto das camadas visuais na renderização. Escrevi mais de 140 testes automatizados, incluindo cenários de ponta a ponta com Playwright.',
+  en: 'Built an interactive map and measured the rendering impact of its visual layers. Wrote more than 140 automated tests, including end-to-end scenarios with Playwright.',
+}
 
 export const projects: readonly Project[] = [
   {
@@ -37,10 +51,8 @@ export const projects: readonly Project[] = [
   {
     id: 'howler',
     name: same('Howler'),
-    summary: {
-      pt: 'Recado de uso único: o link toca uma vez, o envelope queima e a mensagem é apagada.',
-      en: 'One-time message: the link plays once, the envelope burns and the message is deleted.',
-    },
+    summary: howlerText,
+    cv: { text: howlerText, tech: same('Laravel, PostgreSQL, OpenAI') },
     tech: ['Laravel 13', 'Vue 3', 'TypeScript', 'PostgreSQL'],
     url: site('howler'),
     repo: repo('howler'),
@@ -74,6 +86,7 @@ export const projects: readonly Project[] = [
     url: site('demo-erilea'),
     repo: repo('erilea-map'),
     devlog: site('erilea'),
+    cv: { text: erileaText, tech: { pt: 'Vue 3, TypeScript e Leaflet', en: 'Vue 3, TypeScript and Leaflet' } },
     inProgress: true,
     story: {
       challenge: {
@@ -84,13 +97,7 @@ export const projects: readonly Project[] = [
         pt: 'Mapa interativo em Vue e Leaflet, com seletor por livro, rotas animadas e versões em português e inglês.',
         en: 'Interactive Vue and Leaflet map with a per-book selector, animated routes and Portuguese and English versions.',
       },
-      outcome: {
-        kind: 'now',
-        text: {
-          pt: 'Construindo em Python o grafo que liga os lugares, ponto a ponto.',
-          en: 'Building the point-to-point graph that connects the places, in Python.',
-        },
-      },
+      outcome: { kind: 'result', text: erileaText },
     },
   },
   {
@@ -118,11 +125,9 @@ export const projects: readonly Project[] = [
   {
     id: 'studyplan-ai',
     name: same('StudyPlan AI'),
-    summary: {
-      pt: 'Cria planos de estudo de 1 a 30 dias com IA e exporta em Markdown, calendário ou PDF.',
-      en: 'Builds 1 to 30 day study plans with AI and exports to Markdown, calendar or PDF.',
-    },
-    tech: ['Next.js', 'TypeScript', 'Claude', 'Gemini'],
+    summary: studyplanText,
+    cv: { text: studyplanText, tech: { pt: 'Node.js, Next.js, React e TypeScript', en: 'Node.js, Next.js, React and TypeScript' } },
+    tech: ['Node.js', 'Next.js', 'React', 'TypeScript', 'Claude', 'Gemini'],
     url: site('studyplan'),
     repo: repo('studyplan-ai'),
   },

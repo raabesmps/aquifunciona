@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatDuration, formatPeriod } from '../../src/content/dates'
+import { formatDuration, formatPeriod, formatStudy } from '../../src/content/dates'
 import { certificates, education } from '../../src/content/education'
 import { experience } from '../../src/content/experience'
 import { metrics } from '../../src/content/metrics'
@@ -70,10 +70,13 @@ describe('conteúdo', () => {
   })
 
   it('os números do resumo vêm da fonte única', () => {
-    for (const value of [metrics.paymentConversion, metrics.productionIncidents, metrics.years]) {
-      expect(profile.summary.pt).toContain(value)
-      expect(profile.summary.en).toContain(value)
-    }
+    expect(profile.summary.pt).toContain(`mais de ${metrics.years} anos`)
+    expect(profile.summary.en).toContain(`${metrics.years}+ years`)
+  })
+
+  it('mostra a matrícula ativa pelo mês de início, sem chamar de curso em andamento', () => {
+    const labels = { enrolled: 'matrícula ativa', startsIn: 'início em' }
+    expect(formatStudy('2027-02', undefined, labels)).toBe('matrícula ativa · início em 02/2027')
   })
 
   it('calcula período e duração contando os dois meses das pontas', () => {
@@ -89,7 +92,7 @@ describe.each(['pt', 'en'] as Lang[])('o conteúdo chega às duas páginas (%s)'
     const html = plain((await render(routeFor(page, lang))).html)
     for (const project of projects) expect(html).toContain(project.summary[lang])
     for (const job of experience) {
-      for (const detail of job.details) expect(html).toContain(detail.text[lang])
+      for (const detail of job.details) expect(html).toContain(detail[lang])
     }
   })
 

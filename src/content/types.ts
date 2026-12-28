@@ -21,6 +21,7 @@ export interface Profile {
   email: { user: string; domain: string }
   linkedin: string
   github: string
+  website: string
   languages: readonly Text[]
 }
 
@@ -41,6 +42,8 @@ export interface Project {
   version?: string
   inProgress?: boolean
   devlog?: string
+  /** Texto e tecnologias no currículo. Só os projetos que entram nele. */
+  cv?: { text: Text; tech: Text }
   /** Projetos em destaque têm o caso contado. */
   story?: {
     challenge: Text
@@ -55,10 +58,10 @@ export interface Job {
   role: Text
   start: Month
   end: Month
-  context?: Text
+  focus?: Text
   tech: readonly string[]
-  highlights: readonly { value: string; label: Text }[]
-  details: readonly { title: Text; text: Text }[]
+  highlights: readonly { value: Text; label: Text }[]
+  details: readonly Text[]
 }
 
 export interface Education {
@@ -66,8 +69,8 @@ export interface Education {
   course: Text
   institution: string
   start: Month
-  end: Month
-  inProgress: boolean
+  /** Sem data de término: matrícula ativa, mostrada pelo mês de início. */
+  end?: Month
 }
 
 export interface Certificate {

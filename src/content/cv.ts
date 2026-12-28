@@ -3,8 +3,9 @@ import { dictionaries } from '../i18n'
 import type { Lang } from '../routes'
 import { certificates, education } from './education'
 import { experience } from './experience'
-import { formatDuration, formatPeriod } from './dates'
+import { formatDuration, formatPeriod, formatStudy } from './dates'
 import { email, profile } from './profile'
+import { projects } from './projects'
 import { stack } from './stack'
 
 export interface CvSection {
@@ -38,6 +39,7 @@ export function buildCv(lang: Lang): Cv {
       { text: email, url: `mailto:${email}` },
       { text: bare(profile.linkedin), url: profile.linkedin },
       { text: bare(profile.github), url: profile.github },
+      { text: bare(profile.website), url: profile.website },
     ],
     sections: [
       { title: t.sections.summary, entries: [{ lines: [profile.summary[lang]], bullets: [] }] },
@@ -55,18 +57,30 @@ export function buildCv(lang: Lang): Cv {
         entries: experience.map((job) => ({
           heading: `${job.role[lang]} · ${job.company}`,
           subheading: `${formatPeriod(job.start, job.end)} (${formatDuration(job.start, job.end, lang)})`,
-          lines: job.context ? [job.context[lang]] : [],
-          bullets: [
-            job.highlights.map((h) => `${h.value} ${h.label[lang]}`).join(' · '),
-            ...job.details.map((detail) => `${detail.title[lang]}: ${detail.text[lang]}`),
-          ],
+          lines: job.focus ? [job.focus[lang]] : [],
+          bullets: job.details.map((detail) => detail[lang]),
         })),
+      },
+      {
+        title: t.sections.projects,
+        entries: projects.flatMap((project) =>
+          project.cv
+            ? [
+                {
+                  heading: `${project.name[lang]} | ${project.cv.tech[lang]}`,
+                  subheading: bare(project.repo),
+                  lines: [project.cv.text[lang]],
+                  bullets: [],
+                },
+              ]
+            : [],
+        ),
       },
       {
         title: t.sections.education,
         entries: education.map((item) => ({
           heading: `${item.course[lang]} · ${item.institution}`,
-          subheading: `${formatPeriod(item.start, item.end)}${item.inProgress ? ` (${t.labels.inProgress})` : ''}`,
+          subheading: formatStudy(item.start, item.end, t.labels),
           lines: [],
           bullets: [],
         })),

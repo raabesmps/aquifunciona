@@ -14,6 +14,11 @@ export function formatMonth(month: Month): string {
 
 export const formatPeriod = (start: Month, end: Month) => `${formatMonth(start)} – ${formatMonth(end)}`
 
+/** Período fechado, ou a matrícula ativa com o mês de início. */
+export function formatStudy(start: Month, end: Month | undefined, labels: { enrolled: string; startsIn: string }) {
+  return end ? formatPeriod(start, end) : `${labels.enrolled} · ${labels.startsIn} ${formatMonth(start)}`
+}
+
 /** Duração contando o mês inicial e o final. */
 export function formatDuration(start: Month, end: Month, lang: Lang): string {
   const [startYear, startMonth] = parts(start)

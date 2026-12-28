@@ -5,9 +5,7 @@ export const education: readonly Education[] = [
     id: 'anhembi',
     course: { pt: 'Engenharia de Software', en: 'Software Engineering' },
     institution: 'Anhembi Morumbi',
-    start: '2026-11',
-    end: '2030-12',
-    inProgress: true,
+    start: '2027-02',
   },
   {
     id: 'ifsp',
@@ -18,7 +16,6 @@ export const education: readonly Education[] = [
     institution: 'IFSP',
     start: '2015-02',
     end: '2017-02',
-    inProgress: false,
   },
 ]
 

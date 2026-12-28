@@ -5,6 +5,7 @@ import { buildCv } from '../../src/content/cv'
 import { certificates, education } from '../../src/content/education'
 import { experience } from '../../src/content/experience'
 import { email, profile } from '../../src/content/profile'
+import { projects } from '../../src/content/projects'
 import type { Lang } from '../../src/routes'
 import { forbidden } from './forbidden'
 
@@ -26,6 +27,7 @@ describe.each(['pt', 'en'] as Lang[])('currículo em PDF (%s)', (lang) => {
     expect(text).toContain(profile.name)
     expect(text).toContain(email)
     for (const job of experience) expect(text).toContain(job.company)
+    for (const project of projects) if (project.cv) expect(text).toContain(project.name[lang])
     for (const item of education) expect(text).toContain(item.institution)
     for (const item of certificates) expect(text).toContain(item.name[lang])
   })

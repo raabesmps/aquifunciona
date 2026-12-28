@@ -25,6 +25,8 @@ export const en: Dictionary = {
     result: 'Result',
     now: 'Now',
     inProgress: 'in progress',
+    enrolled: 'enrolled',
+    startsIn: 'starts',
     live: 'View live',
     code: 'Code',
     devlog: 'Read the devlog',
