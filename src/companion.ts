@@ -1,83 +1,107 @@
 /**
- * Único script das páginas de recrutadores: move o gato conforme a rolagem e
- * carrega os vídeos só quando chegam perto. Sem ele, a página fica completa,
+ * Único script das páginas de recrutadores além do tema: leva o gato de bloco
+ * em bloco conforme a rolagem e carrega os vídeos só quando chegam perto. Sem ele, a página fica completa,
  * com o gato parado e a primeira imagem de cada projeto.
  */
 const motion = matchMedia('(prefers-reduced-motion: no-preference)')
 const pause = document.querySelector<HTMLInputElement>('#pause-motion')
 const still = () => !motion.matches || pause?.checked === true
 
-function followScroll(cat: HTMLElement, hero: HTMLElement, sea: HTMLElement) {
-  const top = 72
-  let y = -100
-  let speed = 0
-  let frame = 0
-  let last = 0
-  let landedUntil = 0
+function hopper(cat: HTMLElement, perches: HTMLElement[]) {
+  const home = perches[0]!
+  const bubble = cat.querySelector<HTMLElement>('.bubble')
+  let current = home
+  let jump: Animation | undefined
+  let timer = 0
 
-  const goal = () => {
-    const start = hero.offsetHeight * 0.6
-    const end = Math.max(start + 1, document.documentElement.scrollHeight - innerHeight)
-    const progress = Math.min(1, Math.max(0, (scrollY - start) / (end - start)))
-    return top + progress * (innerHeight - top - cat.offsetHeight - 24)
+  /** Deslocamento do poleiro até a casa dele, onde o gato está no HTML. */
+  const offset = (perch: HTMLElement) => {
+    const from = home.getBoundingClientRect()
+    const to = perch.getBoundingClientRect()
+    return { x: to.right - from.right, y: to.bottom - from.bottom }
+  }
+  const translate = ({ x, y }: { x: number; y: number }) => `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`
+
+  const speak = () => {
+    if (!bubble) return
+    const line = current.dataset.line ?? ''
+    bubble.textContent = line
+    bubble.hidden = !line || still() || cat.dataset.state !== 'sit'
+    // o balão ocupa só o que sobra do poleiro, ao lado do gato
+    bubble.style.maxWidth = `${current.clientWidth - cat.offsetWidth - 10}px`
   }
 
-  const place = (state: string) => {
-    cat.dataset.state = state
-    cat.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`
-    cat.style.setProperty('--thread', `${Math.max(0, y).toFixed(1)}px`)
+  const settle = () => {
+    cat.style.transform = translate(offset(current))
+    cat.dataset.state = 'sit'
+    cat.dataset.perch = current.dataset.perch ?? ''
+    speak()
   }
 
-  const tick = (now: number) => {
-    const dt = last ? Math.min(0.1, (now - last) / 1000) : 0.016
-    last = now
-    frame = 0
-
-    const atSea = sea.getBoundingClientRect().top < innerHeight * 0.55
-    sea.classList.toggle('arrived', atSea)
-    if (scrollY < hero.offsetHeight * 0.6 || atSea) {
-      // fora de cena: na próxima vez ele cai de cima de novo
-      y = -100
-      speed = 0
-      last = 0
-      place('hidden')
-      return
+  const goTo = (next: HTMLElement) => {
+    const to = offset(next)
+    const from = offset(current)
+    // vindo de longe, entra pela borda da tela em vez de atravessar a página
+    const far = innerHeight * 0.6
+    if (Math.abs(to.y - from.y) > far) from.y = to.y - Math.sign(to.y - from.y) * far
+    current = next
+    cat.dataset.state = 'jump'
+    cat.dataset.perch = next.dataset.perch ?? ''
+    if (bubble) bubble.hidden = true
+    cat.style.transform = translate(to)
+    const peak = { x: (from.x + to.x) / 2 - 24, y: Math.min(from.y, to.y) - 60 }
+    jump = cat.animate([{ transform: translate(from) }, { transform: translate(peak) }, { transform: translate(to) }], {
+      duration: 520,
+      easing: 'cubic-bezier(.4, 0, .3, 1)',
+    })
+    jump.onfinish = () => {
+      jump = undefined
+      settle()
+      choose()
     }
+  }
 
-    const target = goal()
-    const gap = target - y
-    let state = 'hang'
+  /** Vai para o bloco que a pessoa está lendo: o último poleiro já no alto da tela. */
+  const choose = () => {
+    if (still() || jump) return
+    const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 4
+    const next =
+      scrollY <= 40
+        ? home
+        : perches
+            .filter((perch) => {
+              const box = perch.getBoundingClientRect()
+              return box.top >= 0 && box.bottom <= innerHeight * (atEnd ? 1 : 0.65)
+            })
+            .at(-1)
+    if (next && next !== current) goTo(next)
+  }
+
+  addEventListener(
+    'scroll',
+    () => {
+      clearTimeout(timer)
+      timer = window.setTimeout(choose, 90)
+    },
+    { passive: true },
+  )
+  // a página muda de altura (detalhes abertos, fonte, janela): reassenta sem pular
+  new ResizeObserver(() => {
+    if (!jump) settle()
+  }).observe(document.body)
+  pause?.addEventListener('change', () => {
+    if (pause.checked) jump?.finish()
+    speak()
+    choose()
+  })
+  motion.addEventListener('change', () => {
     if (still()) {
-      y = target
-    } else if (gap > 36 || speed > 0) {
-      state = 'fall'
-      speed = Math.min(1500, speed + 2400 * dt)
-      y += speed * dt
-      if (y >= target) {
-        y = target
-        speed = 0
-        state = 'land'
-        landedUntil = now + 260
-      }
-    } else if (Math.abs(gap) > 1) {
-      state = 'climb'
-      y += Math.sign(gap) * Math.min(Math.abs(gap), Math.max(60, Math.abs(gap) * 6) * dt)
-    } else {
-      y = target
-      if (now < landedUntil) state = 'land'
-    }
-    place(state)
-    if (state === 'hang') last = 0
-    else schedule()
-  }
-
-  const schedule = () => {
-    if (!frame) frame = requestAnimationFrame(tick)
-  }
-
-  addEventListener('scroll', schedule, { passive: true })
-  addEventListener('resize', schedule)
-  schedule()
+      current = home
+      settle()
+    } else choose()
+  })
+  settle()
+  choose()
 }
 
 function lazyVideo(screen: HTMLElement) {
@@ -138,16 +162,12 @@ function lazyVideo(screen: HTMLElement) {
   })
 }
 
-// o que está fora da tela não anima: poupa o processador do celular
-const stage = new IntersectionObserver((entries) => {
-  for (const entry of entries) entry.target.classList.toggle('offstage', !entry.isIntersecting)
-})
-document.querySelectorAll('.portrait, .shelf, .night-sea').forEach((element) => stage.observe(element))
-
-const cat = document.querySelector<HTMLElement>('.climber')
-const hero = document.querySelector<HTMLElement>('.hero')
-const sea = document.querySelector<HTMLElement>('.night-sea')
-if (cat && hero && sea) followScroll(cat, hero, sea)
-document.querySelectorAll<HTMLElement>('[data-webm]').forEach(lazyVideo)
+const cat = document.querySelector<HTMLElement>('.cat-hopper')
+const perches = [...document.querySelectorAll<HTMLElement>('.perch')]
+if (cat && perches.length) hopper(cat, perches)
+// vídeo fica fora do caminho crítico: só depois de a página terminar de carregar
+const videos = () => document.querySelectorAll<HTMLElement>('[data-webm]').forEach(lazyVideo)
+if (document.readyState === 'complete') videos()
+else addEventListener('load', videos, { once: true })
 
 export {}

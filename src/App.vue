@@ -20,11 +20,15 @@ const sections = ['projects', 'experience', 'stack', 'contact'] as const
         <li v-for="id in sections" :key="id"><a :href="`#${id}`">{{ t.sections[id] }}</a></li>
       </ul>
     </nav>
-    <label v-if="route.page === 'home'" class="pause">
-      <input id="pause-motion" type="checkbox">
-      <AppIcon :path="glyphs.pause" />
-      <span>{{ t.labels.pauseMotion }}</span>
+    <label v-if="route.page === 'home'" class="tool pause" :title="t.labels.pauseMotion">
+      <input id="pause-motion" type="checkbox" class="sr-only" :aria-label="t.labels.pauseMotion">
+      <AppIcon :path="glyphs.pause" class="when-running" />
+      <AppIcon :path="glyphs.play" class="when-stopped" />
     </label>
+    <button type="button" class="tool theme" data-theme-toggle :aria-label="t.labels.theme" :title="t.labels.theme">
+      <AppIcon :path="glyphs.moon" class="to-dark" />
+      <AppIcon :path="glyphs.sun" class="to-light" />
+    </button>
     <a
       class="language"
       :href="otherLanguage.page === 'notFound' ? routeFor('home', otherLanguage.lang).path : otherLanguage.path"

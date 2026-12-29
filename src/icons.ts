@@ -11,7 +11,6 @@ import {
 
 interface Brand {
   path: string
-  hex: string
 }
 
 const brands: Record<string, Brand> = {

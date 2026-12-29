@@ -3,12 +3,19 @@ import { brandFor } from '../icons'
 import AppIcon from './AppIcon.vue'
 
 defineProps<{ items: readonly string[]; label: string }>()
+
+/** Sem ícone de marca, a ficha mostra as iniciais no mesmo quadrado. */
+const initials = (name: string) => {
+  const words = name.replace(/\(.*\)/, '').trim().split(/[\s/.-]+/)
+  return (words.length > 1 ? words[0]![0]! + words[1]![0]! : words[0]!.slice(0, 2)).toUpperCase()
+}
 </script>
 
 <template>
   <ul class="chips" :aria-label="label">
-    <li v-for="item in items" :key="item">
-      <AppIcon v-if="brandFor(item)" :path="brandFor(item)!.path" :color="`#${brandFor(item)!.hex}`" />
+    <li v-for="item in items" :key="item" :class="{ wide: item.length > 17 }">
+      <AppIcon v-if="brandFor(item)" :path="brandFor(item)!.path" />
+      <span v-else class="monogram" aria-hidden="true">{{ initials(item) }}</span>
       {{ item }}
     </li>
   </ul>

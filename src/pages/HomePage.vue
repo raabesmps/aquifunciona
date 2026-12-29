@@ -1,27 +1,24 @@
 <script setup lang="ts">
-import AppIcon from '../components/AppIcon.vue'
-import CatClimber from '../components/CatClimber.vue'
+import CatHopper from '../components/CatHopper.vue'
+import CatPerch from '../components/CatPerch.vue'
 import ContactLinks from '../components/ContactLinks.vue'
 import JobList from '../components/JobList.vue'
-import NightSea from '../components/NightSea.vue'
-import OrangeCat from '../components/OrangeCat.vue'
 import ProjectList from '../components/ProjectList.vue'
-import SleepingCat from '../components/SleepingCat.vue'
 import TechChips from '../components/TechChips.vue'
 import { certificates, education } from '../content/education'
 import { formatStudy } from '../content/dates'
+import { experience } from '../content/experience'
 import { profile } from '../content/profile'
 import { stack } from '../content/stack'
 import { dictionaries } from '../i18n'
-import { brandFor } from '../icons'
 import { routeFor, type Lang } from '../routes'
 
 const props = defineProps<{ lang: Lang }>()
 const t = dictionaries[props.lang]
-const satellites = profile.mainStack.flatMap((name) => {
-  const brand = brandFor(name)
-  return brand ? [{ name, ...brand }] : []
-})
+
+/** Três resultados do currículo que cabem numa linha cada: o motivo para chamar. */
+const [recent, first] = experience
+const proof = [recent!.highlights[0]!, recent!.highlights[3]!, first!.highlights[0]!]
 </script>
 
 <template>
@@ -35,36 +32,36 @@ const satellites = profile.mainStack.flatMap((name) => {
       </div>
       <p class="tagline">{{ profile.tagline[lang] }}</p>
       <TechChips class="main-stack" :items="profile.mainStack" :label="t.labels.mainStack" />
-      <ContactLinks :lang="lang" />
     </div>
-    <div class="stage">
-      <div class="portrait">
-        <span class="track" aria-hidden="true" />
-        <div class="orbit" aria-hidden="true">
-          <span v-for="(item, index) in satellites" :key="item.name" :class="['satellite', `s${index}`]">
-            <i><AppIcon :path="item.path" :color="`#${item.hex}`" /></i>
-          </span>
-        </div>
-        <OrangeCat />
-      </div>
+    <ul class="proof" :aria-label="t.labels.proof">
+      <li v-for="item in proof" :key="item.label.pt"><strong>{{ item.value[lang] }}</strong> <span>{{ item.label[lang] }}</span></li>
+    </ul>
+    <ContactLinks :lang="lang" />
+    <div class="welcome">
+      <CatPerch id="hero" :lang="lang">
+        <CatHopper />
+      </CatPerch>
       <a class="devplay-door" :href="routeFor('devplay', lang).path">{{ t.home.devplayLink }}</a>
     </div>
   </div>
 
   <section aria-labelledby="projects">
+    <CatPerch id="projects" :lang="lang" />
     <h2 id="projects">{{ t.sections.projects }}</h2>
     <ProjectList :lang="lang" />
   </section>
 
   <section aria-labelledby="experience">
+    <CatPerch id="experience" :lang="lang" />
     <h2 id="experience">{{ t.sections.experience }}</h2>
     <JobList :lang="lang" />
   </section>
 
   <section aria-labelledby="stack">
+    <CatPerch id="stack" :lang="lang" />
     <h2 id="stack">{{ t.sections.stack }}</h2>
     <div class="areas">
-      <div v-for="area in stack" :key="area.id" class="card">
+      <div v-for="area in stack" :key="area.id" class="card area">
         <h3>{{ area.title[lang] }}</h3>
         <TechChips :items="area.items.map((item) => item[lang])" :label="area.title[lang]" />
       </div>
@@ -72,33 +69,37 @@ const satellites = profile.mainStack.flatMap((name) => {
   </section>
 
   <section aria-labelledby="education">
+    <CatPerch id="education" :lang="lang" />
     <h2 id="education">{{ t.sections.education }}</h2>
-    <ul class="studies">
-      <li v-for="item in education" :key="item.id" class="card">
-        <strong>{{ item.course[lang] }}</strong>
-        <span>{{ item.institution }}</span>
-        <span class="period">{{ formatStudy(item.start, item.end, t.labels) }}</span>
-      </li>
-    </ul>
-  </section>
-
-  <section aria-labelledby="certificates">
-    <h2 id="certificates">{{ t.sections.certificates }}</h2>
-    <div class="shelf">
-      <SleepingCat />
-      <ul class="books">
-        <li v-for="item in certificates" :key="item.id">{{ item.name[lang] }} · {{ item.issuer[lang] }} ({{ item.year }})</li>
+    <div class="card background">
+      <ul class="entries">
+        <li v-for="item in education" :key="item.id">
+          <strong>{{ item.course[lang] }}</strong>
+          <span>{{ item.institution }} · {{ formatStudy(item.start, item.end, t.labels) }}</span>
+        </li>
       </ul>
+      <div>
+        <h3>{{ t.sections.certificates }}</h3>
+        <ul class="entries">
+          <li v-for="item in certificates" :key="item.id">
+            <strong>{{ item.name[lang] }}</strong>
+            <span>{{ item.issuer[lang] }} ({{ item.year }})</span>
+          </li>
+        </ul>
+      </div>
+      <div>
+        <h3>{{ t.sections.languages }}</h3>
+        <ul class="entries">
+          <li v-for="item in profile.languages" :key="item.pt">{{ item[lang] }}</li>
+        </ul>
+      </div>
     </div>
   </section>
 
-  <section aria-labelledby="languages">
-    <h2 id="languages">{{ t.sections.languages }}</h2>
-    <ul class="languages">
-      <li v-for="item in profile.languages" :key="item.pt" class="card">{{ item[lang] }}</li>
-    </ul>
+  <section class="contact" aria-labelledby="contact">
+    <CatPerch id="contact" :lang="lang" />
+    <h2 id="contact">{{ t.sections.contact }}</h2>
+    <p>{{ profile.contactInvite[lang] }}</p>
+    <ContactLinks :lang="lang" />
   </section>
-
-  <NightSea :lang="lang" />
-  <CatClimber />
 </template>

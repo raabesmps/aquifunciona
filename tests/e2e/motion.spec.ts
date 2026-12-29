@@ -1,93 +1,118 @@
 import { expect, test, type Page } from '@playwright/test'
 
-const small = { width: 360, height: 640 }
-
 // a animação corre por quadro: em máquina cheia ela leva mais tempo
 test.describe.configure({ timeout: 90_000 })
 
-const scrollTo = (page: Page, ratio: number) =>
-  page.evaluate((r) => {
-    window.scrollTo({ top: r * (document.documentElement.scrollHeight - innerHeight), behavior: 'instant' })
-  }, ratio)
+// Falas de teste no tamanho máximo. As de verdade só entram depois de aprovadas.
+const line = 'Fala de teste com o tamanho-teto'
 
-const catTop = (page: Page) => page.locator('.climber').evaluate((cat) => cat.getBoundingClientRect().top)
-
-/** Espera o gato parar de se deslocar (o balanço no lugar não conta). */
-const settled = (page: Page) => expect(page.locator('.climber')).toHaveAttribute('data-state', /^(hang|land|hidden)$/, { timeout: 20_000 })
-
-test('o gato cai quando a página desce e escala quando sobe', async ({ page }) => {
+const open = async (page: Page) => {
   await page.goto('/')
-  const cat = page.locator('.climber')
-  await expect(cat).toHaveAttribute('data-state', 'hidden')
-
-  // registra por onde ele passou: a queda é curta demais para flagrar num instante
-  await cat.evaluate((element) => {
-    new MutationObserver(() => {
-      element.dataset.seen = `${element.dataset.seen ?? ''} ${element.dataset.state}`
-    }).observe(element, { attributeFilter: ['data-state'] })
-  })
-  const move = async (ratio: number, state: 'fall' | 'climb') => {
-    await cat.evaluate((element) => (element.dataset.seen = ''))
-    await scrollTo(page, ratio)
-    await expect(cat).toHaveAttribute('data-seen', new RegExp(state), { timeout: 20_000 })
-    await settled(page)
-    return catTop(page)
-  }
-
-  const high = await move(0.3, 'fall')
-  const low = await move(0.75, 'fall')
-  expect(low).toBeGreaterThan(high)
-  expect(await move(0.3, 'climb')).toBeLessThan(low)
-})
-
-test('no fim da página ele desce do fio e fica no mar do contato', async ({ page }) => {
-  await page.goto('/')
-  await scrollTo(page, 1)
-  await expect(page.locator('.night-sea')).toHaveClass(/arrived/)
-  await expect(page.locator('.climber')).toHaveAttribute('data-state', 'hidden')
-  await expect(page.locator('.night-sea .cat')).toBeVisible()
-})
-
-for (const viewport of [small, { width: 412, height: 823 }, { width: 1280, height: 800 }]) {
-  test(`o gato não cobre texto nem botão em ${viewport.width}px`, async ({ page }) => {
-    await page.setViewportSize(viewport)
-    await page.goto('/')
-    await page.evaluate(() => {
-      for (const details of document.querySelectorAll('details')) details.open = true
-    })
-
-    const covered: string[] = []
-    for (let step = 1; step <= 12; step++) {
-      await scrollTo(page, step / 13)
-      await page.waitForTimeout(150)
-      await settled(page)
-      covered.push(
-        ...(await page.evaluate(() => {
-          const cat = document.querySelector('.climber')!
-          if ((cat as HTMLElement).dataset.state === 'hidden') return []
-          const box = cat.getBoundingClientRect()
-          const hits = (other: DOMRect) =>
-            other.width > 0 && other.left < box.right && other.right > box.left && other.top < box.bottom && other.bottom > box.top
-          const found: string[] = []
-          const texts = document.createTreeWalker(document.querySelector('main')!, NodeFilter.SHOW_TEXT)
-          for (let node = texts.nextNode(); node; node = texts.nextNode()) {
-            if (!node.textContent?.trim() || node.parentElement?.closest('.sr-only')) continue
-            const range = document.createRange()
-            range.selectNodeContents(node)
-            if ([...range.getClientRects()].some(hits)) found.push(node.textContent.trim())
-          }
-          for (const control of document.querySelectorAll('main a, main button, main summary')) {
-            if (hits(control.getBoundingClientRect())) found.push(control.textContent?.trim() || control.tagName)
-          }
-          return found
-        })),
-      )
+  await page.evaluate((text) => {
+    for (const perch of document.querySelectorAll<HTMLElement>('.perch:not([data-perch="between"])')) {
+      perch.dataset.line = text
     }
-    expect(covered).toEqual([])
+  }, line)
+}
+
+/** Rola até o poleiro de um bloco e espera o gato pousar nele. */
+const visit = async (page: Page, id: string) => {
+  await page.evaluate((target) => {
+    const perch = document.querySelector(`[data-perch="${target}"]`)!
+    // o bloco um pouco abaixo do alto, como fica em quem está lendo; o hero é o topo
+    const top = target === 'hero' ? 0 : perch.getBoundingClientRect().top + scrollY - 200
+    window.scrollTo({ top, behavior: 'instant' })
+  }, id)
+  const cat = page.locator('.cat-hopper')
+  await expect(cat).toHaveAttribute('data-perch', id, { timeout: 20_000 })
+  await expect(cat).toHaveAttribute('data-state', 'sit', { timeout: 20_000 })
+}
+
+/** Textos e controles que o gato ou o balão estejam cobrindo. */
+const covered = (page: Page) =>
+  page.evaluate(() => {
+    const boxes = [...document.querySelectorAll('.cat-hopper svg, .bubble')].map((node) => node.getBoundingClientRect()).filter((box) => box.width > 0)
+    const hits = (other: DOMRect) =>
+      other.width > 0 && boxes.some((box) => other.left < box.right && other.right > box.left && other.top < box.bottom && other.bottom > box.top)
+    const found: string[] = []
+    const texts = document.createTreeWalker(document.querySelector('main')!, NodeFilter.SHOW_TEXT)
+    for (let node = texts.nextNode(); node; node = texts.nextNode()) {
+      if (!node.textContent?.trim() || node.parentElement?.closest('.sr-only, .bubble, details:not([open]) > :not(summary)')) continue
+      const range = document.createRange()
+      range.selectNodeContents(node)
+      if ([...range.getClientRects()].some(hits)) found.push(node.textContent.trim())
+    }
+    for (const control of document.querySelectorAll('a, button, summary, label')) {
+      if (hits(control.getBoundingClientRect())) found.push(control.textContent?.trim() || control.tagName)
+    }
+    return found
+  })
+
+const blocks = ['projects', 'experience', 'stack', 'education', 'contact']
+
+for (const viewport of [{ width: 360, height: 640 }, { width: 412, height: 823 }, { width: 1280, height: 800 }]) {
+  test(`o gato pula de bloco em bloco e não cobre texto nem botão em ${viewport.width}px`, async ({ page }) => {
+    await page.setViewportSize(viewport)
+    await open(page)
+    for (const id of blocks) {
+      await visit(page, id)
+      await expect(page.locator('.bubble')).toHaveText(line)
+      await expect(page.locator('.bubble')).toBeInViewport({ ratio: 1 })
+      expect(await covered(page), id).toEqual([])
+    }
+    await visit(page, 'hero')
+    expect(await covered(page), 'hero').toEqual([])
   })
 }
 
-test('vídeo não pesa na abertura e só carrega quando o projeto chega à tela', async ({ page }) => {
+test('bloco sem fala aprovada fica sem balão', async ({ page }) => {
+  await page.goto('/')
+  await page.evaluate(() => document.querySelectorAll('.perch').forEach((perch) => perch.removeAttribute('data-line')))
+  await visit(page, 'stack')
+  await expect(page.locator('.bubble')).toBeHidden()
+})
+
+test('com "Pausar animações" o gato fica onde está, sem balão', async ({ page }) => {
+  await open(page)
+  await visit(page, 'projects')
+  // marca sem rolar até o cabeçalho, para o gato não voltar ao topo antes da pausa
+  await page.locator('#pause-motion').evaluate((box: HTMLInputElement) => {
+    box.checked = true
+    box.dispatchEvent(new Event('change'))
+  })
+  await expect(page.getByRole('checkbox', { name: 'Pausar animações' })).toBeChecked()
+  await expect(page.locator('.bubble')).toBeHidden()
+
+  await page.locator('[data-perch="stack"]').scrollIntoViewIfNeeded()
+  await page.waitForTimeout(700)
+  await expect(page.locator('.cat-hopper')).toHaveAttribute('data-perch', 'projects')
+  await expect.poll(() => page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running').length)).toBe(0)
+})
+
+test('com movimento reduzido o gato fica parado no hero, sem balão', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await open(page)
+  await page.locator('[data-perch="stack"]').scrollIntoViewIfNeeded()
+  await page.waitForTimeout(700)
+  await expect(page.locator('.cat-hopper')).toHaveAttribute('data-perch', 'hero')
+  await expect(page.locator('.bubble')).toBeHidden()
+  await page.locator('.screen').first().scrollIntoViewIfNeeded()
+  await page.waitForTimeout(500)
+  await expect(page.locator('video')).toHaveCount(0)
+  expect(await page.evaluate(() => document.getAnimations().length)).toBe(0)
+})
+
+test('"Mais projetos" começa fechado e abre sob demanda', async ({ page }) => {
+  await page.goto('/')
+  const more = page.locator('details.more')
+  await expect(more.getByRole('link').first()).toBeHidden()
+  await more.locator('summary').click()
+  await expect(more.getByRole('link')).toHaveCount(6)
+  await expect(more.getByRole('link').first()).toBeVisible()
+})
+
+test('vídeo não pesa na abertura no celular e só carrega quando o projeto chega à tela', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 })
   const videos: string[] = []
   page.on('request', (request) => {
     if (/\.(webm|mp4)$/.test(request.url())) videos.push(request.url())
@@ -115,34 +140,14 @@ test('o botão do vídeo pausa e retoma', async ({ page, browserName }) => {
   await expect(screen).toHaveAttribute('data-playing', 'true')
 })
 
-test('"Pausar animações" para tudo o que se mexe', async ({ page, browserName }) => {
-  await page.goto('/')
-  await page.getByRole('checkbox', { name: 'Pausar animações' }).check()
-  const running = () => page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running').length)
-  await expect.poll(running).toBe(0)
-
-  await page.locator('.screen').first().scrollIntoViewIfNeeded()
-  await page.waitForTimeout(500)
-  if (browserName === 'chromium') expect(await page.locator('video').count()).toBe(0)
-  await expect.poll(running).toBe(0)
-})
-
-test('com movimento reduzido nada se mexe sozinho', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.goto('/')
-  await expect(page.locator('.climber')).toBeHidden()
-  await page.locator('.screen').first().scrollIntoViewIfNeeded()
-  await page.waitForTimeout(500)
-  await expect(page.locator('video')).toHaveCount(0)
-  expect(await page.evaluate(() => document.getAnimations().length)).toBe(0)
-})
-
-test('sem JavaScript os projetos mostram a primeira tela e o gato do fio não aparece', async ({ browser }) => {
+test('sem JavaScript a página fica completa, com o gato parado e sem botão de tema', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false })
   const page = await context.newPage()
   await page.goto('/')
   await expect(page.locator('.screen img')).toHaveCount(3)
   await expect(page.locator('.screen button').first()).toBeHidden()
-  await expect(page.locator('.climber')).toBeHidden()
+  await expect(page.locator('.cat-hopper')).toBeVisible()
+  await expect(page.locator('.bubble')).toBeHidden()
+  await expect(page.locator('[data-theme-toggle]')).toBeHidden()
   await context.close()
 })

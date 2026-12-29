@@ -19,6 +19,7 @@ for (const [path, cv] of [
         hero.locator('.meta p').first(),
         hero.locator('.meta p').last(),
         hero.locator('.chips'),
+        hero.locator('.proof'),
         hero.getByRole('link', { name: cv }),
         hero.getByRole('link', { name: 'LinkedIn' }),
         hero.getByRole('link', { name: /e-?mail/i }),
@@ -36,8 +37,12 @@ for (const [path, cv] of [
       await page.goto(path)
       await page.evaluate(() => document.fonts.ready)
       const wrapped = await page.evaluate(() =>
-        [...document.querySelectorAll('h1, h2, h3, .hero .role, .hero .meta p')]
-          .filter((node) => node.getBoundingClientRect().height > parseFloat(getComputedStyle(node).lineHeight) * 1.5)
+        [...document.querySelectorAll('h1, h2, h3, .hero .role, .hero .meta p, .hero .proof li')]
+          .filter((node) => {
+            const style = getComputedStyle(node)
+            const padding = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom)
+            return node.getBoundingClientRect().height - padding > parseFloat(style.lineHeight) * 1.5
+          })
           .map((node) => node.textContent),
       )
       expect(wrapped).toEqual([])
@@ -49,7 +54,7 @@ test('os detalhes da experiência abrem sem JavaScript', async ({ browser }) => 
   const context = await browser.newContext({ javaScriptEnabled: false })
   const page = await context.newPage()
   await page.goto('/')
-  const details = page.locator('details').first()
+  const details = page.locator('.job details').first()
   await expect(details.locator('li').first()).toBeHidden()
   await details.locator('summary').click()
   await expect(details.locator('li').first()).toBeVisible()

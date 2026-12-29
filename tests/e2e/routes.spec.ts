@@ -51,7 +51,7 @@ for (const [path, file] of [
 }
 
 for (const path of ['/', '/en']) {
-  test(`${path} baixa só o script leve do gato e dos vídeos`, async ({ page }) => {
+  test(`${path} baixa só o tema e o script leve do gato`, async ({ page }) => {
     const scripts: string[] = []
     page.on('request', (request) => {
       if (request.resourceType() === 'script') scripts.push(request.url())
@@ -60,12 +60,13 @@ for (const path of ['/', '/en']) {
     await page.goto(path)
     await page.waitForTimeout(500)
 
-    expect(scripts).toHaveLength(1)
-    expect(scripts[0]).toContain('/_app/companion-')
+    expect(scripts).toHaveLength(2)
+    expect(scripts.some((url) => url.endsWith('/theme.js'))).toBe(true)
+    expect(scripts.some((url) => url.includes('/_app/companion-'))).toBe(true)
   })
 }
 
-test('a 404 não baixa nenhum JavaScript', async ({ page }) => {
+test('a 404 baixa só o tema', async ({ page }) => {
   const scripts: string[] = []
   page.on('request', (request) => {
     if (request.resourceType() === 'script') scripts.push(request.url())
@@ -74,7 +75,7 @@ test('a 404 não baixa nenhum JavaScript', async ({ page }) => {
   await page.goto('/nao-existe')
   await page.waitForTimeout(500)
 
-  expect(scripts).toEqual([])
+  expect(scripts.map((url) => new URL(url).pathname)).toEqual(['/theme.js'])
 })
 
 test('o /devplay carrega o próprio código', async ({ page }) => {
