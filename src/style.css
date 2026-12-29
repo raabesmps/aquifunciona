@@ -226,7 +226,8 @@ h4 {
   margin-right: auto;
   font-family: var(--display);
   font-size: var(--t-md);
-  white-space: nowrap;
+  /* sem espaço, a marca vai para duas linhas em vez de sair pela esquerda */
+  line-height: 1.1;
 }
 
 .brand::before {
@@ -1341,6 +1342,13 @@ details.more > summary {
   .languages { grid-area: languages; }
 }
 
+/* tablet: o menu aparece, mas com menos espaço entre os itens */
+@media (min-width: 46rem) and (max-width: 56rem) {
+  .site-header nav ul {
+    gap: var(--s2);
+  }
+}
+
 @media (max-width: 45.99rem) {
   /* a primeira tela precisa caber: nome, especialidade, stack e contatos */
   .hero {
@@ -1384,17 +1392,12 @@ details.more > summary {
   }
 }
 
-/* em telas estreitas a marca vai para duas linhas, em vez de sair pela esquerda */
+/* telas estreitas: menos folga na barra */
 @media (max-width: 23.5rem) {
   .bar {
     gap: var(--s05);
   }
 
-  .site-header .brand {
-    max-width: 7rem;
-    line-height: 1.1;
-    white-space: normal;
-  }
 }
 
 @media (max-width: 21rem) {
