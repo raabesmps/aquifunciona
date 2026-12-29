@@ -2,6 +2,7 @@
  * O que buscadores, redes sociais e assistentes de IA leem. Tudo sai do
  * conteúdo aprovado em src/content; nada é escrito aqui em nome de ninguém.
  */
+import { experienceClaim, sentence } from './content/metrics'
 import { profile } from './content/profile'
 import { projects } from './content/projects'
 import { dictionaries } from './i18n'
@@ -13,9 +14,10 @@ export const absolute = (path: string) => new URL(path, `${SITE}/`).href
 
 /** Frase factual: quem é, o que faz e a disponibilidade. */
 export const about = (lang: Lang) =>
-  `${profile.name}, ${profile.role[lang]} (${profile.level[lang]}). ${profile.tagline[lang]} ${profile.availability[lang]}.`
+  `${profile.name}, ${profile.role[lang]}. ${profile.focus[lang]}. ${sentence(experienceClaim[lang])}. ${profile.availability[lang]}.`
 
-const indexable = routes.filter((route) => route.page !== 'notFound')
+/** O DevPlay não é anunciado: sem sitemap, cartão nem dados estruturados. */
+const indexable = routes.filter((route) => route.page === 'home')
 
 export interface Seo {
   canonical: string
@@ -53,9 +55,9 @@ const jsonLd = (lang: Lang) =>
     ],
   }).replaceAll('<', '\\u003c')
 
-/** A 404 não tem canonical nem cartão: nunca é indexada. */
+/** 404 e DevPlay não têm canonical nem cartão: não são indexadas. */
 export function seoFor(route: Route): Seo | undefined {
-  if (route.page === 'notFound') return undefined
+  if (route.page !== 'home') return undefined
   const other: Lang = route.lang === 'pt' ? 'en' : 'pt'
   return {
     canonical: absolute(route.path),

@@ -2,11 +2,11 @@ const escape = (value) =>
   value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
 
 /**
- * 404 nunca é indexada. Builds de preview do Netlify (variável CONTEXT)
- * também não.
+ * Só a home é indexada: a 404 nunca, e o DevPlay enquanto não for anunciado.
+ * Builds de preview do Netlify (variável CONTEXT) também não.
  */
 export function shouldNoindex(page, context) {
-  return page === 'notFound' || (context !== undefined && context !== 'production')
+  return page !== 'home' || (context !== undefined && context !== 'production')
 }
 
 const meta = (key, name, value) => `<meta ${key}="${name}" content="${escape(value)}" />`

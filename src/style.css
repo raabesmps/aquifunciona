@@ -362,10 +362,13 @@ h4 {
   color: var(--accent);
 }
 
-.level {
-  margin: 0;
-  color: var(--muted);
-  font-size: var(--t-sm);
+/* a especialidade pesa menos que o cargo e mais que o resumo */
+.focus {
+  margin: var(--s05) 0 0;
+  font-size: var(--t-md);
+  font-weight: 700;
+  line-height: 1.35;
+  text-wrap: balance;
 }
 
 .summary {
@@ -469,15 +472,21 @@ h4 {
 }
 
 .proof li {
-  display: flex;
-  align-items: baseline;
-  gap: var(--s1);
-  padding: 0.35rem 0.75rem;
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr);
+  align-items: center;
+  gap: var(--s15);
+  padding: var(--s1) var(--s15);
   font-size: var(--t-xs);
+  line-height: 1.35;
+}
+
+.proof span {
+  text-wrap: balance;
 }
 
 .proof strong {
-  min-width: 3.4rem;
+  white-space: nowrap;
   color: var(--accent);
   font-family: var(--display);
   font-size: var(--t-lg);
@@ -502,8 +511,7 @@ h4 {
 }
 
 .contacts a,
-.links a,
-.devplay-door {
+.links a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -543,8 +551,10 @@ h4 {
   background: var(--soft);
 }
 
+/* a prateleira do gato: o mesmo chão das linhas de título */
 .floor {
   position: relative;
+  border-bottom: 4px solid var(--plum);
 }
 
 .yarn-home {
@@ -557,12 +567,6 @@ h4 {
 /* quando ele brinca em casa, é este novelo que está na pata */
 .floor:has(.cat-hopper[data-perch='hero'][data-act='yarn']) .yarn-home {
   visibility: hidden;
-}
-
-.devplay-door {
-  border-color: var(--plum);
-  background: var(--plum);
-  color: var(--on-plum);
 }
 
 /* seções: três cores, cada uma com sua etiqueta */
@@ -1272,29 +1276,23 @@ details.more > summary {
     padding-top: var(--s3);
   }
 
+  /* no tablet a coluna é estreita: o nome encolhe um pouco para caber numa linha */
+  h1 { font-size: clamp(2.75rem, 6.2vw, var(--t-name)); }
+
   .intro { grid-area: intro; display: flex; flex-direction: column; justify-content: center; gap: 0.35rem; }
   .available { grid-area: available; justify-self: end; align-self: start; }
-  .proof { grid-area: proof; grid-template-columns: 1fr 1fr; gap: var(--s2); }
+  .proof { grid-area: proof; gap: var(--s2); }
   .welcome { grid-area: welcome; }
 
   .proof li {
-    flex-direction: column;
-    justify-content: center;
-    gap: 0;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
     padding: var(--s2);
     font-size: var(--t-sm);
-    line-height: 1.35;
   }
 
   .proof strong { font-size: var(--t-metric); }
 
   .proof li:first-child {
-    grid-column: span 2;
-    flex-direction: row;
-    justify-content: flex-start;
-    align-items: center;
-    gap: var(--s2);
-    font-size: var(--t-md);
     font-weight: 700;
   }
 
@@ -1328,8 +1326,9 @@ details.more > summary {
     grid-template-columns: repeat(4, 1fr);
   }
 
+  /* três colunas só quando cabem: no tablet com fonte larga viram duas */
   .areas {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(15.5rem, 1fr));
   }
 
   .background {
@@ -1343,7 +1342,7 @@ details.more > summary {
 }
 
 @media (max-width: 45.99rem) {
-  /* a primeira tela precisa caber: nome, stack, contatos e os três números */
+  /* a primeira tela precisa caber: nome, especialidade, stack e contatos */
   .hero {
     padding-top: var(--s1);
   }
@@ -1378,16 +1377,34 @@ details.more > summary {
     gap: 0.35rem;
   }
 
-  /* a frase do número cabe em uma linha até em 360px */
-  .proof li {
-    padding-block: var(--s05);
-    font-size: clamp(0.75rem, 3.4vw, var(--t-xs));
-  }
-
   /* no celular a tela do projeto fica logo abaixo do título, à direita ou à esquerda */
   .project[data-screen='left'] .project-head {
     flex-direction: row-reverse;
     text-align: right;
+  }
+}
+
+/* em telas estreitas a marca vai para duas linhas, em vez de sair pela esquerda */
+@media (max-width: 23.5rem) {
+  .bar {
+    gap: var(--s05);
+  }
+
+  .site-header .brand {
+    max-width: 7rem;
+    line-height: 1.1;
+    white-space: normal;
+  }
+}
+
+@media (max-width: 21rem) {
+  .tool {
+    width: 36px;
+    height: 36px;
+  }
+
+  .site-header .language {
+    font-size: var(--t-xs);
   }
 }
 
@@ -1398,14 +1415,12 @@ details.more > summary {
 
   .contacts a,
   .links a,
-  .devplay-door,
   .tool {
     transition: translate 0.2s cubic-bezier(0.3, 1.6, 0.5, 1);
   }
 
   .contacts a:hover,
-  .links a:hover,
-  .devplay-door:hover {
+  .links a:hover {
     translate: 0 -3px;
   }
 

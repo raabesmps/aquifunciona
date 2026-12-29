@@ -106,7 +106,7 @@ for (const viewport of [{ width: 360, height: 640 }, { width: 1280, height: 800 
     await expect(footer).toContainText('Raabe Sampaio')
     await expect(footer).toContainText('Disponível para vagas remotas')
     await expect(footer).toContainText(`© ${new Date().getFullYear()}`)
-    await expect(footer.getByRole('link', { name: 'Abrir o /devplay' })).toBeVisible()
+    await expect(footer.locator('a[href*="devplay"]')).toHaveCount(0)
   })
 }
 

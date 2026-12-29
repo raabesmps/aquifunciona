@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { profile } from '../content/profile'
 import { dictionaries } from '../i18n'
-import { routeFor, type Lang } from '../routes'
+import type { Lang } from '../routes'
 import CatPerch from './CatPerch.vue'
 import ContactLinks from './ContactLinks.vue'
 
@@ -27,7 +27,6 @@ const year = new Date().getFullYear()
             <nav :aria-label="t.sections.contact">
               <ul>
                 <li v-for="id in (['projects', 'experience', 'stack'] as const)" :key="id"><a :href="`#${id}`">{{ t.sections[id] }}</a></li>
-                <li><a :href="routeFor('devplay', lang).path">{{ t.home.devplayLink }}</a></li>
               </ul>
             </nav>
             <p>© {{ year }}</p>

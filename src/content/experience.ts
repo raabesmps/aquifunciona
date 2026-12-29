@@ -11,16 +11,20 @@ export const experience: readonly Job[] = [
     focus: { pt: 'Desenvolvimento full stack', en: 'Full stack development' },
     tech: ['PHP', 'Laravel', 'Vue.js', 'Vindi', 'eNotas', 'RabbitMQ', 'Amazon SQS', 'Python', 'Apache Airflow', 'Figma', 'Sentry', 'Grafana', 'OpenAI', 'Claude Code', 'PHPUnit', 'GitLab CI/CD', 'Azure DevOps'],
     highlights: [
-      { value: { pt: metrics.paymentConversion, en: metrics.paymentConversion }, label: { pt: 'na conversão de pagamentos', en: 'in payment conversion' } },
-      { value: { pt: `−${metrics.disconnectionIncidents}`, en: `−${metrics.disconnectionIncidents}` }, label: { pt: 'em incidentes de desconexão', en: 'in disconnection incidents' } },
+      { value: { pt: metrics.newPurchasesShare, en: metrics.newPurchasesShare }, label: { pt: 'das novas compras via PIX e boleto', en: 'of new purchases via PIX and boleto' } },
+      { value: { pt: metrics.schedulingErrorsCut, en: metrics.schedulingErrorsCut }, label: { pt: 'em erros de agendamento por desconexão', en: 'in scheduling errors due to disconnected accounts' } },
       { value: { pt: '10', en: '10' }, label: { pt: 'plataformas com renovação de conexão implementada em 10 dias', en: 'platforms with connection renewal implemented in 10 days' } },
-      { value: { pt: '5 mil+', en: '5K+' }, label: { pt: 'clientes na migração que apoiei', en: 'customers in a migration I supported' } },
+      { value: metrics.payingCustomers, label: { pt: 'clientes pagantes', en: 'paying customers' } },
       { value: { pt: '100+', en: '100+' }, label: { pt: 'repositórios em migração no GitLab que apoiei', en: 'repositories in a GitLab migration I supported' } },
     ],
     details: [
       {
-        pt: 'Evoluí o checkout em Laravel e Vue.js com dois gateways de pagamento, tokenização de cartões, Pix, boleto e parcelamento com e sem juros. As melhorias de usabilidade e as novas opções contribuíram para um aumento de 70% na conversão de pagamentos.',
-        en: 'Evolved the Laravel and Vue.js checkout with two payment gateways, card tokenization, Pix, boleto and installments with and without interest. The usability improvements and new options contributed to a 70% increase in payment conversion.',
+        pt: 'Implementei pagamentos via PIX e boleto, eliminando a dependência exclusiva do cartão de crédito e ampliando as possibilidades de conversão. Após a implementação, os novos meios de pagamento passaram a representar aproximadamente 70% das novas compras.',
+        en: 'Implemented PIX and boleto payment integrations, removing the platform\'s reliance on credit cards and expanding purchase opportunities. Following implementation, the new payment methods accounted for approximately 70% of new purchases.',
+      },
+      {
+        pt: 'Evoluí o checkout em Laravel e Vue.js com dois gateways de pagamento, tokenização de cartões, Pix, boleto e parcelamento com e sem juros.',
+        en: 'Evolved the Laravel and Vue.js checkout with two payment gateways, card tokenization, Pix, boleto and installments with and without interest.',
       },
       {
         pt: 'Implementei assinaturas recorrentes com a Vindi, incluindo retentativas de cobrança, suspensão por inadimplência e cálculo proporcional na troca de plano. Usei bloqueios no banco e validações de estado para evitar cobranças duplicadas no reprocessamento de webhooks.',
@@ -31,8 +35,8 @@ export const experience: readonly Job[] = [
         en: 'Automated the detection of pending service invoices (NFS-e) with the eNotas API. Extended the panel for issuing, cancelling and reissuing them and trained the Finance team to run the flow without depending on Engineering.',
       },
       {
-        pt: 'Implementei a renovação de conexões em 10 plataformas em 10 dias com uma skill que criei no Claude Code. A renovação automática de tokens e os avisos de reconexão ajudaram a reduzir em cerca de 60% os erros de agendamento por desconexão em três meses, segundo o Power BI.',
-        en: 'Implemented connection renewal across 10 platforms in 10 days with a skill I built in Claude Code. Automatic token renewal and reconnection alerts helped cut scheduling errors caused by disconnection by about 60% in three months, according to Power BI.',
+        pt: 'Implementei a renovação de conexões de 10 plataformas sociais em 10 dias, automatizando a reconexão quando suportada por refresh tokens e notificando clientes nos demais casos. A solução contribuiu para uma redução de aproximadamente 60% nos erros de agendamento por desconexão, conforme acompanhamento de três meses via Power BI.',
+        en: 'Implemented connection renewal across 10 social media platforms in 10 days, enabling automatic reconnection where refresh tokens were supported and notifying customers otherwise. The solution contributed to an approximately 60% reduction in scheduling errors related to disconnected accounts, as measured through Power BI over three months.',
       },
       {
         pt: 'Desenvolvi rotinas assíncronas com RabbitMQ e Amazon SQS. Estruturei quatro fluxos em Python com Apache Airflow para processar métricas de mais de 5 mil contas, com retentativas e isolamento de falhas por conta.',
@@ -55,6 +59,10 @@ export const experience: readonly Job[] = [
         en: 'Wrote PHPUnit tests, reviewed code and mentored junior developers in Git and deployments. Maintained CI/CD pipelines and supported the migration of more than 100 repositories on GitLab.',
       },
       {
+        pt: 'Desenvolvimento e manutenção de sistemas de produção em uma plataforma SaaS com aproximadamente 5 mil clientes pagantes.',
+        en: 'Developed and maintained production systems for a SaaS platform serving approximately 5,000 paying customers.',
+      },
+      {
         pt: 'Apoiei a migração de 5 mil clientes entre plataformas. Realizei auditorias em SQL para verificar a integridade dos dados e documentei processos técnicos e de negócio no Azure DevOps.',
         en: 'Supported the migration of 5,000 customers between platforms. Ran SQL audits to verify data integrity and documented technical and business processes in Azure DevOps.',
       },
@@ -68,7 +76,6 @@ export const experience: readonly Job[] = [
     end: '2021-12',
     tech: ['PHP', 'SQL', 'REST', 'SOAP/XML', 'Amadeus', 'Flytour', 'EHTL', 'PayPal', 'ClearSale', 'Locaweb API', 'SMTP', 'WordPress'],
     highlights: [
-      { value: { pt: metrics.emailDelivery, en: metrics.emailDelivery }, label: { pt: 'na taxa de entrega de e-mails', en: 'email delivery rate' } },
       { value: { pt: '50+', en: '50+' }, label: { pt: 'sites ativos no CMS que mantive', en: 'live sites on the CMS I maintained' } },
     ],
     details: [
@@ -81,8 +88,12 @@ export const experience: readonly Job[] = [
         en: 'Implemented ticket issuing, rebooking, cancellation and refunds according to fare rules. Integrated PayPal and ClearSale and handled declined payments, expired bookings and issuing failures after payment approval.',
       },
       {
-        pt: 'Criei um editor de campanhas integrado à API da Locaweb. Modernizei a plataforma de e-mail marketing e gerenciei a infraestrutura SMTP, com aumento de 30% na taxa de entrega.',
-        en: 'Created a campaign editor integrated with the Locaweb API. Modernised the email marketing platform and managed the SMTP infrastructure, with a 30% increase in delivery rate.',
+        pt: 'Criei um editor de campanhas integrado à API da Locaweb. Modernizei a plataforma de e-mail marketing e gerenciei a infraestrutura SMTP.',
+        en: 'Created a campaign editor integrated with the Locaweb API. Modernised the email marketing platform and managed the SMTP infrastructure.',
+      },
+      {
+        pt: 'Investiguei as causas de bounces e refinei os fluxos de disparo de e-mails, melhorando a taxa de entrega.',
+        en: 'Investigated email bounce causes and improved email sending workflows, increasing the email delivery rate.',
       },
       {
         pt: 'Processei arquivos CSV de contatos em lotes para limitar o consumo de memória. Modelei tabelas, otimizei consultas SQL e implementei paginação nos sistemas de reservas.',

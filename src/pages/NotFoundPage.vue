@@ -17,7 +17,6 @@ const home = routeFor('home', props.lang).path
     </div>
     <ul class="links">
       <li><a class="primary" :href="home">{{ t.homeLink }}</a></li>
-      <li><a :href="routeFor('devplay', lang).path">{{ t.devplayLink }}</a></li>
       <li><a :href="`${home}#projects`">{{ sections.projects }}</a></li>
       <li><a :href="`${home}#contact`">{{ sections.contact }}</a></li>
     </ul>

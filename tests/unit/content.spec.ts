@@ -2,12 +2,14 @@ import { describe, expect, it } from 'vitest'
 import { formatDuration, formatPeriod, formatStudy } from '../../src/content/dates'
 import { certificates, education } from '../../src/content/education'
 import { experience } from '../../src/content/experience'
-import { metrics } from '../../src/content/metrics'
+import { catLines } from '../../src/content/catLines'
+import { buildCv } from '../../src/content/cv'
+import { experienceClaim } from '../../src/content/metrics'
 import { profile } from '../../src/content/profile'
 import { projects } from '../../src/content/projects'
 import { stack } from '../../src/content/stack'
-import { render } from '../../src/entry-server'
-import { routeFor, type Lang } from '../../src/routes'
+import { llms, render } from '../../src/entry-server'
+import { routeFor, routes, type Lang } from '../../src/routes'
 import { en } from '../../src/i18n/en'
 import { pt } from '../../src/i18n/pt'
 import { hasForbidden } from './forbidden'
@@ -63,9 +65,9 @@ describe('conteúdo', () => {
     }
   })
 
-  it('os números do resumo vêm da fonte única', () => {
-    expect(profile.summary.pt).toContain(`mais de ${metrics.years} anos`)
-    expect(profile.summary.en).toContain(`${metrics.years}+ years`)
+  it('o tempo de experiência do resumo vem da fonte única', () => {
+    expect(profile.summary.pt).toContain(experienceClaim.pt)
+    expect(profile.summary.en).toContain(experienceClaim.en)
   })
 
   it('mostra a matrícula ativa pelo mês de início, sem chamar de curso em andamento', () => {
@@ -104,17 +106,53 @@ describe.each(['pt', 'en'] as Lang[])('o conteúdo chega às duas páginas (%s)'
   })
 })
 
-it('o hero mostra os três números atuais nos dois idiomas (redação a corrigir na R2)', () => {
+it('o hero mostra os três números aprovados, com a redação exata', () => {
   const [recent] = experience
   const proof = [0, 3, 1].map((index) => recent!.highlights[index]!)
   expect(proof.map((item) => `${item.value.pt} ${item.label.pt}`)).toEqual([
-    '+70% na conversão de pagamentos',
-    '5 mil+ clientes na migração que apoiei',
-    '−60% em incidentes de desconexão',
+    '70% das novas compras via PIX e boleto',
+    '5 mil clientes pagantes',
+    '−60% em erros de agendamento por desconexão',
   ])
   expect(proof.map((item) => `${item.value.en} ${item.label.en}`)).toEqual([
-    '+70% in payment conversion',
-    '5K+ customers in a migration I supported',
-    '−60% in disconnection incidents',
+    '70% of new purchases via PIX and boleto',
+    '5K paying customers',
+    '−60% in scheduling errors due to disconnected accounts',
   ])
+})
+
+/** Redações que a R2 retirou: nenhuma saída pública pode voltar a trazê-las. */
+const retired =
+  /\b8\+? (anos|years)|8\+ |Pleno|Sênior|Mid \/ Senior|\+70%|\+30%|30% (na|increase)|conversão de pagamentos|payment conversion|incidentes de desconexão|disconnection incidents|retorno de usuários|user feedback|PLACEHOLDER/
+
+describe.each(['pt', 'en'] as Lang[])('posicionamento e experiência em todas as saídas (%s)', (lang) => {
+  const claim = lang === 'pt' ? 'quase 10 anos' : 'nearly 10 years'
+
+  it('metadados, JSON-LD, llms.txt, currículo e fala usam a mesma declaração', async () => {
+    const page = await render(routeFor('home', lang))
+    const outputs = {
+      description: page.description,
+      jsonLd: page.seo!.jsonLd,
+      llms: llms(),
+      cv: JSON.stringify(buildCv(lang)),
+      fala: catLines.experience[lang],
+      hero: plain(page.html),
+    }
+    for (const [name, output] of Object.entries(outputs)) expect(output.toLowerCase(), name).toContain(claim)
+  })
+
+  it('nenhuma saída traz redação retirada', async () => {
+    for (const route of routes.filter((r) => r.lang === lang)) {
+      const page = await render(route)
+      const output = [plain(page.html), page.description, page.seo?.jsonLd, llms(), JSON.stringify(buildCv(lang)), JSON.stringify(catLines)]
+      expect(output.join('\n').match(retired)?.[0], route.path).toBeUndefined()
+    }
+  })
+
+  it('o game não é anunciado em nenhuma página', async () => {
+    for (const route of routes.filter((r) => r.lang === lang && r.page !== 'devplay')) {
+      expect((await render(route)).html, route.path).not.toMatch(/href="[^"]*devplay/)
+    }
+    expect(llms()).not.toContain('devplay')
+  })
 })

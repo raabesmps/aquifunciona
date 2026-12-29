@@ -1,6 +1,6 @@
 /**
  * Rótulos de interface. O conteúdo (perfil, projetos, experiência etc.) fica em
- * src/content. Onde falta texto da Raabe, há um marcador [PLACEHOLDER].
+ * src/content.
  */
 export const pt = {
   htmlLang: 'pt-BR',
@@ -46,13 +46,10 @@ export const pt = {
   },
   home: {
     title: 'Raabe Sampaio · Desenvolvedora Full Stack',
-    devplayLink: 'Abrir o /devplay',
   },
   devplay: {
     title: 'DevPlay · Raabe Sampaio',
-    description: '[PLACEHOLDER: descrição do DevPlay]',
     heading: 'DevPlay',
-    body: '[PLACEHOLDER: abertura do livro da stack]',
     homeLink: 'Voltar ao início',
   },
   notFound: {
@@ -60,7 +57,6 @@ export const pt = {
     description: 'Página não encontrada.',
     heading: 'Página não encontrada',
     homeLink: 'Voltar ao início',
-    devplayLink: 'Abrir o /devplay',
   },
 }
 

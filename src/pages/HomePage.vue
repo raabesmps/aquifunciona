@@ -12,7 +12,7 @@ import { profile } from '../content/profile'
 import { stack } from '../content/stack'
 import { stackGroups } from '../content/stackGroups'
 import { dictionaries } from '../i18n'
-import { routeFor, type Lang } from '../routes'
+import type { Lang } from '../routes'
 
 const props = defineProps<{ lang: Lang }>()
 const t = dictionaries[props.lang]
@@ -31,7 +31,7 @@ const itemName = (area: (typeof stack)[number], name: string) => area.items.find
     <div class="tile intro">
       <h1>{{ profile.name }}</h1>
       <p class="role">{{ profile.role[lang] }}</p>
-      <p class="level">{{ profile.level[lang] }}</p>
+      <p class="focus">{{ profile.focus[lang] }}</p>
       <p class="summary">{{ profile.about[lang] }}</p>
       <TechChips class="main-stack" :items="profile.mainStack" :label="t.labels.mainStack" />
       <ContactLinks class="hero-contacts" :lang="lang" />
@@ -51,7 +51,6 @@ const itemName = (area: (typeof stack)[number], name: string) => area.items.find
           <CatHopper />
         </CatPerch>
       </div>
-      <a class="devplay-door" :href="routeFor('devplay', lang).path">{{ t.home.devplayLink }}</a>
     </div>
   </div>
 

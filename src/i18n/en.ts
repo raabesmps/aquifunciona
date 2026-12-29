@@ -45,13 +45,10 @@ export const en: Dictionary = {
   },
   home: {
     title: 'Raabe Sampaio · Full Stack Developer',
-    devplayLink: 'Open /devplay',
   },
   devplay: {
     title: 'DevPlay · Raabe Sampaio',
-    description: '[PLACEHOLDER: DevPlay description]',
     heading: 'DevPlay',
-    body: '[PLACEHOLDER: opening of the stack book]',
     homeLink: 'Back to home',
   },
   notFound: {
@@ -59,6 +56,5 @@ export const en: Dictionary = {
     description: 'Page not found.',
     heading: 'Page not found',
     homeLink: 'Back to home',
-    devplayLink: 'Open /devplay',
   },
 }

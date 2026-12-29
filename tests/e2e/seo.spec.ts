@@ -5,7 +5,8 @@ import { pages } from './pages'
 
 const SITE = 'https://aquifunciona.dev.br'
 const address = `${profile.email.user}@${profile.email.domain}`
-const indexable = pages.filter((page) => page.status === 200)
+const indexable = pages.filter((page) => page.status === 200 && !page.path.includes('devplay'))
+const unlisted = pages.filter((page) => page.path.includes('devplay'))
 
 for (const page of indexable) {
   test(`${page.path}: canonical, idiomas, cartão de rede social e JSON-LD`, async ({ page: tab, request }) => {
@@ -55,6 +56,16 @@ for (const page of indexable) {
   })
 }
 
+for (const page of unlisted) {
+  test(`${page.path}: abre direto, pede para não ser indexada e não tem marcador`, async ({ page: tab }) => {
+    const response = await tab.goto(page.path)
+    expect(response?.status()).toBe(200)
+    await expect(tab.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex')
+    await expect(tab.locator('link[rel="canonical"], meta[property^="og:"], script[type="application/ld+json"]')).toHaveCount(0)
+    expect(await tab.content()).not.toContain('PLACEHOLDER')
+  })
+}
+
 test('robots.txt, sitemap.xml e llms.txt acessíveis e sem dado pessoal', async ({ request }) => {
   const read = async (path: string) => {
     const response = await request.get(path)
@@ -65,13 +76,17 @@ test('robots.txt, sitemap.xml e llms.txt acessíveis e sem dado pessoal', async 
     return text
   }
 
-  expect(await read('/robots.txt')).toContain(`Sitemap: ${SITE}/sitemap.xml`)
+  const robots = await read('/robots.txt')
+  expect(robots).toContain(`Sitemap: ${SITE}/sitemap.xml`)
+  // o noindex só vale se o rastreador puder ler a página
+  expect(robots).not.toContain('Disallow')
 
   const sitemap = await read('/sitemap.xml')
   for (const page of indexable) expect(sitemap).toContain(`<loc>${new URL(page.path, `${SITE}/`).href}</loc>`)
   expect(sitemap.match(/<loc>/g)).toHaveLength(indexable.length)
   expect(sitemap.match(/hreflang="x-default"/g)).toHaveLength(indexable.length)
   expect(sitemap).not.toContain('404')
+  expect(sitemap).not.toContain('devplay')
 
   const llms = await read('/llms.txt')
   expect(llms).toContain(`# ${profile.name}`)
@@ -92,7 +107,7 @@ for (const page of pages.filter((p) => p.status === 404)) {
     await expect(tab.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex')
     await expect(tab.locator('link[rel="canonical"]')).toHaveCount(0)
     await expect(tab.locator('.lost .sitting')).toBeVisible()
-    await expect(tab.locator('.lost a')).toHaveCount(4)
+    await expect(tab.locator('.lost a')).toHaveCount(3)
   })
 }
 

@@ -92,7 +92,9 @@ for (const viewport of [{ width: 360, height: 640 }, { width: 1280, height: 800 
         const row = perch.parentElement!
         const top = (selector: string) => row.closest('article, .welcome')!.querySelector(selector)!.getBoundingClientRect().top
         if (row.classList.contains('head')) return row.getBoundingClientRect().bottom - parseFloat(getComputedStyle(row).borderBottomWidth) - paws
-        return top(row.classList.contains('project-head') ? '.screen' : '.devplay-door') - paws
+        if (row.classList.contains('project-head')) return top('.screen') - paws
+        // no hero o chão é a prateleira do cartão do gato
+        return row.getBoundingClientRect().bottom - parseFloat(getComputedStyle(row).borderBottomWidth) - paws
       }, id)
       expect(Math.abs(gap), id).toBeLessThanOrEqual(2)
     }
