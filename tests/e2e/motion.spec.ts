@@ -9,7 +9,7 @@ const line = 'Fala de teste com o tamanho-teto'
 const open = async (page: Page) => {
   await page.goto('/')
   await page.evaluate((text) => {
-    for (const perch of document.querySelectorAll<HTMLElement>('.perch:not([data-perch="between"])')) {
+    for (const perch of document.querySelectorAll<HTMLElement>('.perch[data-line]')) {
       perch.dataset.line = text
     }
   }, line)
@@ -19,8 +19,9 @@ const open = async (page: Page) => {
 const visit = async (page: Page, id: string) => {
   await page.evaluate((target) => {
     const perch = document.querySelector(`.perch[data-perch="${target}"]`)!
-    // o bloco um pouco abaixo do alto, como fica em quem está lendo; o hero é o topo
-    const top = target === 'hero' ? 0 : perch.getBoundingClientRect().top + scrollY - 200
+    // o pouso na altura de quem está lendo, sem o seguinte à vista; o hero é o topo
+    const box = perch.getBoundingClientRect()
+    const top = target === 'hero' ? 0 : box.bottom + scrollY - innerHeight * 0.65 + 4
     window.scrollTo({ top, behavior: 'instant' })
   }, id)
   const cat = page.locator('.cat-hopper')
@@ -48,7 +49,8 @@ const covered = (page: Page) =>
     return found
   })
 
-const blocks = ['projects', 'experience', 'stack', 'education', 'contact']
+const sections = ['projects', 'experience', 'stack', 'education', 'contact']
+const blocks = ['projects', 'project-0', 'project-1', 'project-2', 'experience', 'stack', 'education', 'contact']
 
 for (const viewport of [{ width: 360, height: 640 }, { width: 412, height: 823 }, { width: 1280, height: 800 }]) {
   test(`o gato pula de um lado a outro e nunca cobre texto nem botão em ${viewport.width}px`, async ({ page }) => {
@@ -57,15 +59,17 @@ for (const viewport of [{ width: 360, height: 640 }, { width: 412, height: 823 }
     const landings: number[] = []
     for (const id of blocks) {
       await visit(page, id)
-      await expect(page.locator('.bubble')).toHaveText(line)
-      await expect(page.locator('.bubble')).toBeInViewport({ ratio: 0.99 })
-      expect(await covered(page), id).toEqual([])
       const cat = (await page.locator('.cat-hopper .sitting').boundingBox())!
-      const bubble = (await page.locator('.bubble').boundingBox())!
       const center = cat.x + cat.width / 2
-      // o balão abre para o lado oposto ao do pouso
-      if (center > viewport.width / 2) expect(bubble.x + bubble.width, id).toBeLessThanOrEqual(center)
-      else expect(bubble.x, id).toBeGreaterThanOrEqual(center)
+      if (sections.includes(id)) {
+        await expect(page.locator('.bubble')).toHaveText(line)
+        await expect(page.locator('.bubble')).toBeInViewport({ ratio: 0.99 })
+        const bubble = (await page.locator('.bubble').boundingBox())!
+        // o balão abre para o lado oposto ao do pouso
+        if (center > viewport.width / 2) expect(bubble.x + bubble.width, id).toBeLessThanOrEqual(center)
+        else expect(bubble.x, id).toBeGreaterThanOrEqual(center)
+      }
+      expect(await covered(page), id).toEqual([])
       landings.push(Math.round(center))
     }
     for (let index = 1; index < landings.length; index++) {
@@ -80,21 +84,36 @@ for (const viewport of [{ width: 360, height: 640 }, { width: 1280, height: 800 
   test(`o gato pousa em cima de uma superfície, sem flutuar, em ${viewport.width}px`, async ({ page }) => {
     await page.setViewportSize(viewport)
     await open(page)
-    for (const id of blocks) {
+    for (const id of [...blocks, 'hero']) {
       await visit(page, id)
       const gap = await page.evaluate((target) => {
         const perch = document.querySelector(`.perch[data-perch="${target}"]`)!
         const paws = document.querySelector('.cat-hopper')!.getBoundingClientRect().bottom
-        const heading = perch.previousElementSibling
-        // no desktop o pouso divide a linha do título: a superfície é o traço dele
-        if (heading?.tagName === 'H2' && perch.getBoundingClientRect().top < heading.getBoundingClientRect().bottom) {
-          return heading.getBoundingClientRect().bottom - 2 - paws
-        }
-        return perch.nextElementSibling!.getBoundingClientRect().top - paws
+        const row = perch.parentElement!
+        const top = (selector: string) => row.closest('article, .welcome')!.querySelector(selector)!.getBoundingClientRect().top
+        if (row.classList.contains('head')) return row.getBoundingClientRect().bottom - parseFloat(getComputedStyle(row).borderBottomWidth) - paws
+        return top(row.classList.contains('project-head') ? '.screen' : '.devplay-door') - paws
       }, id)
       expect(Math.abs(gap), id).toBeLessThanOrEqual(2)
     }
   })
+}
+
+for (const [id, act, pose] of [
+  ['projects', 'yarn', '.yarn'],
+  ['contact', 'roll', '.belly'],
+] as const) {
+  for (const viewport of [{ width: 360, height: 640 }, { width: 1280, height: 800 }]) {
+    test(`parado em ${id} o gato faz "${act}" sem cobrir nada, em ${viewport.width}px`, async ({ page }) => {
+      await page.setViewportSize(viewport)
+      await open(page)
+      await visit(page, id)
+      await expect(page.locator('.cat-hopper')).toHaveAttribute('data-act', act, { timeout: 20_000 })
+      await expect(page.locator(pose)).toBeVisible()
+      await expect(page.locator('.bubble')).toBeHidden()
+      expect(await covered(page)).toEqual([])
+    })
+  }
 }
 
 test('o pulo agacha, sai do chão e amassa no pouso', async ({ page }) => {
@@ -126,6 +145,7 @@ test('com "Pausar animações" o gato fica onde está, sem balão', async ({ pag
   })
   await expect(page.getByRole('checkbox', { name: 'Pausar animações' })).toBeChecked()
   await expect(page.locator('.bubble')).toBeHidden()
+  await expect(page.locator('.cat-hopper')).toHaveAttribute('data-act', 'idle')
 
   await page.locator('[data-perch="stack"]').scrollIntoViewIfNeeded()
   await page.waitForTimeout(700)

@@ -16,8 +16,8 @@ for (const [path, cv] of [
       const visible = [
         hero.getByRole('heading', { level: 1 }),
         hero.locator('.role'),
-        hero.locator('.meta p').first(),
-        hero.locator('.meta p').last(),
+        hero.locator('.level'),
+        hero.locator('.available'),
         hero.locator('.chips'),
         hero.locator('.proof'),
         hero.getByRole('link', { name: cv }),
@@ -25,7 +25,8 @@ for (const [path, cv] of [
         hero.getByRole('link', { name: /e-?mail/i }),
       ]
       for (const item of visible) await expect(item).toBeInViewport({ ratio: 1 })
-      await expect(hero.locator('.devplay-door')).toBeInViewport()
+      // o cartão do gato e a porta do /devplay vêm logo abaixo, a um toque de rolagem
+      await expect(hero.locator('.devplay-door')).toBeVisible()
     })
 
     test('nada estoura a largura', async ({ page }) => {
@@ -37,11 +38,12 @@ for (const [path, cv] of [
       await page.goto(path)
       await page.evaluate(() => document.fonts.ready)
       const wrapped = await page.evaluate(() =>
-        [...document.querySelectorAll('h1, h2, h3, .hero .role, .hero .meta p, .hero .proof li')]
+        [...document.querySelectorAll('h1, h2, h3, .hero .role, .hero .level, .hero .available, .hero .proof li')]
           .filter((node) => {
             const style = getComputedStyle(node)
             const padding = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom)
-            return node.getBoundingClientRect().height - padding > parseFloat(style.lineHeight) * 1.5
+            // clientHeight ignora a borda e a inclinação das etiquetas
+            return node.clientHeight - padding > parseFloat(style.lineHeight) * 1.5
           })
           .map((node) => node.textContent),
       )

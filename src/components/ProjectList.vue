@@ -16,13 +16,15 @@ const more = projects.filter((p) => !p.story)
 
 <template>
   <template v-for="(project, index) in featured" :key="project.id">
-    <CatPerch v-if="index" id="between" :lang="lang" :x="index % 2 ? 84 : 14" :wide="index % 2 ? 90 : 8" />
-    <article class="card project">
-      <header>
-        <h3>{{ project.name[lang] }}</h3>
-        <p v-if="project.inProgress" class="status">{{ t.inProgress }}</p>
-      </header>
-      <p class="what">{{ project.summary[lang] }}</p>
+    <!-- o gato senta na borda da tela: cartões alternam o lado dela -->
+    <article class="card project" :data-screen="index % 2 ? 'left' : 'right'">
+      <div class="project-head">
+        <header>
+          <h3>{{ project.name[lang] }}</h3>
+          <p v-if="project.inProgress" class="status">{{ t.inProgress }}</p>
+        </header>
+        <CatPerch :id="`project-${index}`" :lang="lang" :x="index % 2 ? 6 : 94" :wide="index % 2 ? 22 : 80" />
+      </div>
       <figure v-if="media[project.id]" class="screen" :data-webm="media[project.id]!.webm" :data-mp4="media[project.id]!.mp4">
         <img
           :src="media[project.id]!.poster"
@@ -37,6 +39,7 @@ const more = projects.filter((p) => !p.story)
           <AppIcon :path="glyphs.pause" class="when-playing" />
         </button>
       </figure>
+      <p class="what">{{ project.summary[lang] }}</p>
       <dl v-if="project.story">
         <div>
           <dt>{{ t.challenge }}</dt>

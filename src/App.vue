@@ -2,6 +2,7 @@
 import { computed, type Component } from 'vue'
 import AppIcon from './components/AppIcon.vue'
 import { dictionaries } from './i18n'
+import { profile } from './content/profile'
 import { glyphs } from './glyphs'
 import { routeFor, type Route } from './routes'
 
@@ -15,6 +16,7 @@ const sections = ['projects', 'experience', 'stack', 'contact'] as const
 <template>
   <a class="skip-link" href="#content">{{ t.skipToContent }}</a>
   <header class="site-header">
+    <a class="brand" :href="routeFor('home', route.lang).path">{{ profile.name }}</a>
     <nav v-if="route.page === 'home'" :aria-label="t.labels.sections">
       <ul>
         <li v-for="id in sections" :key="id"><a :href="`#${id}`">{{ t.sections[id] }}</a></li>
