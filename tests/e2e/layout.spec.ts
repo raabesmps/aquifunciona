@@ -56,6 +56,43 @@ for (const viewport of [{ width: 360, height: 640 }, { width: 1280, height: 800 
     expect(touching).toEqual([])
   })
 
+  test(`as fichas respiram: longe do texto de cima e da borda em ${viewport.width}px`, async ({ page }) => {
+    await page.setViewportSize(viewport)
+    await page.goto('/')
+    await page.locator('details').evaluateAll((all) => all.forEach((node) => node.setAttribute('open', '')))
+    const tight = await page.evaluate(() =>
+      [...document.querySelectorAll<HTMLElement>('.card .chips, .tile .chips')].flatMap((list) => {
+        const box = list.getBoundingClientRect()
+        const card = list.closest('.card, .tile')!.getBoundingClientRect()
+        let above: Element | null = list
+        while (above && !above.previousElementSibling && !above.matches('.card, .tile')) above = above.parentElement
+        above = above?.previousElementSibling ?? null
+        const found: string[] = []
+        const where = `${list.getAttribute('aria-label')}`
+        // o título do grupo é rótulo das fichas e fica junto delas
+        if (above && !above.matches('h3, h4') && box.top - above.getBoundingClientRect().bottom < 11.5) found.push(`${where}: texto acima`)
+        if (card.bottom - box.bottom < 11.5) found.push(`${where}: borda`)
+        return found
+      }),
+    )
+    expect(tight).toEqual([])
+  })
+
+  test(`o rodapé é baixo, só com ícones de contato, em ${viewport.width}px`, async ({ page }) => {
+    await page.setViewportSize(viewport)
+    await page.goto('/')
+    const footer = page.locator('footer')
+    const links = footer.locator('.contacts a')
+    await expect(links).toHaveCount(4)
+    for (const box of await boxes(page, 'footer .contacts a')) expect([box.width, box.height]).toEqual([44, 44])
+    expect(same((await boxes(page, 'footer .contacts a')).map((box) => box.top))).toBe(true)
+    for (const name of ['Baixar currículo (PDF)', 'LinkedIn', 'E-mail', 'GitHub']) await expect(footer.getByRole('link', { name })).toBeVisible()
+    await links.first().hover()
+    await expect(links.first().locator('.tip')).toBeVisible()
+    const [box] = await boxes(page, '.site-footer')
+    expect(box!.height).toBeLessThanOrEqual(viewport.width < 700 ? 330 : 230)
+  })
+
   test(`barra e rodapé ocupam a largura toda em ${viewport.width}px`, async ({ page }) => {
     await page.setViewportSize(viewport)
     await page.goto('/')

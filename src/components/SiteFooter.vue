@@ -21,10 +21,9 @@ const year = new Date().getFullYear()
       </div>
       <div class="foot-body">
         <div class="wrap">
-          <p class="invite">{{ profile.contactInvite[lang] }}</p>
-          <ContactLinks :lang="lang" />
+          <ContactLinks :lang="lang" icons-only />
           <div class="foot-info">
-            <p><strong>{{ profile.name }}</strong><br>{{ profile.availability[lang] }}</p>
+            <p><strong>{{ profile.name }}</strong> · {{ profile.availability[lang] }}</p>
             <nav :aria-label="t.sections.contact">
               <ul>
                 <li v-for="id in (['projects', 'experience', 'stack'] as const)" :key="id"><a :href="`#${id}`">{{ t.sections[id] }}</a></li>

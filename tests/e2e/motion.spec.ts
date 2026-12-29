@@ -128,6 +128,97 @@ test('o pulo agacha, sai do chão e amassa no pouso', async ({ page }) => {
   await expect(cat).toHaveAttribute('data-seen', /crouch.*jump.*land.*sit/)
 })
 
+for (const viewport of [{ width: 360, height: 640 }, { width: 1280, height: 800 }]) {
+  // no celular o menu do topo some: valem os links do rodapé
+  const area = viewport.width < 700 ? 'footer' : '.site-header'
+  test(`o gato vai junto para a seção escolhida no menu em ${viewport.width}px`, async ({ page }) => {
+    await page.setViewportSize(viewport)
+    await open(page)
+    const cat = page.locator('.cat-hopper')
+    for (const id of ['projects', 'experience', 'stack']) {
+      await page.locator(`${area} a[href="#${id}"]`).click()
+      await expect(cat).toHaveAttribute('data-perch', id)
+      await expect(cat).toHaveAttribute('data-state', 'sit', { timeout: 20_000 })
+      await expect(page.locator('.bubble')).toHaveText(line)
+      await expect(cat.locator('.sitting')).toBeInViewport()
+      // terminada a rolagem suave, ele continua no destino, sem cobrir nada
+      await page.waitForTimeout(600)
+      await expect(cat).toHaveAttribute('data-perch', id)
+      expect(await covered(page), id).toEqual([])
+    }
+  })
+}
+
+test('abrindo a página numa âncora, o gato está na seção', async ({ page }) => {
+  for (const id of ['projects', 'experience', 'stack', 'contact']) {
+    await page.goto(`/en#${id}`)
+    await expect(page.locator('.cat-hopper')).toHaveAttribute('data-perch', id)
+    await expect(page.locator('.cat-hopper')).toHaveAttribute('data-state', 'sit', { timeout: 20_000 })
+    await page.goto('about:blank')
+  }
+})
+
+test('rolando por conta própria no meio do caminho, o gato se adapta', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await open(page)
+  await page.locator('.site-header a[href="#stack"]').click()
+  await expect(page.locator('.cat-hopper')).toHaveAttribute('data-perch', 'stack')
+  // o salto instantâneo interrompe a rolagem suave, como a roda do mouse faria
+  await page.evaluate(() => {
+    dispatchEvent(new WheelEvent('wheel'))
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  })
+  await expect(page.locator('.cat-hopper')).toHaveAttribute('data-perch', 'hero', { timeout: 20_000 })
+})
+
+test('rolar logo depois do clique, antes do hashchange, também desfaz a escolha', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await open(page)
+  // tudo na mesma tarefa: o hashchange do clique só é entregue depois da rolagem
+  await page.evaluate(() => {
+    document.querySelector<HTMLAnchorElement>('.site-header a[href="#stack"]')!.click()
+    dispatchEvent(new WheelEvent('wheel'))
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  })
+  await expect(page.locator('.cat-hopper')).toHaveAttribute('data-perch', 'hero', { timeout: 20_000 })
+})
+
+for (const how of ['pausa', 'movimento reduzido']) {
+  test(`com ${how}, o menu leva o gato já sentado, sem viagem`, async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 })
+    if (how === 'movimento reduzido') await page.emulateMedia({ reducedMotion: 'reduce' })
+    await open(page)
+    if (how === 'pausa') await page.getByRole('checkbox', { name: 'Pausar animações' }).check({ force: true })
+    await page.locator('.site-header a[href="#experience"]').click()
+    const cat = page.locator('.cat-hopper')
+    expect(await cat.getAttribute('data-perch')).toBe('experience')
+    expect(await cat.getAttribute('data-state')).toBe('sit')
+    await expect(page.locator('.bubble')).toBeHidden()
+  })
+}
+
+for (const viewport of [{ width: 360, height: 640 }, { width: 1280, height: 800 }]) {
+  test(`o gato passeia pelo poleiro, com as patas alternando e sem cobrir nada, em ${viewport.width}px`, async ({ page }) => {
+    await page.setViewportSize(viewport)
+    await open(page)
+    await visit(page, 'projects')
+    const cat = page.locator('.cat-hopper')
+    await expect(cat).toHaveAttribute('data-state', 'walk', { timeout: 30_000 })
+    await expect(cat.locator('.walk')).toBeVisible()
+    await expect(page.locator('.bubble')).toBeHidden()
+    const places = new Set<number>()
+    for (let step = 0; step < 5; step++) {
+      expect(await covered(page)).toEqual([])
+      places.add(Math.round((await cat.boundingBox())!.x))
+      await page.waitForTimeout(250)
+    }
+    expect(places.size).toBeGreaterThan(2)
+    const steps = await cat.locator('.step-a, .step-b').evaluateAll((legs) => new Set(legs.map((leg) => getComputedStyle(leg).rotate)).size)
+    expect(steps).toBeGreaterThan(1)
+    await expect(cat).toHaveAttribute('data-state', 'sit', { timeout: 30_000 })
+  })
+}
+
 test('bloco sem fala aprovada fica sem balão', async ({ page }) => {
   await page.goto('/')
   await page.evaluate(() => document.querySelectorAll('.perch').forEach((perch) => perch.removeAttribute('data-line')))

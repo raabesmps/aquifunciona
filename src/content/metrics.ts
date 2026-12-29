@@ -2,6 +2,6 @@
 export const metrics = {
   years: '8',
   paymentConversion: '+70%',
-  disconnectionErrors: '60%',
+  disconnectionIncidents: '60%',
   emailDelivery: '+30%',
 }

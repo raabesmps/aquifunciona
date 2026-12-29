@@ -18,8 +18,8 @@ const props = defineProps<{ lang: Lang }>()
 const t = dictionaries[props.lang]
 
 /** Três resultados do currículo que cabem numa linha cada: o motivo para chamar. */
-const [recent, first] = experience
-const proof = [recent!.highlights[0]!, recent!.highlights[3]!, first!.highlights[0]!]
+const [recent] = experience
+const proof = [0, 3, 1].map((index) => recent!.highlights[index]!)
 
 /** Nome do item no idioma da página; o agrupamento usa o nome em português. */
 const itemName = (area: (typeof stack)[number], name: string) => area.items.find((item) => item.pt === name)![props.lang]
@@ -32,14 +32,13 @@ const itemName = (area: (typeof stack)[number], name: string) => area.items.find
       <h1>{{ profile.name }}</h1>
       <p class="role">{{ profile.role[lang] }}</p>
       <p class="level">{{ profile.level[lang] }}</p>
-      <p class="tagline">{{ profile.tagline[lang] }}</p>
+      <p class="summary">{{ profile.about[lang] }}</p>
       <TechChips class="main-stack" :items="profile.mainStack" :label="t.labels.mainStack" />
       <ContactLinks class="hero-contacts" :lang="lang" />
     </div>
     <ul class="proof" :aria-label="t.labels.proof">
       <li v-for="item in proof" :key="item.label.pt" class="tile"><strong>{{ item.value[lang] }}</strong> <span>{{ item.label[lang] }}</span></li>
     </ul>
-    <p class="tile about">{{ profile.about[lang] }}</p>
     <div class="tile welcome">
       <div class="floor">
         <!-- o novelo mora aqui: é o que fica no cartão quando o gato sai -->

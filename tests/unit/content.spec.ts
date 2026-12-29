@@ -103,3 +103,18 @@ describe.each(['pt', 'en'] as Lang[])('o conteúdo chega às duas páginas (%s)'
     }
   })
 })
+
+it('o hero mostra os três números atuais nos dois idiomas (redação a corrigir na R2)', () => {
+  const [recent] = experience
+  const proof = [0, 3, 1].map((index) => recent!.highlights[index]!)
+  expect(proof.map((item) => `${item.value.pt} ${item.label.pt}`)).toEqual([
+    '+70% na conversão de pagamentos',
+    '5 mil+ clientes na migração que apoiei',
+    '−60% em incidentes de desconexão',
+  ])
+  expect(proof.map((item) => `${item.value.en} ${item.label.en}`)).toEqual([
+    '+70% in payment conversion',
+    '5K+ customers in a migration I supported',
+    '−60% in disconnection incidents',
+  ])
+})

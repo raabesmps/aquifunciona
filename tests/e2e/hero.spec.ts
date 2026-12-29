@@ -10,7 +10,7 @@ for (const [path, cv] of [
   test.describe(`hero de ${path} em 360×640`, () => {
     test.use({ viewport: small })
 
-    test('nome, nível, stack, remoto e contatos aparecem sem rolar', async ({ page }) => {
+    test('nome, nível, resumo, stack, remoto, contatos e o primeiro número aparecem sem rolar', async ({ page }) => {
       await page.goto(path)
       const hero = page.locator('.hero')
       const visible = [
@@ -18,8 +18,10 @@ for (const [path, cv] of [
         hero.locator('.role'),
         hero.locator('.level'),
         hero.locator('.available'),
+        hero.locator('.summary'),
         hero.locator('.chips'),
-        hero.locator('.proof'),
+        // o resumo pessoal ocupa mais que a frase antiga: os outros dois números vêm logo abaixo
+        hero.locator('.proof li').first(),
         hero.getByRole('link', { name: cv }),
         hero.getByRole('link', { name: 'LinkedIn' }),
         hero.getByRole('link', { name: /e-?mail/i }),
