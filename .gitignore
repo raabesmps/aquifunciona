@@ -9,6 +9,3 @@ playwright-report/
 .env
 .env.*
 *.zip
-
-# falas do gato ainda não aprovadas: só para preview local
-local/

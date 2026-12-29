@@ -81,12 +81,14 @@ describe('conteúdo', () => {
   })
 })
 
+const text = (html: string) => html.replace(/<!--[\s\S]*?-->|<\/?strong>/g, '')
+
 describe.each(['pt', 'en'] as Lang[])('o conteúdo chega às duas páginas (%s)', (lang) => {
   it.each(['home', 'devplay'] as const)('%s mostra todos os projetos e empregos', async (page) => {
     const html = plain((await render(routeFor(page, lang))).html)
     for (const project of projects) expect(html).toContain(project.summary[lang])
     for (const job of experience) {
-      for (const detail of job.details) expect(html).toContain(detail[lang])
+      for (const detail of job.details) expect(text(html)).toContain(detail[lang])
     }
   })
 

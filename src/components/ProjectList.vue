@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { projects } from '../content/projects'
-import { dictionaries } from '../i18n'
 import { glyphs } from '../glyphs'
+import { dictionaries } from '../i18n'
 import { media } from '../media'
 import type { Lang } from '../routes'
 import AppIcon from './AppIcon.vue'
@@ -16,8 +16,13 @@ const more = projects.filter((p) => !p.story)
 
 <template>
   <template v-for="(project, index) in featured" :key="project.id">
-    <CatPerch v-if="index" id="between" :lang="lang" />
+    <CatPerch v-if="index" id="between" :lang="lang" :x="index % 2 ? 84 : 14" :wide="index % 2 ? 90 : 8" />
     <article class="card project">
+      <header>
+        <h3>{{ project.name[lang] }}</h3>
+        <p v-if="project.inProgress" class="status">{{ t.inProgress }}</p>
+      </header>
+      <p class="what">{{ project.summary[lang] }}</p>
       <figure v-if="media[project.id]" class="screen" :data-webm="media[project.id]!.webm" :data-mp4="media[project.id]!.mp4">
         <img
           :src="media[project.id]!.poster"
@@ -32,26 +37,21 @@ const more = projects.filter((p) => !p.story)
           <AppIcon :path="glyphs.pause" class="when-playing" />
         </button>
       </figure>
-      <div class="project-body">
-        <header>
-          <h3>{{ project.name[lang] }}</h3>
-          <p v-if="project.inProgress" class="status">{{ t.inProgress }}</p>
-        </header>
-        <p class="what">{{ project.summary[lang] }}</p>
-        <dl v-if="project.story">
-          <div>
-            <dt>{{ t.challenge }}</dt>
-            <dd>{{ project.story.challenge[lang] }}</dd>
-          </div>
-          <div>
-            <dt>{{ t.solution }}</dt>
-            <dd>{{ project.story.solution[lang] }}</dd>
-          </div>
-          <div class="outcome">
-            <dt>{{ project.story.outcome.kind === 'now' ? t.now : t.result }}</dt>
-            <dd>{{ project.story.outcome.text[lang] }}</dd>
-          </div>
-        </dl>
+      <dl v-if="project.story">
+        <div>
+          <dt>{{ t.challenge }}</dt>
+          <dd>{{ project.story.challenge[lang] }}</dd>
+        </div>
+        <div>
+          <dt>{{ t.solution }}</dt>
+          <dd>{{ project.story.solution[lang] }}</dd>
+        </div>
+        <div class="outcome">
+          <dt>{{ project.story.outcome.kind === 'now' ? t.now : t.result }}</dt>
+          <dd>{{ project.story.outcome.text[lang] }}</dd>
+        </div>
+      </dl>
+      <div class="project-foot">
         <TechChips :items="project.tech" :label="t.tech" />
         <ul class="links">
           <li><a class="primary" :href="project.url" :aria-label="`${t.live}: ${project.name[lang]}`"><AppIcon :path="glyphs.external" />{{ t.live }}</a></li>

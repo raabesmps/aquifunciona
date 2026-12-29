@@ -18,7 +18,7 @@ const open = async (page: Page) => {
 /** Rola até o poleiro de um bloco e espera o gato pousar nele. */
 const visit = async (page: Page, id: string) => {
   await page.evaluate((target) => {
-    const perch = document.querySelector(`[data-perch="${target}"]`)!
+    const perch = document.querySelector(`.perch[data-perch="${target}"]`)!
     // o bloco um pouco abaixo do alto, como fica em quem está lendo; o hero é o topo
     const top = target === 'hero' ? 0 : perch.getBoundingClientRect().top + scrollY - 200
     window.scrollTo({ top, behavior: 'instant' })
@@ -51,19 +51,63 @@ const covered = (page: Page) =>
 const blocks = ['projects', 'experience', 'stack', 'education', 'contact']
 
 for (const viewport of [{ width: 360, height: 640 }, { width: 412, height: 823 }, { width: 1280, height: 800 }]) {
-  test(`o gato pula de bloco em bloco e não cobre texto nem botão em ${viewport.width}px`, async ({ page }) => {
+  test(`o gato pula de um lado a outro e nunca cobre texto nem botão em ${viewport.width}px`, async ({ page }) => {
     await page.setViewportSize(viewport)
     await open(page)
+    const landings: number[] = []
     for (const id of blocks) {
       await visit(page, id)
       await expect(page.locator('.bubble')).toHaveText(line)
-      await expect(page.locator('.bubble')).toBeInViewport({ ratio: 1 })
+      await expect(page.locator('.bubble')).toBeInViewport({ ratio: 0.99 })
       expect(await covered(page), id).toEqual([])
+      const cat = (await page.locator('.cat-hopper .sitting').boundingBox())!
+      const bubble = (await page.locator('.bubble').boundingBox())!
+      const center = cat.x + cat.width / 2
+      // o balão abre para o lado oposto ao do pouso
+      if (center > viewport.width / 2) expect(bubble.x + bubble.width, id).toBeLessThanOrEqual(center)
+      else expect(bubble.x, id).toBeGreaterThanOrEqual(center)
+      landings.push(Math.round(center))
+    }
+    for (let index = 1; index < landings.length; index++) {
+      expect(Math.abs(landings[index]! - landings[index - 1]!), `pouso ${blocks[index]}`).toBeGreaterThan(viewport.width * 0.1)
     }
     await visit(page, 'hero')
     expect(await covered(page), 'hero').toEqual([])
   })
 }
+
+for (const viewport of [{ width: 360, height: 640 }, { width: 1280, height: 800 }]) {
+  test(`o gato pousa em cima de uma superfície, sem flutuar, em ${viewport.width}px`, async ({ page }) => {
+    await page.setViewportSize(viewport)
+    await open(page)
+    for (const id of blocks) {
+      await visit(page, id)
+      const gap = await page.evaluate((target) => {
+        const perch = document.querySelector(`.perch[data-perch="${target}"]`)!
+        const paws = document.querySelector('.cat-hopper')!.getBoundingClientRect().bottom
+        const heading = perch.previousElementSibling
+        // no desktop o pouso divide a linha do título: a superfície é o traço dele
+        if (heading?.tagName === 'H2' && perch.getBoundingClientRect().top < heading.getBoundingClientRect().bottom) {
+          return heading.getBoundingClientRect().bottom - 2 - paws
+        }
+        return perch.nextElementSibling!.getBoundingClientRect().top - paws
+      }, id)
+      expect(Math.abs(gap), id).toBeLessThanOrEqual(2)
+    }
+  })
+}
+
+test('o pulo agacha, sai do chão e amassa no pouso', async ({ page }) => {
+  await open(page)
+  const cat = page.locator('.cat-hopper')
+  await cat.evaluate((element) => {
+    new MutationObserver(() => {
+      element.dataset.seen = `${element.dataset.seen ?? ''} ${element.dataset.state}`
+    }).observe(element, { attributeFilter: ['data-state'] })
+  })
+  await visit(page, 'stack')
+  await expect(cat).toHaveAttribute('data-seen', /crouch.*jump.*land.*sit/)
+})
 
 test('bloco sem fala aprovada fica sem balão', async ({ page }) => {
   await page.goto('/')

@@ -21,16 +21,6 @@ if (fonts.length === 0) throw new Error('Fonte ausente no manifest')
 const companion = manifest['src/companion.ts']
 if (!companion) throw new Error('Script do gato ausente no manifest')
 
-// Falas do gato ainda não aprovadas entram só no preview local, apontadas por
-// esta variável. O CI e o deploy não a definem.
-const preview = process.env.CAT_LINES_PREVIEW ? JSON.parse(await readFile(process.env.CAT_LINES_PREVIEW, 'utf8')) : null
-const withPreview = (html, lang) =>
-  preview
-    ? html.replace(/data-perch="(\w+)"( data-line="[^"]*")?/g, (all, id) =>
-        preview[id] ? `data-perch="${id}" data-line="${preview[id][lang].replaceAll('"', '&quot;')}"` : all,
-      )
-    : html
-
 const pageSources = {
   home: 'src/pages/HomePage.vue',
   devplay: 'src/pages/DevPlayPage.vue',
@@ -55,7 +45,7 @@ for (const route of routes) {
   const page = base
     .replace('<html lang="pt-BR">', `<html lang="${htmlLang}">`)
     .replace('<!--head-->', () => head)
-    .replace('<!--app-->', () => withPreview(html, route.lang))
+    .replace('<!--app-->', () => html)
 
   const target = `dist/${route.file}`
   await mkdir(dirname(target), { recursive: true })

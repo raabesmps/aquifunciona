@@ -12,7 +12,7 @@ const t = dictionaries[props.lang].labels
 
 <template>
   <ul class="contacts">
-    <li><a :href="cvPath(lang)" download><AppIcon :path="glyphs.download" />{{ t.downloadCv }}</a></li>
+    <li><a class="primary" :href="cvPath(lang)" download :aria-label="t.downloadCv"><AppIcon :path="glyphs.download" />{{ t.cvShort }}</a></li>
     <li><a :href="profile.linkedin"><AppIcon :path="glyphs.linkedin" />LinkedIn</a></li>
     <li><a :href="`mailto:${email}`"><AppIcon :path="glyphs.email" />{{ t.email }}</a></li>
     <li><a :href="profile.github"><AppIcon :path="glyphs.github" />GitHub</a></li>
