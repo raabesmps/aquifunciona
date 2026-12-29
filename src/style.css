@@ -298,6 +298,7 @@ h4 {
 /* hero em bento */
 .hero {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--s1);
   padding-top: var(--s2);
 }
@@ -420,7 +421,7 @@ h4 {
 /* botões de contato: sempre uma grade de quatro iguais */
 .contacts {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--s1);
 }
 
@@ -445,6 +446,9 @@ h4 {
 
 .contacts a {
   width: 100%;
+  gap: 0.3rem;
+  padding-inline: 0.25rem;
+  font-size: clamp(0.78rem, 3.7vw, 0.9rem);
 }
 
 .contacts a.primary,
@@ -1063,7 +1067,7 @@ details.more > summary {
   }
 
   .hero {
-    grid-template-columns: 1.35fr 1fr;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
     grid-template-areas: 'intro available' 'intro proof' 'intro welcome';
     grid-template-rows: auto auto 1fr;
     gap: var(--s2);
@@ -1157,6 +1161,23 @@ details.more > summary {
 }
 
 @media (max-width: 45.99rem) {
+  /* a primeira tela precisa caber: nome, stack, contatos e os três números */
+  .hero {
+    padding-top: var(--s1);
+  }
+
+  .intro {
+    padding: 0.75rem;
+  }
+
+  .proof {
+    gap: 0.35rem;
+  }
+
+  .proof li {
+    padding-block: 0.2rem;
+  }
+
   /* no celular a tela do projeto fica logo abaixo do título, à direita ou à esquerda */
   .project[data-screen='left'] .project-head {
     flex-direction: row-reverse;
