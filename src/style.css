@@ -117,9 +117,15 @@ h3 {
   font-size: clamp(0.85rem, 3.9vw, 1.5rem);
 }
 
-h3 small {
-  font: 700 0.75rem system-ui, sans-serif;
+.status {
+  display: inline-block;
+  margin: 0;
+  padding: 0.1rem 0.7rem;
+  border: 1px solid var(--rose);
+  border-radius: 999px;
   color: var(--rose);
+  font-size: 0.8rem;
+  font-weight: 700;
 }
 
 main > section {

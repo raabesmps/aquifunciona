@@ -40,7 +40,8 @@ const groups = [
           </button>
         </figure>
         <div class="project-body">
-          <h3>{{ project.name[lang] }} <small v-if="project.inProgress">({{ t.inProgress }})</small></h3>
+          <h3>{{ project.name[lang] }}</h3>
+          <p v-if="project.inProgress" class="status">{{ t.inProgress }}</p>
           <p>{{ project.summary[lang] }}</p>
           <TechChips :items="project.tech" :label="t.tech" />
           <dl v-if="project.story">
