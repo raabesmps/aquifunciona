@@ -81,7 +81,7 @@ describe('conteúdo', () => {
   })
 })
 
-const text = (html: string) => html.replace(/<!--[\s\S]*?-->|<\/?strong>/g, '')
+const text = (html: string) => html.split(/<[^>]*>/).join('')
 
 describe.each(['pt', 'en'] as Lang[])('o conteúdo chega às duas páginas (%s)', (lang) => {
   it.each(['home', 'devplay'] as const)('%s mostra todos os projetos e empregos', async (page) => {
