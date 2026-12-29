@@ -23,7 +23,7 @@ const more = projects.filter((p) => !p.story)
           <h3>{{ project.name[lang] }}</h3>
           <p v-if="project.inProgress" class="status">{{ t.inProgress }}</p>
         </header>
-        <CatPerch :id="`project-${index}`" :lang="lang" :x="index % 2 ? 6 : 94" :wide="index % 2 ? 22 : 80" />
+        <CatPerch :id="`project-${index}`" :lang="lang" />
       </div>
       <figure v-if="media[project.id]" class="screen" :data-webm="media[project.id]!.webm" :data-mp4="media[project.id]!.mp4">
         <img

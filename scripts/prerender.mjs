@@ -1,9 +1,9 @@
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { dirname } from 'node:path'
 import { renderCv } from './cv-pdf.mjs'
-import { buildHead, shouldNoindex } from './head.mjs'
+import { buildHead, hideEmail, shouldNoindex } from './head.mjs'
 
-const { buildCv, render, routes } = await import('../dist-server/entry-server.js')
+const { buildCv, email, llms, render, robots, routes, sitemap } = await import('../dist-server/entry-server.js')
 const template = await readFile('dist/index.html', 'utf8')
 const manifest = JSON.parse(await readFile('dist/.vite/manifest.json', 'utf8'))
 
@@ -28,7 +28,7 @@ const pageSources = {
 }
 
 for (const route of routes) {
-  const { html, htmlLang, title, description } = await render(route)
+  const { html, htmlLang, title, description, seo } = await render(route)
   const chunk = manifest[pageSources[route.page]]
   if (!chunk) throw new Error(`Chunk ausente no manifest: ${pageSources[route.page]}`)
 
@@ -36,6 +36,7 @@ for (const route of routes) {
     title,
     description,
     noindex: shouldNoindex(route.page, process.env.CONTEXT),
+    seo,
     styles: chunk.css,
     fonts,
     scripts: route.page === 'home' ? [companion.file] : [],
@@ -45,12 +46,16 @@ for (const route of routes) {
   const page = base
     .replace('<html lang="pt-BR">', `<html lang="${htmlLang}">`)
     .replace('<!--head-->', () => head)
-    .replace('<!--app-->', () => html)
+    .replace('<!--app-->', () => hideEmail(html, email))
 
   const target = `dist/${route.file}`
   await mkdir(dirname(target), { recursive: true })
   await writeFile(target, page)
   console.log(`pré-renderizada ${route.path} -> ${target}`)
+}
+
+for (const [file, text] of Object.entries({ 'robots.txt': robots(), 'sitemap.xml': sitemap(), 'llms.txt': llms() })) {
+  await writeFile(`dist/${file}`, text)
 }
 
 for (const lang of ['pt', 'en']) {

@@ -24,7 +24,7 @@ const SHOWN = 4
           <ul class="highlights">
             <li v-for="item in job.highlights" :key="item.label.pt"><strong>{{ item.value[lang] }}</strong> {{ item.label[lang] }}</li>
           </ul>
-          <TechChips :items="job.tech" :label="t.tech" />
+          <TechChips :items="job.tech" :label="t.tech" icons-only />
         </div>
         <div class="job-main">
           <ul class="bullets">

@@ -19,6 +19,7 @@ export interface Profile {
   mainStack: readonly string[]
   /** Separado para não aparecer inteiro no repositório (coleta automática). */
   email: { user: string; domain: string }
+  about: Text
   linkedin: string
   github: string
   website: string

@@ -35,7 +35,7 @@
   --s2: 1rem;
   --s3: 1.5rem;
   --s4: 3rem;
-  --pad: 1rem;
+  --pad: 1.25rem;
   --radius: 1.1rem;
   --cat-size: 56px;
   --display: 'Bricolage', system-ui, sans-serif;
@@ -44,7 +44,7 @@
   line-height: 1.5;
   background-color: var(--bg);
   color: var(--ink);
-  scroll-padding-top: 4rem;
+  scroll-padding-top: 5rem;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -99,10 +99,20 @@
 }
 
 body {
-  margin: 0 auto;
-  max-width: 66rem;
-  padding: 0 var(--s2) var(--s4);
+  margin: 0;
   overflow-x: clip;
+}
+
+/* a largura do conteúdo é uma só; barra e rodapé passam dela, o miolo não */
+.wrap {
+  width: 100%;
+  max-width: 66rem;
+  margin-inline: auto;
+  padding-inline: var(--s2);
+}
+
+main {
+  padding-bottom: var(--s4);
 }
 
 a {
@@ -180,19 +190,24 @@ h4 {
   padding: var(--s1);
 }
 
-/* cabeçalho fixo: quem é continua à vista */
+/* cabeçalho fixo em toda a largura: quem é continua à vista */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 20;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 6px 18px rgb(30 10 50 / 10%);
+  font-size: 0.82rem;
+}
+
+.bar {
   display: flex;
   align-items: center;
   justify-content: flex-end;
   gap: var(--s1);
-  min-height: 3.5rem;
-  border-bottom: 1px solid var(--line);
-  background: var(--bg);
-  font-size: 0.82rem;
+  min-height: 4rem;
 }
 
 .site-header .brand {
@@ -387,6 +402,56 @@ h4 {
   letter-spacing: -0.02em;
 }
 
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.icons li {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.icons .chip {
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  background: var(--soft);
+  color: var(--ink);
+  font: inherit;
+  cursor: help;
+}
+
+.tip {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  z-index: 8;
+  display: none;
+  padding: 0.2rem 0.55rem;
+  border-radius: 0.45rem;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 0.78rem;
+  white-space: nowrap;
+  translate: -50% 0;
+}
+
+.icons .chip:hover .tip,
+.icons .chip:focus .tip {
+  display: block;
+}
+
+.monogram[data-initials]::before {
+  content: attr(data-initials);
+}
+
 .proof {
   display: grid;
   gap: var(--s1);
@@ -459,6 +524,11 @@ h4 {
 }
 
 /* a casa do gato */
+.about {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
 .welcome {
   display: flex;
   flex-direction: column;
@@ -511,7 +581,7 @@ h4 {
   display: flex;
   align-items: flex-end;
   gap: var(--s1);
-  margin: var(--s4) 0 var(--s3);
+  margin-block: var(--s4) var(--s3);
   border-bottom: 4px solid var(--sec);
 }
 
@@ -801,11 +871,31 @@ details.more > summary {
   background: var(--surface);
 }
 
+/* cada cartão usa as mesmas quatro linhas da grade: título, texto, fichas, botões */
 .more-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
   gap: var(--s2);
   margin-top: var(--s2);
+}
+
+.more-list > li {
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  row-gap: var(--s2);
+}
+
+.more-list > li > * {
+  margin: 0;
+}
+
+.more-list .chips {
+  align-content: start;
+}
+
+.more-list .links {
+  align-self: end;
 }
 
 /* experiência: linha do tempo */
@@ -1024,23 +1114,90 @@ details.more > summary {
   font-size: 0.82rem;
 }
 
-.contact {
-  border-color: var(--plum);
+/* rodapé em toda a largura */
+.site-footer .head {
+  margin-block: var(--s4) 0;
+  border: 0;
+}
+
+.foot-body {
+  padding-block: var(--s3) var(--s4);
+  border-top: 4px solid var(--orange);
   background: var(--plum-deep);
   color: var(--on-plum);
 }
 
-.contact p {
+.invite {
+  max-width: 34rem;
   margin: 0 0 var(--s2);
   font-family: var(--display);
-  font-size: clamp(1.25rem, 5.5vw, 1.9rem);
-  line-height: 1.25;
+  font-size: clamp(1.2rem, 5vw, 1.6rem);
+  line-height: 1.3;
   text-wrap: balance;
+}
+
+.foot-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s2);
+  margin-top: var(--s3);
+  padding-top: var(--s2);
+  border-top: 1px solid rgb(255 255 255 / 20%);
+  font-size: 0.85rem;
+}
+
+.foot-info p {
+  margin: 0;
+}
+
+.foot-info ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+
+.foot-info a {
+  color: var(--on-plum);
+}
+
+/* 404 */
+.lost {
+  margin-top: var(--s4);
+}
+
+.lost .perch {
+  margin-top: var(--s3);
+  border-bottom: 4px solid var(--orange);
+}
+
+.paints {
+  position: absolute;
+}
+
+/* onde o gato senta em cada poleiro, da esquerda para a direita */
+[data-perch='hero'] { --x: 66%; --wide: 64%; }
+[data-perch='projects'] { --x: 8%; --wide: 34%; }
+[data-perch='project-0'] { --x: 94%; --wide: 80%; }
+[data-perch='project-1'] { --x: 6%; --wide: 22%; }
+[data-perch='project-2'] { --x: 94%; --wide: 80%; }
+[data-perch='experience'] { --x: 2%; --wide: 12%; }
+[data-perch='stack'] { --x: 92%; --wide: 72%; }
+[data-perch='education'] { --x: 10%; --wide: 20%; }
+[data-perch='contact'] { --x: 88%; --wide: 80%; }
+[data-perch='lost'] { --x: 50%; --wide: 50%; }
+
+@media (min-width: 62rem) {
+  /* os quatro contatos numa linha só, com o currículo um pouco maior */
+  .intro .contacts {
+    grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr));
+  }
 }
 
 @media (min-width: 46rem) {
   :root {
-    --pad: 1.5rem;
+    --pad: 1.75rem;
     --cat-size: 92px;
   }
 
@@ -1067,17 +1224,18 @@ details.more > summary {
   }
 
   .hero {
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-    grid-template-areas: 'intro available' 'intro proof' 'intro welcome';
-    grid-template-rows: auto auto 1fr;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    grid-template-areas: 'intro available' 'intro proof' 'about welcome';
+    grid-template-rows: auto auto auto;
     gap: var(--s2);
     padding-top: var(--s3);
   }
 
   .intro { grid-area: intro; display: flex; flex-direction: column; justify-content: center; gap: 0.35rem; }
-  .available { grid-area: available; justify-self: end; }
+  .available { grid-area: available; justify-self: end; align-self: start; }
   .proof { grid-area: proof; grid-template-columns: 1fr 1fr; gap: var(--s2); }
   .welcome { grid-area: welcome; }
+  .about { grid-area: about; }
 
   .proof li {
     flex-direction: column;
@@ -1102,20 +1260,13 @@ details.more > summary {
 
   .proof li:first-child strong { font-size: 3.6rem; }
 
-  .hero-contacts a {
-    padding-inline: 0.3rem;
+  .site-footer .contacts {
+    display: flex;
+    flex-wrap: wrap;
   }
 
-  .contacts {
-    grid-template-columns: repeat(4, 1fr);
-  }
-
-  .intro .contacts {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .contacts a {
-    padding-inline: 0.3rem;
+  .site-footer .contacts a {
+    min-width: 10rem;
   }
 
   .project {
@@ -1166,8 +1317,12 @@ details.more > summary {
     padding-top: var(--s1);
   }
 
+  .bar {
+    min-height: 3.5rem;
+  }
+
   .intro {
-    padding: 0.75rem;
+    padding: 0.875rem 1rem;
   }
 
   .proof {
@@ -1175,7 +1330,7 @@ details.more > summary {
   }
 
   .proof li {
-    padding-block: 0.2rem;
+    padding-block: 0.25rem;
   }
 
   /* no celular a tela do projeto fica logo abaixo do título, à direita ou à esquerda */

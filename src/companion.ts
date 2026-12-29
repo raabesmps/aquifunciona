@@ -306,6 +306,10 @@ function lazyVideo(screen: HTMLElement) {
   })
 }
 
+// Esc fecha a dica de um ícone, sem tirar a pessoa do lugar na página
+addEventListener('keydown', ({ key }) => {
+  if (key === 'Escape') document.querySelector<HTMLElement>('.icons button:focus')?.blur()
+})
 const cat = document.querySelector<HTMLElement>('.cat-hopper')
 const perches = [...document.querySelectorAll<HTMLElement>('.perch')]
 if (cat && perches.length) hopper(cat, perches)

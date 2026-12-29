@@ -34,11 +34,11 @@ const covered = (page: Page) =>
   page.evaluate(() => {
     const boxes = [...document.querySelectorAll('.cat-hopper svg, .bubble')].map((node) => node.getBoundingClientRect()).filter((box) => box.width > 0)
     const hits = (other: DOMRect) =>
-      other.width > 0 && boxes.some((box) => other.left < box.right && other.right > box.left && other.top < box.bottom && other.bottom > box.top)
+      other.width > 0 && boxes.some((box) => other.left < box.right - 0.5 && other.right > box.left + 0.5 && other.top < box.bottom - 0.5 && other.bottom > box.top + 0.5)
     const found: string[] = []
-    const texts = document.createTreeWalker(document.querySelector('main')!, NodeFilter.SHOW_TEXT)
+    const texts = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
     for (let node = texts.nextNode(); node; node = texts.nextNode()) {
-      if (!node.textContent?.trim() || node.parentElement?.closest('.sr-only, .bubble, details:not([open]) > :not(summary)')) continue
+      if (!node.textContent?.trim() || node.parentElement?.closest('.sr-only, .bubble, .tip, .site-header, details:not([open]) > :not(summary)')) continue
       const range = document.createRange()
       range.selectNodeContents(node)
       if ([...range.getClientRects()].some(hits)) found.push(node.textContent.trim())

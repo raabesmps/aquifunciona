@@ -39,6 +39,7 @@ const itemName = (area: (typeof stack)[number], name: string) => area.items.find
     <ul class="proof" :aria-label="t.labels.proof">
       <li v-for="item in proof" :key="item.label.pt" class="tile"><strong>{{ item.value[lang] }}</strong> <span>{{ item.label[lang] }}</span></li>
     </ul>
+    <p class="tile about">{{ profile.about[lang] }}</p>
     <div class="tile welcome">
       <div class="floor">
         <!-- o novelo mora aqui: é o que fica no cartão quando o gato sai -->
@@ -47,7 +48,7 @@ const itemName = (area: (typeof stack)[number], name: string) => area.items.find
           <circle cx="24" cy="15" r="11" fill="#7b3fb5" />
           <path d="M15 9q11 1 17 13M13 16q9 0 14 10M20 4q13 4 14 15" fill="none" stroke="#c9a5f5" stroke-width="1.6" stroke-linecap="round" />
         </svg>
-        <CatPerch id="hero" :lang="lang" :x="66" :wide="64">
+        <CatPerch id="hero" :lang="lang">
           <CatHopper />
         </CatPerch>
       </div>
@@ -58,7 +59,7 @@ const itemName = (area: (typeof stack)[number], name: string) => area.items.find
   <section class="sec sec-projects" aria-labelledby="projects">
     <div class="head" data-cat="left">
       <h2 id="projects">{{ t.sections.projects }}</h2>
-      <CatPerch id="projects" :lang="lang" :x="8" :wide="34" />
+      <CatPerch id="projects" :lang="lang" />
     </div>
     <ProjectList :lang="lang" />
   </section>
@@ -66,7 +67,7 @@ const itemName = (area: (typeof stack)[number], name: string) => area.items.find
   <section class="sec sec-experience" aria-labelledby="experience">
     <div class="head" data-cat="left">
       <h2 id="experience">{{ t.sections.experience }}</h2>
-      <CatPerch id="experience" :lang="lang" :x="2" :wide="12" />
+      <CatPerch id="experience" :lang="lang" />
     </div>
     <JobList :lang="lang" />
   </section>
@@ -74,7 +75,7 @@ const itemName = (area: (typeof stack)[number], name: string) => area.items.find
   <section class="sec sec-stack" aria-labelledby="stack">
     <div class="head">
       <h2 id="stack">{{ t.sections.stack }}</h2>
-      <CatPerch id="stack" :lang="lang" :x="92" :wide="72" />
+      <CatPerch id="stack" :lang="lang" />
     </div>
     <div class="card core">
       <h3>{{ t.labels.core }}</h3>
@@ -94,7 +95,7 @@ const itemName = (area: (typeof stack)[number], name: string) => area.items.find
   <section class="sec sec-education" aria-labelledby="education">
     <div class="head" data-cat="left">
       <h2 id="education">{{ t.sections.education }}</h2>
-      <CatPerch id="education" :lang="lang" :x="10" :wide="20" />
+      <CatPerch id="education" :lang="lang" />
     </div>
     <div class="background">
       <div class="card studies">
@@ -121,17 +122,6 @@ const itemName = (area: (typeof stack)[number], name: string) => area.items.find
           <li v-for="item in profile.languages" :key="item.pt">{{ item[lang] }}</li>
         </ul>
       </div>
-    </div>
-  </section>
-
-  <section class="sec sec-contact" aria-labelledby="contact">
-    <div class="head">
-      <h2 id="contact">{{ t.sections.contact }}</h2>
-      <CatPerch id="contact" :lang="lang" :x="88" :wide="80" />
-    </div>
-    <div class="card contact">
-      <p>{{ profile.contactInvite[lang] }}</p>
-      <ContactLinks :lang="lang" />
     </div>
   </section>
 </template>

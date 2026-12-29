@@ -2,8 +2,8 @@
 import { catLines, type PerchId } from '../content/catLines'
 import type { Lang } from '../routes'
 
-/** `x` e `wide`: onde o gato pousa, em % da largura, no celular e no desktop. */
-const props = defineProps<{ id: PerchId | `project-${number}`; lang: Lang; x: number; wide: number }>()
+/** Onde o gato pousa em cada poleiro está em src/style.css, por `data-perch`. */
+const props = defineProps<{ id: PerchId | `project-${number}`; lang: Lang }>()
 const line = (catLines as Partial<Record<string, { pt: string; en: string }>>)[props.id]
 </script>
 
@@ -12,7 +12,7 @@ const line = (catLines as Partial<Record<string, { pt: string; en: string }>>)[p
   desenhada (traço da seção, borda da tela do projeto, botão), onde o gato senta.
 -->
 <template>
-  <div class="perch" :data-perch="id" :data-line="line?.[lang]" :style="`--x: ${x}%; --wide: ${wide}%`">
+  <div class="perch" :data-perch="id" :data-line="line?.[lang]">
     <span class="spot"><slot /></span>
   </div>
 </template>

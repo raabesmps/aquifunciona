@@ -5,16 +5,24 @@
  */
 ;(() => {
   const root = document.documentElement
+  // a barra do navegador acompanha o tema escolhido no botão
+  const paint = () => {
+    if (!root.dataset.theme) return
+    const color = root.dataset.theme === 'dark' ? '#140d1e' : '#f5f1fa'
+    for (const meta of document.querySelectorAll('meta[name="theme-color"]')) meta.content = color
+  }
   try {
     const saved = localStorage.getItem('theme')
     if (saved === 'light' || saved === 'dark') root.dataset.theme = saved
   } catch {
     // sem armazenamento, segue o sistema
   }
+  addEventListener('DOMContentLoaded', paint)
   addEventListener('click', (event) => {
     if (!event.target.closest?.('[data-theme-toggle]')) return
     const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
     root.dataset.theme = dark ? 'light' : 'dark'
+    paint()
     try {
       localStorage.setItem('theme', root.dataset.theme)
     } catch {
