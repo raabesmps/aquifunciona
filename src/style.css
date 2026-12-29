@@ -317,6 +317,7 @@ h4 {
 
 .proof strong {
   min-width: 3.25rem;
+  line-height: 1.2;
   font-family: var(--display);
   font-size: 1.2rem;
 }
