@@ -7,7 +7,8 @@ const { buildCv, render, routes } = await import('../dist-server/entry-server.js
 const template = await readFile('dist/index.html', 'utf8')
 const manifest = JSON.parse(await readFile('dist/.vite/manifest.json', 'utf8'))
 
-// Só o /devplay terá interação (issue #6). As outras páginas saem sem JavaScript.
+// Só o /devplay hidrata (issue #6). A home leva um script pequeno, sem Vue
+// (src/companion.ts); a 404 não leva JavaScript.
 const hydrated = new Set(['devplay'])
 const clientScript = /\s*<(script type="module"[^>]*><\/script|link rel="modulepreload"[^>]*)>/g
 
@@ -16,6 +17,9 @@ const fonts = Object.values(manifest)
   .map((entry) => entry.file)
   .filter((file) => file.endsWith('.woff2'))
 if (fonts.length === 0) throw new Error('Fonte ausente no manifest')
+
+const companion = manifest['src/companion.ts']
+if (!companion) throw new Error('Script do gato ausente no manifest')
 
 const pageSources = {
   home: 'src/pages/HomePage.vue',
@@ -34,6 +38,7 @@ for (const route of routes) {
     noindex: shouldNoindex(route.page, process.env.CONTEXT),
     styles: chunk.css,
     fonts,
+    scripts: route.page === 'home' ? [companion.file] : [],
     preloads: hydrated.has(route.page) ? [chunk.file] : [],
   })
   const base = hydrated.has(route.page) ? template : template.replace(clientScript, '')

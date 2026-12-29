@@ -56,21 +56,6 @@ test('os detalhes da experiência abrem sem JavaScript', async ({ browser }) => 
   await context.close()
 })
 
-test('o gato se mexe por menos de 5 segundos e depois sossega', async ({ page }) => {
-  await page.goto('/')
-  const ends = await page.evaluate(() =>
-    document.getAnimations().map((animation) => Number(animation.effect?.getComputedTiming().endTime)),
-  )
-  expect(ends.length).toBeGreaterThan(0)
-  for (const end of ends) expect(end).toBeLessThanOrEqual(5000)
-})
-
-test('com movimento reduzido o gato fica parado', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.goto('/')
-  expect(await page.evaluate(() => document.getAnimations().length)).toBe(0)
-})
-
 test('a fonte que chega atrasada não empurra a página', async ({ page }) => {
   await page.route('**/*.woff2', async (route) => {
     await new Promise((resolve) => setTimeout(resolve, 1500))

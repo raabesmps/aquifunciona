@@ -24,6 +24,7 @@
         "resource-summary:script:size": ["error", { "maxNumericValue": 51200 }],
         "resource-summary:font:size": ["error", { "maxNumericValue": 40960 }],
         "resource-summary:stylesheet:size": ["error", { "maxNumericValue": 15360 }],
+        "resource-summary:media:size": ["error", { "maxNumericValue": 0 }],
         "resource-summary:image:size": ["error", { "maxNumericValue": 102400 }],
         "resource-summary:total:size": ["error", { "maxNumericValue": 153600 }]
       }

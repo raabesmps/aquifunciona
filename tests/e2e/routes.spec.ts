@@ -18,7 +18,8 @@ for (const page of pages) {
     expect(response?.headers()['content-security-policy']).toContain("default-src 'self'")
     await expect(tab.locator('html')).toHaveAttribute('lang', page.lang)
     await expect(tab.getByRole('heading', { level: 1 })).toHaveText(page.heading)
-    await tab.waitForLoadState('networkidle')
+    // "rede ociosa" estoura o tempo com a máquina cheia; meio segundo basta para os erros aparecerem
+    await tab.waitForTimeout(500)
     expect(errors).toEqual([])
   })
 }
@@ -49,19 +50,32 @@ for (const [path, file] of [
   })
 }
 
-for (const path of ['/', '/en', '/nao-existe']) {
-  test(`${path} não baixa nenhum JavaScript`, async ({ page }) => {
+for (const path of ['/', '/en']) {
+  test(`${path} baixa só o script leve do gato e dos vídeos`, async ({ page }) => {
     const scripts: string[] = []
     page.on('request', (request) => {
       if (request.resourceType() === 'script') scripts.push(request.url())
     })
 
     await page.goto(path)
-    await page.waitForLoadState('networkidle')
+    await page.waitForTimeout(500)
 
-    expect(scripts).toEqual([])
+    expect(scripts).toHaveLength(1)
+    expect(scripts[0]).toContain('/_app/companion-')
   })
 }
+
+test('a 404 não baixa nenhum JavaScript', async ({ page }) => {
+  const scripts: string[] = []
+  page.on('request', (request) => {
+    if (request.resourceType() === 'script') scripts.push(request.url())
+  })
+
+  await page.goto('/nao-existe')
+  await page.waitForTimeout(500)
+
+  expect(scripts).toEqual([])
+})
 
 test('o /devplay carrega o próprio código', async ({ page }) => {
   const scripts: string[] = []

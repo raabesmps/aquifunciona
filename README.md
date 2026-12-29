@@ -53,7 +53,9 @@ Os testes barram telefone no site e no currículo. Há também uma lista de term
 
 ## Estrutura
 
-Vue 3, TypeScript e Vite. Sem router: cada rota é um HTML próprio, gerado por [`scripts/prerender.mjs`](scripts/prerender.mjs). Só o `/devplay` hidrata no navegador: as páginas de recrutadores e a 404 não carregam JavaScript.
+Vue 3, TypeScript e Vite. Sem router: cada rota é um HTML próprio, gerado por [`scripts/prerender.mjs`](scripts/prerender.mjs). Só o `/devplay` hidrata no navegador. As páginas de recrutadores levam um script pequeno e sem Vue ([`src/companion.ts`](src/companion.ts)), que move o gato e carrega os vídeos quando chegam à tela; sem ele a página continua completa. A 404 não carrega JavaScript.
+
+Os vídeos em [`src/media/`](src/media) são telas dos projetos, com teto de peso por arquivo em [`tests/unit/media.spec.ts`](tests/unit/media.spec.ts). Os ícones de marca vêm do [simple-icons](https://simpleicons.org) (CC0).
 
 ## Como o deploy vai funcionar
 

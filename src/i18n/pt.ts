@@ -33,6 +33,11 @@ export const pt = {
     devlog: 'Ler o devlog',
     tech: 'Tecnologias',
     details: 'Ver detalhes',
+    pauseMotion: 'Pausar animações',
+    playVideo: 'Tocar vídeo',
+    pauseVideo: 'Pausar vídeo',
+    screenOf: 'Tela do projeto',
+    sections: 'Seções',
   },
   home: {
     title: 'Raabe Sampaio · Desenvolvedora Full Stack',
