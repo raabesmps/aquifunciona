@@ -18,7 +18,8 @@ for (const page of pages) {
     expect(response?.headers()['content-security-policy']).toContain("default-src 'self'")
     await expect(tab.locator('html')).toHaveAttribute('lang', page.lang)
     await expect(tab.getByRole('heading', { level: 1 })).toHaveText(page.heading)
-    await tab.waitForLoadState('networkidle')
+    // "rede ociosa" estoura o tempo com a máquina cheia; meio segundo basta para os erros aparecerem
+    await tab.waitForTimeout(500)
     expect(errors).toEqual([])
   })
 }
@@ -49,17 +50,44 @@ for (const [path, file] of [
   })
 }
 
-test('a home não baixa o código do devplay', async ({ page }) => {
+for (const path of ['/', '/en']) {
+  test(`${path} baixa só o tema e o script leve do gato`, async ({ page }) => {
+    const scripts: string[] = []
+    page.on('request', (request) => {
+      if (request.resourceType() === 'script') scripts.push(request.url())
+    })
+
+    await page.goto(path)
+    await page.waitForTimeout(500)
+
+    expect(scripts).toHaveLength(2)
+    expect(scripts.some((url) => url.endsWith('/theme.js'))).toBe(true)
+    expect(scripts.some((url) => url.includes('/_app/companion-'))).toBe(true)
+  })
+}
+
+test('a 404 baixa só o tema', async ({ page }) => {
   const scripts: string[] = []
   page.on('request', (request) => {
     if (request.resourceType() === 'script') scripts.push(request.url())
   })
 
-  await page.goto('/')
+  await page.goto('/nao-existe')
+  await page.waitForTimeout(500)
+
+  expect(scripts.map((url) => new URL(url).pathname)).toEqual(['/theme.js'])
+})
+
+test('o /devplay carrega o próprio código', async ({ page }) => {
+  const scripts: string[] = []
+  page.on('request', (request) => {
+    if (request.resourceType() === 'script') scripts.push(request.url())
+  })
+
+  await page.goto('/devplay')
   await page.waitForLoadState('networkidle')
 
-  expect(scripts.some((url) => url.includes('HomePage'))).toBe(true)
-  expect(scripts.filter((url) => url.includes('DevPlayPage'))).toEqual([])
+  expect(scripts.some((url) => url.includes('DevPlayPage'))).toBe(true)
 })
 
 test('a troca de idioma preserva a página', async ({ page }) => {

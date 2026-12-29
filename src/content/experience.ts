@@ -11,10 +11,10 @@ export const experience: readonly Job[] = [
     focus: { pt: 'Desenvolvimento full stack', en: 'Full stack development' },
     tech: ['PHP', 'Laravel', 'Vue.js', 'Vindi', 'eNotas', 'RabbitMQ', 'Amazon SQS', 'Python', 'Apache Airflow', 'Figma', 'Sentry', 'Grafana', 'OpenAI', 'Claude Code', 'PHPUnit', 'GitLab CI/CD', 'Azure DevOps'],
     highlights: [
-      { value: { pt: metrics.paymentConversion, en: metrics.paymentConversion }, label: { pt: 'na conversão de pagamentos', en: 'payment conversion' } },
-      { value: { pt: `~${metrics.disconnectionErrors}`, en: `~${metrics.disconnectionErrors}` }, label: { pt: 'menos erros de agendamento por desconexão, em três meses', en: 'fewer scheduling errors from disconnection, in three months' } },
+      { value: { pt: metrics.paymentConversion, en: metrics.paymentConversion }, label: { pt: 'na conversão de pagamentos', en: 'in payment conversion' } },
+      { value: { pt: `−${metrics.disconnectionIncidents}`, en: `−${metrics.disconnectionIncidents}` }, label: { pt: 'em incidentes de desconexão', en: 'in disconnection incidents' } },
       { value: { pt: '10', en: '10' }, label: { pt: 'plataformas com renovação de conexão implementada em 10 dias', en: 'platforms with connection renewal implemented in 10 days' } },
-      { value: { pt: '5 mil', en: '5,000' }, label: { pt: 'clientes em uma migração que apoiei', en: 'customers in a migration I supported' } },
+      { value: { pt: '5 mil+', en: '5K+' }, label: { pt: 'clientes na migração que apoiei', en: 'customers in a migration I supported' } },
       { value: { pt: '100+', en: '100+' }, label: { pt: 'repositórios em migração no GitLab que apoiei', en: 'repositories in a GitLab migration I supported' } },
     ],
     details: [

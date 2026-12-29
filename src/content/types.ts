@@ -15,10 +15,10 @@ export interface Profile {
   /** Resumo usado no currículo. */
   summary: Text
   headline: Text
-  contactInvite: Text
   mainStack: readonly string[]
   /** Separado para não aparecer inteiro no repositório (coleta automática). */
   email: { user: string; domain: string }
+  about: Text
   linkedin: string
   github: string
   website: string

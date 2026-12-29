@@ -81,12 +81,14 @@ describe('conteúdo', () => {
   })
 })
 
+const text = (html: string) => html.split(/<[^>]*>/).join('')
+
 describe.each(['pt', 'en'] as Lang[])('o conteúdo chega às duas páginas (%s)', (lang) => {
   it.each(['home', 'devplay'] as const)('%s mostra todos os projetos e empregos', async (page) => {
     const html = plain((await render(routeFor(page, lang))).html)
     for (const project of projects) expect(html).toContain(project.summary[lang])
     for (const job of experience) {
-      for (const detail of job.details) expect(html).toContain(detail[lang])
+      for (const detail of job.details) expect(text(html)).toContain(detail[lang])
     }
   })
 
@@ -100,4 +102,19 @@ describe.each(['pt', 'en'] as Lang[])('o conteúdo chega às duas páginas (%s)'
       for (const item of area.items) expect(devplay).toContain(item[lang])
     }
   })
+})
+
+it('o hero mostra os três números atuais nos dois idiomas (redação a corrigir na R2)', () => {
+  const [recent] = experience
+  const proof = [0, 3, 1].map((index) => recent!.highlights[index]!)
+  expect(proof.map((item) => `${item.value.pt} ${item.label.pt}`)).toEqual([
+    '+70% na conversão de pagamentos',
+    '5 mil+ clientes na migração que apoiei',
+    '−60% em incidentes de desconexão',
+  ])
+  expect(proof.map((item) => `${item.value.en} ${item.label.en}`)).toEqual([
+    '+70% in payment conversion',
+    '5K+ customers in a migration I supported',
+    '−60% in disconnection incidents',
+  ])
 })

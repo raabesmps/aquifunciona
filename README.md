@@ -14,7 +14,7 @@ Portfólio de Raabe Sampaio em duas portas: uma página para quem recruta e um l
 | `/en/devplay` | EN | DevPlay |
 | qualquer outra | PT ou EN (`/en/*`) | 404 com status 404 |
 
-O conteúdo é real e aparece em leitura corrida; o visual, o gato e o livro ainda vêm. Os trechos marcados com `[PLACEHOLDER]` aguardam texto.
+A página de recrutadores já tem o layout, os dois temas e o gato; o livro do `/devplay` ainda vem. Os trechos marcados com `[PLACEHOLDER]` aguardam texto.
 
 ## Conteúdo
 
@@ -53,7 +53,11 @@ Os testes barram telefone no site e no currículo. Há também uma lista de term
 
 ## Estrutura
 
-Vue 3, TypeScript e Vite. Sem router: cada rota é um HTML próprio, gerado por [`scripts/prerender.mjs`](scripts/prerender.mjs) e hidratado no navegador. Cada página é um chunk separado, então o código do `/devplay` não chega à home.
+Vue 3, TypeScript e Vite. Sem router: cada rota é um HTML próprio, gerado por [`scripts/prerender.mjs`](scripts/prerender.mjs). Só o `/devplay` hidrata no navegador. Todas as páginas carregam [`public/theme.js`](public/theme.js), que aplica o tema claro ou escuro. As de recrutadores levam também um script pequeno e sem Vue ([`src/companion.ts`](src/companion.ts)), que leva o gato de bloco em bloco e carrega os vídeos; sem script a página continua completa.
+
+As falas do gato ficam em [`src/content/catLines.ts`](src/content/catLines.ts) e só entram ali depois de aprovadas.
+
+Os vídeos em [`src/media/`](src/media) são telas dos projetos, com teto de peso por arquivo em [`tests/unit/media.spec.ts`](tests/unit/media.spec.ts). Os ícones de marca vêm do [simple-icons](https://simpleicons.org) (CC0).
 
 ## Como o deploy vai funcionar
 
