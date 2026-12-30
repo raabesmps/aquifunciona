@@ -9,9 +9,9 @@ export type Month = `${number}-${number}`
 export interface Profile {
   name: string
   role: Text
-  level: Text
+  /** Especialidade, logo abaixo do cargo. */
+  focus: Text
   availability: Text
-  tagline: Text
   /** Resumo usado no currículo. */
   summary: Text
   headline: Text

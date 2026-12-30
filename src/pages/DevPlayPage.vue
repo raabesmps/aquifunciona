@@ -13,7 +13,6 @@ const t = dictionaries[props.lang]
 
 <template>
   <h1>{{ t.devplay.heading }}</h1>
-  <p class="placeholder">{{ t.devplay.body }}</p>
 
   <section aria-labelledby="stack">
     <h2 id="stack">{{ t.sections.stack }}</h2>

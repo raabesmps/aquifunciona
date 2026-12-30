@@ -13,7 +13,6 @@ export async function render(route: Route) {
   const app = await buildApp(route, true)
   const dictionary = dictionaries[route.lang]
   const { title } = dictionary[route.page]
-  // a descrição do DevPlay ainda é texto da Raabe por vir; nas metas vai a do perfil
   const description = route.page === 'notFound' ? dictionary.notFound.description : about(route.lang)
   return { html: await renderToString(app), htmlLang: dictionary.htmlLang, title, description, seo: seoFor(route) }
 }

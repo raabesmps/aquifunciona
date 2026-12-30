@@ -19,8 +19,9 @@ describe('pré-renderização', () => {
 })
 
 describe('head', () => {
-  it('marca noindex na 404 e em previews, e só neles', () => {
+  it('marca noindex na 404, no DevPlay e em previews, e só neles', () => {
     expect(shouldNoindex('notFound', undefined)).toBe(true)
+    expect(shouldNoindex('devplay', 'production')).toBe(true)
     expect(shouldNoindex('home', 'deploy-preview')).toBe(true)
     expect(shouldNoindex('home', 'branch-deploy')).toBe(true)
     expect(shouldNoindex('home', 'production')).toBe(false)

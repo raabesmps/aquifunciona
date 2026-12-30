@@ -10,25 +10,24 @@ for (const [path, cv] of [
   test.describe(`hero de ${path} em 360×640`, () => {
     test.use({ viewport: small })
 
-    test('nome, nível, resumo, stack, remoto, contatos e o primeiro número aparecem sem rolar', async ({ page }) => {
+    test('nome, especialidade, resumo, stack, remoto e contatos aparecem sem rolar', async ({ page }) => {
       await page.goto(path)
       const hero = page.locator('.hero')
       const visible = [
         hero.getByRole('heading', { level: 1 }),
         hero.locator('.role'),
-        hero.locator('.level'),
+        hero.locator('.focus'),
         hero.locator('.available'),
         hero.locator('.summary'),
         hero.locator('.chips'),
-        // o resumo pessoal ocupa mais que a frase antiga: os outros dois números vêm logo abaixo
-        hero.locator('.proof li').first(),
         hero.getByRole('link', { name: cv }),
         hero.getByRole('link', { name: 'LinkedIn' }),
         hero.getByRole('link', { name: /e-?mail/i }),
       ]
       for (const item of visible) await expect(item).toBeInViewport({ ratio: 1 })
-      // o cartão do gato e a porta do /devplay vêm logo abaixo, a um toque de rolagem
-      await expect(hero.locator('.devplay-door')).toBeVisible()
+      // os números vêm logo abaixo, no fluxo da página; o game não é anunciado
+      await expect(hero.locator('.proof li')).toHaveCount(3)
+      await expect(page.locator('a[href*="devplay"]')).toHaveCount(0)
     })
 
     test('nada estoura a largura', async ({ page }) => {
@@ -40,7 +39,7 @@ for (const [path, cv] of [
       await page.goto(path)
       await page.evaluate(() => document.fonts.ready)
       const wrapped = await page.evaluate(() =>
-        [...document.querySelectorAll('h1, h2, h3, .hero .role, .hero .level, .hero .available, .hero .proof li')]
+        [...document.querySelectorAll('h1, h2, h3, .hero .role, .hero .available, .hero .proof strong')]
           .filter((node) => {
             const style = getComputedStyle(node)
             const padding = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom)
@@ -52,6 +51,42 @@ for (const [path, cv] of [
       expect(wrapped).toEqual([])
     })
   })
+}
+
+// as frases dos números são maiores que as antigas: podem quebrar, sem virar parágrafo nem serem cortadas
+for (const width of [320, 360, 390, 414, 768, 1280, 1440, 1920]) {
+  for (const path of ['/', '/en']) {
+    test(`números e especialidade legíveis em ${path}, ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 })
+      await page.goto(path)
+      await page.evaluate(() => document.fonts.ready)
+      const found = await page.evaluate(() => ({
+        overflow: document.documentElement.scrollWidth - innerWidth,
+        cut: [...document.querySelectorAll('.hero *')].filter((n) => n.clientWidth && n.scrollWidth > n.clientWidth + 1 && !n.closest('.welcome, .chip, .contacts')).map((n) => n.textContent),
+        lines: [...document.querySelectorAll('.hero .proof span, .hero .focus')].map((n) => Math.round(n.getBoundingClientRect().height / parseFloat(getComputedStyle(n).lineHeight))),
+      }))
+      expect(found.overflow).toBeLessThanOrEqual(0)
+      // o que sai pela esquerda não aumenta a rolagem: a marca é conferida à parte
+      expect(await page.locator('.site-header .brand').evaluate((n) => n.getBoundingClientRect().left)).toBeGreaterThanOrEqual(0)
+      // com espaço, a marca fica em uma linha; só em telas estreitas pode quebrar
+      if (width >= 414) expect(await page.locator('.site-header .brand').evaluate((n) => {
+        const text = document.createRange()
+        text.selectNodeContents(n)
+        return new Set([...text.getClientRects()].map((r) => Math.round(r.top))).size
+      })).toBe(1)
+      const cv = await page.locator('.hero-contacts a.primary').evaluate((n) => {
+        const inside = document.createRange()
+        inside.selectNodeContents(n)
+        const out = n.getBoundingClientRect()
+        const content = inside.getBoundingClientRect()
+        return Math.min(content.left - out.left, out.right - content.right)
+      })
+      expect(cv, 'folga do ícone do currículo').toBeGreaterThanOrEqual(4)
+      if (width >= 360) expect(await page.locator('h1').evaluate((n) => Math.round(n.getBoundingClientRect().height / parseFloat(getComputedStyle(n).lineHeight)))).toBe(1)
+      expect(found.cut).toEqual([])
+      expect(Math.max(...found.lines)).toBeLessThanOrEqual(width < 360 ? 4 : 3)
+    })
+  }
 }
 
 test('os detalhes da experiência abrem sem JavaScript', async ({ browser }) => {

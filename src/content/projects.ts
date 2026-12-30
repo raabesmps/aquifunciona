@@ -11,8 +11,8 @@ const studyplanText = {
   en: 'Implemented server routes that generate study plans from goals and deadlines. Set up automatic failover between Gemini and Claude and built progress tracking.',
 }
 const howlerText = {
-  pt: 'Desenvolvi uma aplicação de mensagens de voz de reprodução única por link. Integrei a OpenAI e ajustei o fluxo de compartilhamento a partir do retorno de usuários.',
-  en: 'Built an app for voice messages that play only once from a link. Integrated OpenAI and adjusted the sharing flow based on user feedback.',
+  pt: 'Desenvolvi uma aplicação de mensagens de voz de reprodução única por link. Integrei a OpenAI. Refinei os fluxos de interação a partir de testes próprios, identificando oportunidades de melhoria antes da validação externa.',
+  en: 'Built an app for voice messages that play only once from a link. Integrated OpenAI. Refined interaction flows through hands-on testing, identifying opportunities for improvement before external validation.',
 }
 const erileaText = {
   pt: 'Construí um mapa interativo e medi o impacto das camadas visuais na renderização. Escrevi mais de 140 testes automatizados, incluindo cenários de ponta a ponta com Playwright.',
