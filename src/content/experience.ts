@@ -12,7 +12,6 @@ export const experience: readonly Job[] = [
     tech: ['PHP', 'Laravel', 'Vue.js', 'Vindi', 'eNotas', 'RabbitMQ', 'Amazon SQS', 'Python', 'Apache Airflow', 'Figma', 'Sentry', 'Grafana', 'OpenAI', 'Claude Code', 'PHPUnit', 'GitLab CI/CD', 'Azure DevOps'],
     highlights: [
       { value: { pt: '10', en: '10' }, label: { pt: 'plataformas com renovação de conexão implementada em 10 dias', en: 'platforms with connection renewal implemented in 10 days' } },
-      { value: { pt: '100+', en: '100+' }, label: { pt: 'repositórios em migração no GitLab que apoiei', en: 'repositories in a GitLab migration I supported' } },
     ],
     details: [
       {
@@ -60,8 +59,8 @@ export const experience: readonly Job[] = [
         en: 'Kept Etus AI running in production, tuning the OpenAI integration, the prompts and the interface for creating personas and posts. Adapted a security review skill to detect risks of token exposure in logs.',
       },
       {
-        pt: 'Escrevi testes com PHPUnit, revisei código e orientei desenvolvedores juniores em Git e deploys. Mantive pipelines de CI/CD e apoiei a migração de mais de 100 repositórios no GitLab.',
-        en: 'Wrote PHPUnit tests, reviewed code and mentored junior developers in Git and deployments. Maintained CI/CD pipelines and supported the migration of more than 100 repositories on GitLab.',
+        pt: 'Escrevi testes com PHPUnit, revisei código e orientei desenvolvedores juniores em Git e deploys. Mantive pipelines de CI/CD e apoiei a migração de repositórios no GitLab.',
+        en: 'Wrote PHPUnit tests, reviewed code and mentored junior developers in Git and deployments. Maintained CI/CD pipelines and supported the migration of repositories on GitLab.',
       },
       {
         pt: 'Apoiei a migração de clientes entre plataformas. Realizei auditorias em SQL para verificar a integridade dos dados e documentei processos técnicos e de negócio no Azure DevOps.',

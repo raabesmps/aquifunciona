@@ -15,8 +15,8 @@ const howlerText = {
   en: 'Built an app for voice messages that play only once from a link. Integrated OpenAI. Refined interaction flows through hands-on testing, identifying opportunities for improvement before external validation.',
 }
 const erileaText = {
-  pt: 'Construí um mapa interativo e medi o impacto das camadas visuais na renderização. Escrevi mais de 140 testes automatizados, incluindo cenários de ponta a ponta com Playwright.',
-  en: 'Built an interactive map and measured the rendering impact of its visual layers. Wrote more than 140 automated tests, including end-to-end scenarios with Playwright.',
+  pt: 'Construí um mapa interativo e medi o impacto das camadas visuais na renderização. No código, 342 testes Vitest e 49 de navegador com Playwright, entre regressão visual e ponta a ponta.',
+  en: 'Built an interactive map and measured the rendering impact of its visual layers. The code has 342 Vitest tests and 49 Playwright browser tests, from visual regression to end-to-end.',
 }
 
 export const projects: readonly Project[] = [
@@ -84,7 +84,8 @@ export const projects: readonly Project[] = [
     },
     tech: ['Vue 3', 'TypeScript', 'Leaflet', 'Python'],
     url: site('demo-erilea'),
-    repo: repo('erilea-map'),
+    // O branch em que os testes citados foram executados (o padrão do repositório não os tem).
+    repo: `${repo('erilea-map')}/tree/demo/adarlan`,
     devlog: site('erilea'),
     cv: { text: erileaText, tech: { pt: 'Vue 3, TypeScript e Leaflet', en: 'Vue 3, TypeScript and Leaflet' } },
     inProgress: true,

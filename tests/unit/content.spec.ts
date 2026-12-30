@@ -122,7 +122,7 @@ it('o hero mostra os três números aprovados, com a redação exata', () => {
 
 /** Redações que a R2 retirou: nenhuma saída pública pode voltar a trazê-las. */
 const retired =
-  /\b8\+? (anos|years)|8\+ |Pleno|Sênior|Mid \/ Senior|\+70%|\+30%|30% (na|increase)|conversão de pagamentos|payment conversion|incidentes de desconexão|disconnection incidents|migração de 5 mil|migration of 5,000|0,25 s|0\.25 s|WCAG AA|retorno de usuários|user feedback|PLACEHOLDER/
+  /\b8\+? (anos|years)|8\+ |Pleno|Sênior|Mid \/ Senior|\+70%|\+30%|30% (na|increase)|conversão de pagamentos|payment conversion|incidentes de desconexão|disconnection incidents|migração de 5 mil|migration of 5,000|0,25 s|0\.25 s|WCAG AA|retorno de usuários|user feedback|PLACEHOLDER|100\+|100 repositórios|100 repositories|140 (testes|automated)/
 
 describe.each(['pt', 'en'] as Lang[])('posicionamento e experiência em todas as saídas (%s)', (lang) => {
   const claim = lang === 'pt' ? 'quase 10 anos' : 'nearly 10 years'
