@@ -39,6 +39,10 @@ export const experience: readonly Job[] = [
         en: 'Implemented connection renewal across 10 social media platforms in 10 days, enabling automatic reconnection where refresh tokens were supported and notifying customers otherwise. The solution contributed to an approximately 60% reduction in scheduling errors related to disconnected accounts, as measured through Power BI over three months.',
       },
       {
+        pt: 'Criei uma skill no Claude Code, usada na implementação das renovações de conexão.',
+        en: 'Built a skill in Claude Code that was used to implement the connection renewals.',
+      },
+      {
         pt: 'Desenvolvi rotinas assíncronas com RabbitMQ e Amazon SQS. Estruturei quatro fluxos em Python com Apache Airflow para processar métricas de mais de 5 mil contas, com retentativas e isolamento de falhas por conta.',
         en: 'Built asynchronous jobs with RabbitMQ and Amazon SQS. Structured four Python workflows with Apache Airflow to process metrics for more than 5,000 accounts, with retries and per-account failure isolation.',
       },
@@ -63,8 +67,8 @@ export const experience: readonly Job[] = [
         en: 'Developed and maintained production systems for a SaaS platform serving approximately 5,000 paying customers.',
       },
       {
-        pt: 'Apoiei a migração de 5 mil clientes entre plataformas. Realizei auditorias em SQL para verificar a integridade dos dados e documentei processos técnicos e de negócio no Azure DevOps.',
-        en: 'Supported the migration of 5,000 customers between platforms. Ran SQL audits to verify data integrity and documented technical and business processes in Azure DevOps.',
+        pt: 'Apoiei a migração de clientes entre plataformas. Realizei auditorias em SQL para verificar a integridade dos dados e documentei processos técnicos e de negócio no Azure DevOps.',
+        en: 'Supported the migration of customers between platforms. Ran SQL audits to verify data integrity and documented technical and business processes in Azure DevOps.',
       },
     ],
   },

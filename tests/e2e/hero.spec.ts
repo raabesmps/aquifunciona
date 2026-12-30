@@ -68,6 +68,20 @@ for (const width of [320, 360, 390, 414, 768, 1280, 1440, 1920]) {
       expect(found.overflow).toBeLessThanOrEqual(0)
       // o que sai pela esquerda não aumenta a rolagem: a marca é conferida à parte
       expect(await page.locator('.site-header .brand').evaluate((n) => n.getBoundingClientRect().left)).toBeGreaterThanOrEqual(0)
+      // com espaço, a marca fica em uma linha; só em telas estreitas pode quebrar
+      if (width >= 414) expect(await page.locator('.site-header .brand').evaluate((n) => {
+        const text = document.createRange()
+        text.selectNodeContents(n)
+        return new Set([...text.getClientRects()].map((r) => Math.round(r.top))).size
+      })).toBe(1)
+      const cv = await page.locator('.hero-contacts a.primary').evaluate((n) => {
+        const inside = document.createRange()
+        inside.selectNodeContents(n)
+        const out = n.getBoundingClientRect()
+        const content = inside.getBoundingClientRect()
+        return Math.min(content.left - out.left, out.right - content.right)
+      })
+      expect(cv, 'folga do ícone do currículo').toBeGreaterThanOrEqual(4)
       if (width >= 360) expect(await page.locator('h1').evaluate((n) => Math.round(n.getBoundingClientRect().height / parseFloat(getComputedStyle(n).lineHeight)))).toBe(1)
       expect(found.cut).toEqual([])
       expect(Math.max(...found.lines)).toBeLessThanOrEqual(width < 360 ? 4 : 3)

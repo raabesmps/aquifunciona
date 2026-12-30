@@ -1344,8 +1344,12 @@ details.more > summary {
 
 /* tablet: o menu aparece, mas com menos espaço */
 @media (min-width: 46rem) and (max-width: 56rem) {
+  .site-header {
+    font-size: var(--t-xs);
+  }
+
   .site-header nav ul {
-    gap: var(--s2);
+    gap: var(--s15);
   }
 
   /* coluna estreita: o número sobe e a frase usa a largura toda do cartão */
@@ -1399,11 +1403,40 @@ details.more > summary {
 }
 
 /* telas estreitas: menos folga na barra */
-@media (max-width: 23.5rem) {
+/* antes de quebrar a marca, a barra abre espaço: menos folga e letra um pouco menor */
+@media (max-width: 26rem) {
+  .site-header .wrap {
+    padding-inline: var(--s15);
+  }
+
   .bar {
     gap: var(--s05);
   }
 
+  .site-header .brand {
+    font-size: var(--t-sm);
+  }
+
+  .site-header .language {
+    font-size: var(--t-xs);
+  }
+
+  /* o ícone do currículo não encosta na borda */
+  .hero .intro {
+    padding-inline: var(--s15);
+  }
+
+  .intro .contacts a {
+    gap: var(--s05);
+    letter-spacing: -0.01em;
+  }
+}
+
+/* a coluna do currículo é a de texto mais longo: fica mais larga */
+@media (max-width: 22rem) {
+  .intro .contacts {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  }
 }
 
 @media (max-width: 21rem) {
