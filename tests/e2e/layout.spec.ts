@@ -110,30 +110,26 @@ for (const viewport of [{ width: 360, height: 640 }, { width: 1280, height: 800 
   })
 }
 
-test('os ícones da experiência dizem o nome no mouse, no toque e no teclado', async ({ page }) => {
+test('as tecnologias da experiência têm nome à vista; o resto abre por clique ou teclado', async ({ page }) => {
   await page.goto('/')
-  const icon = page.locator('.job .icons').first().getByRole('button', { name: 'Laravel' })
-  const tip = icon.locator('.tip')
-  await expect(tip).toBeHidden()
-  await icon.hover()
-  await expect(tip).toBeVisible()
-  await expect(tip).toHaveText('Laravel')
-  await page.mouse.move(0, 0)
-  await icon.focus()
-  await expect(tip).toBeVisible()
-  await page.keyboard.press('Escape')
-  await expect(tip).toBeHidden()
-
-  const sizes = await boxes(page, '.job .icons button')
-  expect(same(sizes.map((box) => box.width)) && same(sizes.map((box) => box.height))).toBe(true)
+  const job = page.locator('.job').first()
+  await expect(job.locator('.job-side > .chips').getByText('Laravel', { exact: true })).toBeVisible()
+  const more = job.locator('details.more-tech')
+  const sentry = more.getByText('Sentry', { exact: true })
+  await expect(sentry).toBeHidden()
+  await more.locator('summary').focus()
+  await page.keyboard.press('Enter')
+  await expect(sentry).toBeVisible()
+  await page.keyboard.press('Enter')
+  await expect(sentry).toBeHidden()
 })
 
-test('o toque abre a dica', async ({ browser }) => {
+test('a tecnologia secundária abre no toque', async ({ browser }) => {
   const context = await browser.newContext({ hasTouch: true, viewport: { width: 360, height: 640 } })
   const page = await context.newPage()
   await page.goto('/')
-  const icon = page.locator('.job .icons').first().getByRole('button', { name: 'Sentry' })
-  await icon.tap()
-  await expect(icon.locator('.tip')).toBeVisible()
+  const more = page.locator('.job details.more-tech').first()
+  await more.locator('summary').tap()
+  await expect(more.getByText('Sentry', { exact: true })).toBeVisible()
   await context.close()
 })

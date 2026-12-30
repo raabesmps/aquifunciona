@@ -38,6 +38,7 @@ export const pt = {
     cvShort: 'Currículo (PDF)',
     core: 'Núcleo',
     moreDetails: 'Mais resultados do período',
+    moreTech: 'Mais tecnologias',
     pauseMotion: 'Pausar animações',
     playVideo: 'Tocar vídeo',
     pauseVideo: 'Pausar vídeo',

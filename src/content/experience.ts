@@ -1,4 +1,3 @@
-import { metrics } from './metrics'
 import type { Job } from './types'
 
 export const experience: readonly Job[] = [
@@ -9,13 +8,10 @@ export const experience: readonly Job[] = [
     start: '2021-12',
     end: '2026-11',
     focus: { pt: 'Desenvolvimento full stack', en: 'Full stack development' },
+    mainTech: ['PHP', 'Laravel', 'Vue.js', 'RabbitMQ', 'Amazon SQS', 'Python'],
     tech: ['PHP', 'Laravel', 'Vue.js', 'Vindi', 'eNotas', 'RabbitMQ', 'Amazon SQS', 'Python', 'Apache Airflow', 'Figma', 'Sentry', 'Grafana', 'OpenAI', 'Claude Code', 'PHPUnit', 'GitLab CI/CD', 'Azure DevOps'],
     highlights: [
-      { value: { pt: metrics.newPurchasesShare, en: metrics.newPurchasesShare }, label: { pt: 'das novas compras via PIX e boleto', en: 'of new purchases via PIX and boleto' } },
-      { value: { pt: metrics.schedulingErrorsCut, en: metrics.schedulingErrorsCut }, label: { pt: 'em erros de agendamento por desconexão', en: 'in scheduling errors due to disconnected accounts' } },
       { value: { pt: '10', en: '10' }, label: { pt: 'plataformas com renovação de conexão implementada em 10 dias', en: 'platforms with connection renewal implemented in 10 days' } },
-      { value: metrics.payingCustomers, label: { pt: 'clientes pagantes', en: 'paying customers' } },
-      { value: { pt: '100+', en: '100+' }, label: { pt: 'repositórios em migração no GitLab que apoiei', en: 'repositories in a GitLab migration I supported' } },
     ],
     details: [
       {
@@ -23,20 +19,24 @@ export const experience: readonly Job[] = [
         en: 'Implemented PIX and boleto payment integrations, removing the platform\'s reliance on credit cards and expanding purchase opportunities. Following implementation, the new payment methods accounted for approximately 70% of new purchases.',
       },
       {
-        pt: 'Evoluí o checkout em Laravel e Vue.js com dois gateways de pagamento, tokenização de cartões, Pix, boleto e parcelamento com e sem juros.',
-        en: 'Evolved the Laravel and Vue.js checkout with two payment gateways, card tokenization, Pix, boleto and installments with and without interest.',
+        pt: 'Implementei a renovação de conexões de 10 plataformas sociais em 10 dias, automatizando a reconexão quando suportada por refresh tokens e notificando clientes nos demais casos. A solução contribuiu para uma redução de aproximadamente 60% nos erros de agendamento por desconexão, conforme acompanhamento de três meses via Power BI.',
+        en: 'Implemented connection renewal across 10 social media platforms in 10 days, enabling automatic reconnection where refresh tokens were supported and notifying customers otherwise. The solution contributed to an approximately 60% reduction in scheduling errors related to disconnected accounts, as measured through Power BI over three months.',
+      },
+      {
+        pt: 'Desenvolvimento e manutenção de sistemas de produção em uma plataforma SaaS com aproximadamente 5 mil clientes pagantes.',
+        en: 'Developed and maintained production systems for a SaaS platform serving approximately 5,000 paying customers.',
       },
       {
         pt: 'Implementei assinaturas recorrentes com a Vindi, incluindo retentativas de cobrança, suspensão por inadimplência e cálculo proporcional na troca de plano. Usei bloqueios no banco e validações de estado para evitar cobranças duplicadas no reprocessamento de webhooks.',
         en: 'Implemented recurring subscriptions with Vindi, including billing retries, suspension for non-payment and proration on plan changes. Used database locks and state checks to prevent duplicate charges when webhooks were reprocessed.',
       },
       {
-        pt: 'Automatizei a identificação de NFS-e pendentes com a API da eNotas. Ampliei o painel de emissão, cancelamento e reemissão e treinei o Financeiro para operar o fluxo sem depender da Engenharia.',
-        en: 'Automated the detection of pending service invoices (NFS-e) with the eNotas API. Extended the panel for issuing, cancelling and reissuing them and trained the Finance team to run the flow without depending on Engineering.',
+        pt: 'Evoluí o checkout em Laravel e Vue.js com dois gateways de pagamento, tokenização de cartões, Pix, boleto e parcelamento com e sem juros.',
+        en: 'Evolved the Laravel and Vue.js checkout with two payment gateways, card tokenization, Pix, boleto and installments with and without interest.',
       },
       {
-        pt: 'Implementei a renovação de conexões de 10 plataformas sociais em 10 dias, automatizando a reconexão quando suportada por refresh tokens e notificando clientes nos demais casos. A solução contribuiu para uma redução de aproximadamente 60% nos erros de agendamento por desconexão, conforme acompanhamento de três meses via Power BI.',
-        en: 'Implemented connection renewal across 10 social media platforms in 10 days, enabling automatic reconnection where refresh tokens were supported and notifying customers otherwise. The solution contributed to an approximately 60% reduction in scheduling errors related to disconnected accounts, as measured through Power BI over three months.',
+        pt: 'Automatizei a identificação de NFS-e pendentes com a API da eNotas. Ampliei o painel de emissão, cancelamento e reemissão e treinei o Financeiro para operar o fluxo sem depender da Engenharia.',
+        en: 'Automated the detection of pending service invoices (NFS-e) with the eNotas API. Extended the panel for issuing, cancelling and reissuing them and trained the Finance team to run the flow without depending on Engineering.',
       },
       {
         pt: 'Criei uma skill no Claude Code, usada na implementação das renovações de conexão.',
@@ -59,12 +59,8 @@ export const experience: readonly Job[] = [
         en: 'Kept Etus AI running in production, tuning the OpenAI integration, the prompts and the interface for creating personas and posts. Adapted a security review skill to detect risks of token exposure in logs.',
       },
       {
-        pt: 'Escrevi testes com PHPUnit, revisei código e orientei desenvolvedores juniores em Git e deploys. Mantive pipelines de CI/CD e apoiei a migração de mais de 100 repositórios no GitLab.',
-        en: 'Wrote PHPUnit tests, reviewed code and mentored junior developers in Git and deployments. Maintained CI/CD pipelines and supported the migration of more than 100 repositories on GitLab.',
-      },
-      {
-        pt: 'Desenvolvimento e manutenção de sistemas de produção em uma plataforma SaaS com aproximadamente 5 mil clientes pagantes.',
-        en: 'Developed and maintained production systems for a SaaS platform serving approximately 5,000 paying customers.',
+        pt: 'Escrevi testes com PHPUnit, revisei código e orientei desenvolvedores juniores em Git e deploys. Mantive pipelines de CI/CD e apoiei a migração de repositórios no GitLab.',
+        en: 'Wrote PHPUnit tests, reviewed code and mentored junior developers in Git and deployments. Maintained CI/CD pipelines and supported the migration of repositories on GitLab.',
       },
       {
         pt: 'Apoiei a migração de clientes entre plataformas. Realizei auditorias em SQL para verificar a integridade dos dados e documentei processos técnicos e de negócio no Azure DevOps.',
@@ -78,6 +74,7 @@ export const experience: readonly Job[] = [
     role: { pt: 'Desenvolvedora de Software Júnior', en: 'Junior Software Developer' },
     start: '2017-02',
     end: '2021-12',
+    mainTech: ['PHP', 'SQL', 'REST', 'SOAP/XML', 'WordPress'],
     tech: ['PHP', 'SQL', 'REST', 'SOAP/XML', 'Amadeus', 'Flytour', 'EHTL', 'PayPal', 'ClearSale', 'Locaweb API', 'SMTP', 'WordPress'],
     highlights: [
       { value: { pt: '50+', en: '50+' }, label: { pt: 'sites ativos no CMS que mantive', en: 'live sites on the CMS I maintained' } },

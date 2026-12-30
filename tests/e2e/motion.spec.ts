@@ -285,8 +285,7 @@ test('vídeo não pesa na abertura no celular e só carrega quando o projeto che
   await expect(page.locator('.screen video source')).toHaveCount(2)
 })
 
-test('o botão do vídeo pausa e retoma', async ({ page, browserName }) => {
-  test.skip(browserName !== 'chromium', 'o servidor de teste não atende pedido de trecho (range)')
+test('o botão do vídeo pausa e retoma', async ({ page }) => {
   await page.goto('/')
   const screen = page.locator('.screen').first()
   await screen.scrollIntoViewIfNeeded()

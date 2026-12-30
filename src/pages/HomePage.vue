@@ -7,7 +7,7 @@ import ProjectList from '../components/ProjectList.vue'
 import TechChips from '../components/TechChips.vue'
 import { certificates, education } from '../content/education'
 import { formatStudy } from '../content/dates'
-import { experience } from '../content/experience'
+import { heroProof } from '../content/metrics'
 import { profile } from '../content/profile'
 import { stack } from '../content/stack'
 import { stackGroups } from '../content/stackGroups'
@@ -17,9 +17,6 @@ import type { Lang } from '../routes'
 const props = defineProps<{ lang: Lang }>()
 const t = dictionaries[props.lang]
 
-/** Três resultados do currículo que cabem numa linha cada: o motivo para chamar. */
-const [recent] = experience
-const proof = [0, 3, 1].map((index) => recent!.highlights[index]!)
 
 /** Nome do item no idioma da página; o agrupamento usa o nome em português. */
 const itemName = (area: (typeof stack)[number], name: string) => area.items.find((item) => item.pt === name)![props.lang]
@@ -37,7 +34,7 @@ const itemName = (area: (typeof stack)[number], name: string) => area.items.find
       <ContactLinks class="hero-contacts" :lang="lang" />
     </div>
     <ul class="proof" :aria-label="t.labels.proof">
-      <li v-for="item in proof" :key="item.label.pt" class="tile"><strong>{{ item.value[lang] }}</strong> <span>{{ item.label[lang] }}</span></li>
+      <li v-for="item in heroProof" :key="item.label.pt" class="tile"><strong>{{ item.value[lang] }}</strong> <span>{{ item.label[lang] }}</span></li>
     </ul>
     <div class="tile welcome">
       <div class="floor">

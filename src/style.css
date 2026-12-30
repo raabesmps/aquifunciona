@@ -408,6 +408,20 @@ h4 {
   color: var(--accent);
 }
 
+.project .chips {
+  gap: var(--s05) var(--s2);
+  color: var(--muted);
+}
+
+.project .chips li {
+  padding: 0;
+  background: none;
+}
+
+.more-tech .chips {
+  margin-top: var(--s15);
+}
+
 .monogram {
   display: grid;
   flex: none;
@@ -1310,9 +1324,13 @@ details.more > summary {
     grid-template-columns: 1.15fr 1fr;
   }
 
+  /* tela à esquerda: o título fica em cima da coluna de texto, e o gato em cima da tela */
   .project[data-screen='left'] .project-head {
     flex-direction: row-reverse;
-    text-align: right;
+  }
+
+  .project[data-screen='left'] .project-head header {
+    flex: 0 0 calc((100% - var(--s3)) / 2.15);
   }
 
   .what {
@@ -1395,11 +1413,6 @@ details.more > summary {
     gap: 0.35rem;
   }
 
-  /* no celular a tela do projeto fica logo abaixo do título, à direita ou à esquerda */
-  .project[data-screen='left'] .project-head {
-    flex-direction: row-reverse;
-    text-align: right;
-  }
 }
 
 /* telas estreitas: menos folga na barra */

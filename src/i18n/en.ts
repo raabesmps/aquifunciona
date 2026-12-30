@@ -37,6 +37,7 @@ export const en: Dictionary = {
     cvShort: 'Résumé (PDF)',
     core: 'Core',
     moreDetails: 'More from this role',
+    moreTech: 'More technologies',
     pauseMotion: 'Pause animations',
     playVideo: 'Play video',
     pauseVideo: 'Pause video',
