@@ -60,6 +60,8 @@ export interface Job {
   end: Month
   focus?: Text
   tech: readonly string[]
+  /** As que aparecem sem abrir nada; o resto fica na expansão. */
+  mainTech: readonly string[]
   highlights: readonly { value: Text; label: Text }[]
   details: readonly Text[]
 }

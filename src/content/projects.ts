@@ -42,8 +42,8 @@ export const projects: readonly Project[] = [
       outcome: {
         kind: 'result',
         text: {
-          pt: 'Busca em cerca de 0,25 s com cache, 33 testes PHPUnit, CI e interface WCAG AA.',
-          en: 'Search in about 0.25 s when cached, 33 PHPUnit tests, CI and a WCAG AA interface.',
+          pt: '41 testes PHPUnit no CI, buscas em cache e cores do tema com checagem de contraste WCAG.',
+          en: '41 PHPUnit tests in CI, cached searches and theme colours checked for WCAG contrast.',
         },
       },
     },

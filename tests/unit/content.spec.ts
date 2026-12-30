@@ -4,7 +4,7 @@ import { certificates, education } from '../../src/content/education'
 import { experience } from '../../src/content/experience'
 import { catLines } from '../../src/content/catLines'
 import { buildCv } from '../../src/content/cv'
-import { experienceClaim } from '../../src/content/metrics'
+import { experienceClaim, heroProof } from '../../src/content/metrics'
 import { profile } from '../../src/content/profile'
 import { projects } from '../../src/content/projects'
 import { stack } from '../../src/content/stack'
@@ -107,8 +107,7 @@ describe.each(['pt', 'en'] as Lang[])('o conteúdo chega às duas páginas (%s)'
 })
 
 it('o hero mostra os três números aprovados, com a redação exata', () => {
-  const [recent] = experience
-  const proof = [0, 3, 1].map((index) => recent!.highlights[index]!)
+  const proof = heroProof
   expect(proof.map((item) => `${item.value.pt} ${item.label.pt}`)).toEqual([
     '70% das novas compras via PIX e boleto',
     '5 mil clientes pagantes',
@@ -123,7 +122,7 @@ it('o hero mostra os três números aprovados, com a redação exata', () => {
 
 /** Redações que a R2 retirou: nenhuma saída pública pode voltar a trazê-las. */
 const retired =
-  /\b8\+? (anos|years)|8\+ |Pleno|Sênior|Mid \/ Senior|\+70%|\+30%|30% (na|increase)|conversão de pagamentos|payment conversion|incidentes de desconexão|disconnection incidents|migração de 5 mil|migration of 5,000|retorno de usuários|user feedback|PLACEHOLDER/
+  /\b8\+? (anos|years)|8\+ |Pleno|Sênior|Mid \/ Senior|\+70%|\+30%|30% (na|increase)|conversão de pagamentos|payment conversion|incidentes de desconexão|disconnection incidents|migração de 5 mil|migration of 5,000|0,25 s|0\.25 s|WCAG AA|retorno de usuários|user feedback|PLACEHOLDER/
 
 describe.each(['pt', 'en'] as Lang[])('posicionamento e experiência em todas as saídas (%s)', (lang) => {
   const claim = lang === 'pt' ? 'quase 10 anos' : 'nearly 10 years'
@@ -154,5 +153,24 @@ describe.each(['pt', 'en'] as Lang[])('posicionamento e experiência em todas as
       expect((await render(route)).html, route.path).not.toMatch(/href="[^"]*devplay/)
     }
     expect(llms()).not.toContain('devplay')
+  })
+})
+
+describe('experiência', () => {
+  it('não repete os números do hero nos destaques, e os conta nas frases à vista', () => {
+    const shown = experience[0]!.details.slice(0, 4)
+    for (const lang of ['pt', 'en'] as Lang[]) {
+      const highlights = experience.flatMap((job) => job.highlights.map((item) => item.value[lang]))
+      for (const item of heroProof) expect(highlights).not.toContain(item.value[lang])
+      const text = shown.map((detail) => detail[lang]).join(' ')
+      for (const figure of lang === 'pt' ? ['70%', '5 mil', '60%'] : ['70%', '5,000', '60%']) expect(text).toContain(figure)
+    }
+  })
+
+  it('toda tecnologia em destaque faz parte das usadas no emprego', () => {
+    for (const job of experience) {
+      for (const name of job.mainTech) expect(job.tech).toContain(name)
+      expect(job.tech.length).toBeGreaterThan(job.mainTech.length)
+    }
   })
 })

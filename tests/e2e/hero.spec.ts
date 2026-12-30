@@ -93,7 +93,7 @@ test('os detalhes da experiência abrem sem JavaScript', async ({ browser }) => 
   const context = await browser.newContext({ javaScriptEnabled: false })
   const page = await context.newPage()
   await page.goto('/')
-  const details = page.locator('.job details').first()
+  const details = page.locator('.job-main details').first()
   await expect(details.locator('li').first()).toBeHidden()
   await details.locator('summary').click()
   await expect(details.locator('li').first()).toBeVisible()

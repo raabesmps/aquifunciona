@@ -2,6 +2,7 @@
 import { formatDuration, formatPeriod } from '../content/dates'
 import { experience } from '../content/experience'
 import { dictionaries } from '../i18n'
+import type { Job } from '../content/types'
 import type { Lang } from '../routes'
 import BoldNumbers from './BoldNumbers.vue'
 import TechChips from './TechChips.vue'
@@ -10,6 +11,7 @@ const props = defineProps<{ lang: Lang }>()
 const t = dictionaries[props.lang].labels
 /** Quantos itens ficam à vista; o resto abre sob demanda. */
 const SHOWN = 4
+const others = (job: Job) => job.tech.filter((name) => !job.mainTech.includes(name))
 </script>
 
 <template>
@@ -21,10 +23,14 @@ const SHOWN = 4
           <h3>{{ job.role[lang] }}</h3>
           <p class="company">{{ job.company }}</p>
           <p v-if="job.focus" class="focus">{{ job.focus[lang] }}</p>
-          <ul class="highlights">
+          <ul v-if="job.highlights.length" class="highlights">
             <li v-for="item in job.highlights" :key="item.label.pt"><strong>{{ item.value[lang] }}</strong> {{ item.label[lang] }}</li>
           </ul>
-          <TechChips :items="job.tech" :label="t.tech" icons-only />
+          <TechChips :items="job.mainTech" :label="t.tech" />
+          <details class="more-tech">
+            <summary>{{ t.moreTech }} ({{ others(job).length }})<span class="sr-only">: {{ job.company }}</span></summary>
+            <TechChips :items="others(job)" :label="t.moreTech" />
+          </details>
         </div>
         <div class="job-main">
           <ul class="bullets">
