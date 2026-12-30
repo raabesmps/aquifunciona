@@ -2,6 +2,7 @@
 import CatHopper from '../components/CatHopper.vue'
 import CatPerch from '../components/CatPerch.vue'
 import ContactLinks from '../components/ContactLinks.vue'
+import ContactSection from '../components/ContactSection.vue'
 import JobList from '../components/JobList.vue'
 import ProjectList from '../components/ProjectList.vue'
 import TechChips from '../components/TechChips.vue'
@@ -81,7 +82,7 @@ const itemName = (area: (typeof stack)[number], name: string) => area.items.find
         <h3>{{ area.title[lang] }}</h3>
         <template v-for="group in stackGroups[area.id]" :key="group.title.pt">
           <h4>{{ group.title[lang] }}</h4>
-          <TechChips :items="group.items.map((name) => itemName(area, name))" :label="group.title[lang]" />
+          <TechChips :items="group.items.map((name) => itemName(area, name))" :label="group.title[lang]" plain />
         </template>
       </div>
     </div>
@@ -94,12 +95,18 @@ const itemName = (area: (typeof stack)[number], name: string) => area.items.find
     </div>
     <div class="background">
       <div class="card studies">
-        <h3>{{ t.sections.education }}</h3>
+        <h3>{{ t.labels.degrees }}</h3>
         <ul class="entries">
           <li v-for="item in education" :key="item.id">
             <strong>{{ item.course[lang] }}</strong>
             <span>{{ item.institution }} · {{ formatStudy(item.start, item.end, t.labels) }}</span>
           </li>
+        </ul>
+      </div>
+      <div class="card languages">
+        <h3>{{ t.sections.languages }}</h3>
+        <ul class="entries">
+          <li v-for="item in profile.languages" :key="item.pt">{{ item[lang] }}</li>
         </ul>
       </div>
       <div class="card certificates">
@@ -111,12 +118,8 @@ const itemName = (area: (typeof stack)[number], name: string) => area.items.find
           </li>
         </ul>
       </div>
-      <div class="card languages">
-        <h3>{{ t.sections.languages }}</h3>
-        <ul class="entries">
-          <li v-for="item in profile.languages" :key="item.pt">{{ item[lang] }}</li>
-        </ul>
-      </div>
     </div>
   </section>
+
+  <ContactSection :lang="lang" />
 </template>

@@ -5,6 +5,12 @@
 export const pt = {
   htmlLang: 'pt-BR',
   skipToContent: 'Pular para o conteúdo',
+  contact: {
+    title: 'Vamos conversar?',
+    text: 'Estou disponível para oportunidades remotas em desenvolvimento de software, especialmente em aplicações full stack, backend e integrações.',
+    email: 'Enviar e-mail',
+    otherCv: 'Currículo em inglês (PDF)',
+  },
   languageSwitch: { label: 'Read in English', lang: 'en' },
   sections: {
     summary: 'Resumo',
@@ -44,6 +50,10 @@ export const pt = {
     pauseVideo: 'Pausar vídeo',
     screenOf: 'Tela do projeto',
     sections: 'Seções',
+    menu: 'Menu',
+    footerNav: 'Rodapé',
+    top: 'Voltar ao topo',
+    degrees: 'Graduação',
   },
   home: {
     title: 'Raabe Sampaio · Desenvolvedora Full Stack',
