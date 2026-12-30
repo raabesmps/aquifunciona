@@ -1342,10 +1342,16 @@ details.more > summary {
   .languages { grid-area: languages; }
 }
 
-/* tablet: o menu aparece, mas com menos espaço entre os itens */
+/* tablet: o menu aparece, mas com menos espaço */
 @media (min-width: 46rem) and (max-width: 56rem) {
   .site-header nav ul {
     gap: var(--s2);
+  }
+
+  /* coluna estreita: o número sobe e a frase usa a largura toda do cartão */
+  .proof li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s05);
   }
 }
 
