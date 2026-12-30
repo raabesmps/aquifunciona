@@ -4,6 +4,12 @@ import type { Dictionary } from './pt'
 export const en: Dictionary = {
   htmlLang: 'en',
   skipToContent: 'Skip to content',
+  contact: {
+    title: "Let's talk?",
+    text: "I'm open to remote software engineering opportunities, particularly in full-stack development, backend systems and integrations.",
+    email: 'Send an email',
+    otherCv: 'Résumé in Portuguese (PDF)',
+  },
   languageSwitch: { label: 'Ler em português', lang: 'pt-BR' },
   sections: {
     summary: 'Summary',
@@ -43,6 +49,10 @@ export const en: Dictionary = {
     pauseVideo: 'Pause video',
     screenOf: 'Project screen',
     sections: 'Sections',
+    menu: 'Menu',
+    footerNav: 'Footer',
+    top: 'Back to top',
+    degrees: 'Degrees',
   },
   home: {
     title: 'Raabe Sampaio · Full Stack Developer',

@@ -44,7 +44,8 @@ const covered = (page: Page) =>
       if ([...range.getClientRects()].some(hits)) found.push(node.textContent.trim())
     }
     for (const control of document.querySelectorAll('a, button, summary, label')) {
-      if (hits(control.getBoundingClientRect())) found.push(control.textContent?.trim() || control.tagName)
+      // o que está dentro de um menu fechado ainda tem caixa, mas não aparece nem recebe toque
+      if (control.checkVisibility() && hits(control.getBoundingClientRect())) found.push(control.textContent?.trim() || control.tagName)
     }
     return found
   })
@@ -131,13 +132,13 @@ test('o pulo agacha, sai do chão e amassa no pouso', async ({ page }) => {
 })
 
 for (const viewport of [{ width: 360, height: 640 }, { width: 1280, height: 800 }]) {
-  // no celular o menu do topo some: valem os links do rodapé
-  const area = viewport.width < 700 ? 'footer' : '.site-header'
+  const area = viewport.width < 700 ? '.menu' : '.bar > nav'
   test(`o gato vai junto para a seção escolhida no menu em ${viewport.width}px`, async ({ page }) => {
     await page.setViewportSize(viewport)
     await open(page)
     const cat = page.locator('.cat-hopper')
     for (const id of ['projects', 'experience', 'stack']) {
+      if (area === '.menu') await page.locator('.menu summary').click()
       await page.locator(`${area} a[href="#${id}"]`).click()
       await expect(cat).toHaveAttribute('data-perch', id)
       await expect(cat).toHaveAttribute('data-state', 'sit', { timeout: 20_000 })
@@ -163,7 +164,7 @@ test('abrindo a página numa âncora, o gato está na seção', async ({ page })
 test('rolando por conta própria no meio do caminho, o gato se adapta', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 })
   await open(page)
-  await page.locator('.site-header a[href="#stack"]').click()
+  await page.locator('.bar > nav a[href="#stack"]').click()
   await expect(page.locator('.cat-hopper')).toHaveAttribute('data-perch', 'stack')
   // o salto instantâneo interrompe a rolagem suave, como a roda do mouse faria
   await page.evaluate(() => {
@@ -178,7 +179,7 @@ test('rolar logo depois do clique, antes do hashchange, também desfaz a escolha
   await open(page)
   // tudo na mesma tarefa: o hashchange do clique só é entregue depois da rolagem
   await page.evaluate(() => {
-    document.querySelector<HTMLAnchorElement>('.site-header a[href="#stack"]')!.click()
+    document.querySelector<HTMLAnchorElement>('.bar > nav a[href="#stack"]')!.click()
     dispatchEvent(new WheelEvent('wheel'))
     window.scrollTo({ top: 0, behavior: 'instant' })
   })
@@ -191,7 +192,7 @@ for (const how of ['pausa', 'movimento reduzido']) {
     if (how === 'movimento reduzido') await page.emulateMedia({ reducedMotion: 'reduce' })
     await open(page)
     if (how === 'pausa') await page.getByRole('checkbox', { name: 'Pausar animações' }).check({ force: true })
-    await page.locator('.site-header a[href="#experience"]').click()
+    await page.locator('.bar > nav a[href="#experience"]').click()
     const cat = page.locator('.cat-hopper')
     expect(await cat.getAttribute('data-perch')).toBe('experience')
     expect(await cat.getAttribute('data-state')).toBe('sit')

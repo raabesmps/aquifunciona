@@ -2,7 +2,7 @@
 import { brandFor } from '../icons'
 import AppIcon from './AppIcon.vue'
 
-defineProps<{ items: readonly string[]; label: string; iconsOnly?: boolean }>()
+defineProps<{ items: readonly string[]; label: string; iconsOnly?: boolean; plain?: boolean }>()
 
 /** Sem ícone de marca, a ficha mostra as iniciais no mesmo quadrado. */
 const initials = (name: string) => {
@@ -17,6 +17,7 @@ const initials = (name: string) => {
       <!-- botão para o nome aparecer também no toque e no teclado -->
       <component :is="iconsOnly ? 'button' : 'span'" class="chip" :type="iconsOnly ? 'button' : undefined" :aria-label="iconsOnly ? item : undefined">
         <AppIcon v-if="brandFor(item)" :path="brandFor(item)!.path" />
+        <span v-else-if="plain" class="dot" aria-hidden="true" />
         <span v-else class="monogram" :data-initials="iconsOnly ? initials(item) : undefined" aria-hidden="true">{{ iconsOnly ? '' : initials(item) }}</span>
         <span v-if="iconsOnly" class="tip" aria-hidden="true">{{ item }}</span>
         <template v-else>{{ item }}</template>

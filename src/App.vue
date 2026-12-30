@@ -24,6 +24,14 @@ const sections = ['projects', 'experience', 'stack', 'contact'] as const
           <li v-for="id in sections" :key="id"><a :href="`#${id}`">{{ t.sections[id] }}</a></li>
         </ul>
       </nav>
+      <details v-if="route.page === 'home'" class="menu">
+        <summary class="tool" :aria-label="t.labels.menu" :title="t.labels.menu"><AppIcon :path="glyphs.menu" /></summary>
+        <nav :aria-label="t.labels.sections">
+          <ul>
+            <li v-for="id in sections" :key="id"><a :href="`#${id}`">{{ t.sections[id] }}</a></li>
+          </ul>
+        </nav>
+      </details>
       <label v-if="route.page === 'home'" class="tool pause" :title="t.labels.pauseMotion">
         <input id="pause-motion" type="checkbox" class="sr-only" :aria-label="t.labels.pauseMotion">
         <AppIcon :path="glyphs.pause" class="when-running" />
@@ -39,7 +47,8 @@ const sections = ['projects', 'experience', 'stack', 'contact'] as const
         :hreflang="t.languageSwitch.lang"
         :lang="t.languageSwitch.lang"
       >
-        {{ t.languageSwitch.label }}
+        <span class="long">{{ t.languageSwitch.label }}</span>
+        <span class="short" aria-hidden="true">{{ route.lang === 'pt' ? 'EN' : 'PT' }}</span>
       </a>
     </div>
   </header>

@@ -6,24 +6,23 @@ import { glyphs } from '../glyphs'
 import type { Lang } from '../routes'
 import AppIcon from './AppIcon.vue'
 
-const props = defineProps<{ lang: Lang; iconsOnly?: boolean }>()
+const props = defineProps<{ lang: Lang }>()
 const t = dictionaries[props.lang].labels
 
 const links = [
   { text: t.cvShort, label: t.downloadCv, href: cvPath(props.lang), icon: glyphs.download, primary: true },
-  { text: 'LinkedIn', label: props.iconsOnly ? 'LinkedIn' : undefined, href: profile.linkedin, icon: glyphs.linkedin },
-  { text: t.email, label: props.iconsOnly ? t.email : undefined, href: `mailto:${email}`, icon: glyphs.email },
-  { text: 'GitHub', label: props.iconsOnly ? 'GitHub' : undefined, href: profile.github, icon: glyphs.github },
+  { text: 'LinkedIn', href: profile.linkedin, icon: glyphs.linkedin },
+  { text: t.email, href: `mailto:${email}`, icon: glyphs.email },
+  { text: 'GitHub', href: profile.github, icon: glyphs.github },
 ]
 </script>
 
 <template>
-  <ul class="contacts" :class="{ icons: iconsOnly }">
+  <ul class="contacts">
     <li v-for="link in links" :key="link.text">
       <a :class="{ primary: link.primary }" :href="link.href" :download="link.primary ? '' : undefined" :aria-label="link.label">
         <AppIcon :path="link.icon" />
-        <span v-if="iconsOnly" class="tip" aria-hidden="true">{{ link.text }}</span>
-        <template v-else>{{ link.text }}</template>
+        {{ link.text }}
       </a>
     </li>
   </ul>

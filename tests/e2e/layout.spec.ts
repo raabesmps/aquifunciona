@@ -78,26 +78,26 @@ for (const viewport of [{ width: 360, height: 640 }, { width: 1280, height: 800 
     expect(tight).toEqual([])
   })
 
-  test(`o rodapé é baixo, só com ícones de contato, em ${viewport.width}px`, async ({ page }) => {
+  test(`o contato tem quatro ações com nome e o rodapé não as repete, em ${viewport.width}px`, async ({ page }) => {
     await page.setViewportSize(viewport)
     await page.goto('/')
-    const footer = page.locator('footer')
-    const links = footer.locator('.contacts a')
-    await expect(links).toHaveCount(4)
-    for (const box of await boxes(page, 'footer .contacts a')) expect([box.width, box.height]).toEqual([44, 44])
-    expect(same((await boxes(page, 'footer .contacts a')).map((box) => box.top))).toBe(true)
-    for (const name of ['Baixar currículo (PDF)', 'LinkedIn', 'E-mail', 'GitHub']) await expect(footer.getByRole('link', { name })).toBeVisible()
-    await links.first().hover()
-    await expect(links.first().locator('.tip')).toBeVisible()
+    const contact = page.locator('.sec-contact')
+    await expect(contact.getByRole('heading', { name: 'Vamos conversar?' })).toBeVisible()
+    for (const name of ['Enviar e-mail', 'LinkedIn', 'GitHub', 'Currículo (PDF)']) await expect(contact.getByRole('link', { name, exact: true })).toBeVisible()
+    await expect(contact.getByRole('link', { name: 'Enviar e-mail' })).toHaveAttribute('href', /^mailto:/)
+    await expect(contact.getByRole('link', { name: 'Currículo em inglês (PDF)' })).toHaveAttribute('href', /-en\.pdf$/)
+    for (const box of await boxes(page, '.talk .contacts a')) expect(box.height).toBeGreaterThanOrEqual(44)
+    expect(await page.locator('.talk .contacts a').evaluateAll((nodes) => nodes.filter((node) => node.scrollWidth > node.clientWidth).length)).toBe(0)
+    await expect(page.locator('footer a[href^="mailto:"], footer a[href*="linkedin"], footer a[href$=".pdf"]')).toHaveCount(0)
     const [box] = await boxes(page, '.site-footer')
-    expect(box!.height).toBeLessThanOrEqual(viewport.width < 700 ? 330 : 230)
+    expect(box!.height).toBeLessThanOrEqual(viewport.width < 700 ? 220 : 110)
   })
 
   test(`barra e rodapé ocupam a largura toda em ${viewport.width}px`, async ({ page }) => {
     await page.setViewportSize(viewport)
     await page.goto('/')
     const width = await page.evaluate(() => document.documentElement.clientWidth)
-    for (const selector of ['.site-header', '.site-footer', '.foot-body']) {
+    for (const selector of ['.site-header', '.site-footer']) {
       const [box] = await boxes(page, selector)
       expect(Math.abs(box!.width - width), selector).toBeLessThanOrEqual(1)
       expect(Math.abs(box!.left), selector).toBeLessThanOrEqual(1)
@@ -132,4 +132,40 @@ test('a tecnologia secundária abre no toque', async ({ browser }) => {
   await more.locator('summary').tap()
   await expect(more.getByText('Sentry', { exact: true })).toBeVisible()
   await context.close()
+})
+
+for (const width of [320, 360, 390]) {
+  test(`no celular o menu leva a projetos e contato, e fecha sozinho, em ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 640 })
+    await page.goto('/')
+    const menu = page.locator('.menu')
+    const link = (id: string) => menu.locator(`a[href="#${id}"]`)
+    await expect(link('projects')).toBeHidden()
+    await menu.locator('summary').click()
+    for (const id of ['projects', 'experience', 'stack', 'contact']) await expect(link(id)).toBeVisible()
+    await link('contact').click()
+    await expect(link('contact')).toBeHidden()
+    await expect(page.locator('#contact')).toBeInViewport()
+
+    await menu.locator('summary').focus()
+    await page.keyboard.press('Enter')
+    await expect(link('projects')).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(link('projects')).toBeHidden()
+    await expect(menu.locator('summary')).toBeFocused()
+
+    await menu.locator('summary').click()
+    await page.locator('main').click({ position: { x: 4, y: 400 } })
+    await expect(link('projects')).toBeHidden()
+
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0)
+    await expect(page.getByRole('link', { name: 'Read in English' })).toBeVisible()
+  })
+}
+
+test('no desktop o menu do celular não existe', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await page.goto('/')
+  await expect(page.locator('.menu')).toBeHidden()
+  await expect(page.locator('.bar > nav')).toBeVisible()
 })

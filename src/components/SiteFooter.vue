@@ -2,8 +2,6 @@
 import { profile } from '../content/profile'
 import { dictionaries } from '../i18n'
 import type { Lang } from '../routes'
-import CatPerch from './CatPerch.vue'
-import ContactLinks from './ContactLinks.vue'
 
 const props = defineProps<{ lang: Lang }>()
 const t = dictionaries[props.lang]
@@ -11,28 +9,18 @@ const t = dictionaries[props.lang]
 const year = new Date().getFullYear()
 </script>
 
+<!-- discreto: o contato é a seção de cima, aqui não se repete -->
 <template>
-  <footer class="site-footer sec sec-contact">
-    <section aria-labelledby="contact">
-      <!-- o gato senta na borda de cima do rodapé -->
-      <div class="wrap head">
-        <h2 id="contact">{{ t.sections.contact }}</h2>
-        <CatPerch id="contact" :lang="lang" />
-      </div>
-      <div class="foot-body">
-        <div class="wrap">
-          <ContactLinks :lang="lang" icons-only />
-          <div class="foot-info">
-            <p><strong>{{ profile.name }}</strong> · {{ profile.availability[lang] }}</p>
-            <nav :aria-label="t.sections.contact">
-              <ul>
-                <li v-for="id in (['projects', 'experience', 'stack'] as const)" :key="id"><a :href="`#${id}`">{{ t.sections[id] }}</a></li>
-              </ul>
-            </nav>
-            <p>© {{ year }}</p>
-          </div>
-        </div>
-      </div>
-    </section>
+  <footer class="site-footer">
+    <div class="wrap foot-info">
+      <p><strong>{{ profile.name }}</strong> · {{ profile.availability[lang] }}</p>
+      <nav :aria-label="t.labels.footerNav">
+        <ul>
+          <li v-for="id in (['projects', 'experience', 'stack', 'contact'] as const)" :key="id"><a :href="`#${id}`">{{ t.sections[id] }}</a></li>
+          <li><a href="#content">{{ t.labels.top }}</a></li>
+        </ul>
+      </nav>
+      <p>© {{ year }}</p>
+    </div>
   </footer>
 </template>

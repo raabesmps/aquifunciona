@@ -18,6 +18,18 @@
     // sem armazenamento, segue o sistema
   }
   addEventListener('DOMContentLoaded', paint)
+  // menu do celular: fecha ao escolher um destino, ao tocar fora e com Esc
+  const openMenu = () => document.querySelector('.menu[open]')
+  addEventListener('click', (event) => {
+    const menu = openMenu()
+    if (menu && (!menu.contains(event.target) || event.target.closest('a'))) menu.open = false
+  })
+  addEventListener('keydown', (event) => {
+    const menu = openMenu()
+    if (!menu || event.key !== 'Escape') return
+    menu.open = false
+    menu.querySelector('summary').focus()
+  })
   addEventListener('click', (event) => {
     if (!event.target.closest?.('[data-theme-toggle]')) return
     const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches

@@ -238,7 +238,7 @@ h4 {
   background: var(--orange);
 }
 
-.site-header nav {
+.site-header .bar > nav {
   display: none;
 }
 
@@ -1156,62 +1156,103 @@ details.more > summary {
   font-size: var(--t-xs);
 }
 
-/* rodapé em toda a largura, baixo: título, ícones e uma linha */
-.site-footer .head {
-  margin-block: var(--s3) 0;
-  border: 0;
+/* contato: uma frase e quatro ações com nome; não é um segundo hero */
+.talk {
+  border-top: 6px solid var(--orange);
 }
 
-.site-footer .head h2 {
-  margin-bottom: 0.4rem;
-  font-size: var(--t-lg);
+.talk > p:first-child {
+  max-width: var(--measure);
+  margin: 0 0 var(--s2);
 }
 
-.foot-body {
+.other-cv {
+  margin-top: var(--s15);
+  font-size: var(--t-sm);
+}
+
+/* rodapé em toda a largura, baixo: uma linha, sem repetir o contato */
+.site-footer {
+  margin-top: var(--section);
   padding-block: var(--s2);
   border-top: 4px solid var(--orange);
   background: var(--plum-deep);
   color: var(--on-plum);
 }
 
-.foot-body > .wrap {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--s2);
-}
-
-.contacts.icons {
-  display: flex;
-  gap: var(--s1);
-}
-
-.contacts.icons li {
-  position: relative;
-}
-
-.contacts.icons a {
-  width: 44px;
-  height: 44px;
-  padding: 0;
-}
-
-.contacts.icons a:hover .tip,
-.contacts.icons a:focus-visible .tip {
-  display: block;
-}
-
 .foot-info {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.25rem var(--s2);
+  justify-content: space-between;
+  gap: var(--s1) var(--s2);
   font-size: var(--t-sm);
 }
 
 .foot-info p {
   margin: 0;
+}
+
+.foot-info ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--s2);
+}
+
+.foot-info a {
+  color: inherit;
+  padding-block: 0.3rem;
+}
+
+.area .dot {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.25rem;
+}
+
+.area .dot::before {
+  content: '';
+  width: 0.4rem;
+  height: 0.4rem;
+  background: var(--pink);
+  rotate: 45deg;
+}
+
+/* menu do celular: um <details>, sem biblioteca */
+.menu summary {
+  list-style: none;
+}
+
+.menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.menu nav {
+  position: absolute;
+  top: 100%;
+  inset-inline: 0;
+  display: block;
+  margin: 0;
+  padding: var(--s1) var(--s2);
+  border-block: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.site-header .menu nav ul {
+  flex-direction: column;
+  gap: 0;
+}
+
+.site-header .menu a {
+  display: block;
+  min-height: 44px;
+  font-size: var(--t-md);
+}
+
+.site-header .language .short {
+  display: none;
 }
 
 .foot-info ul {
@@ -1265,7 +1306,11 @@ details.more > summary {
     --cat-size: 92px;
   }
 
-  .site-header nav {
+  .menu {
+    display: none;
+  }
+
+  .site-header .bar > nav {
     display: block;
     margin-right: var(--s3);
   }
@@ -1350,6 +1395,10 @@ details.more > summary {
     grid-template-columns: repeat(auto-fit, minmax(15.5rem, 1fr));
   }
 
+  .talk .contacts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
   .background {
     grid-template-columns: 1fr 1.6fr;
     grid-template-areas: 'studies certificates' 'languages certificates';
@@ -1418,6 +1467,18 @@ details.more > summary {
 /* telas estreitas: menos folga na barra */
 /* antes de quebrar a marca, a barra abre espaço: menos folga e letra um pouco menor */
 @media (max-width: 26rem) {
+  .site-header .language .long {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .site-header .language .short {
+    display: inline;
+  }
+
   .site-header .wrap {
     padding-inline: var(--s15);
   }
@@ -1434,12 +1495,22 @@ details.more > summary {
     font-size: var(--t-xs);
   }
 
+  .talk {
+    padding-inline: var(--s15);
+  }
+
+  /* o título mais longo precisa deixar lugar para o gato na mesma linha */
+  .sec-contact .head h2 {
+    font-size: 1.25rem;
+  }
+
   /* o ícone do currículo não encosta na borda */
   .hero .intro {
     padding-inline: var(--s15);
   }
 
-  .intro .contacts a {
+  .intro .contacts a,
+  .talk .contacts a {
     gap: var(--s05);
     letter-spacing: -0.01em;
   }
@@ -1447,6 +1518,23 @@ details.more > summary {
 
 /* a coluna do currículo é a de texto mais longo: fica mais larga */
 @media (max-width: 22rem) {
+  /* duas fichas do núcleo por linha, mesmo com fonte larga */
+  .core .chips li {
+    min-width: 0;
+    gap: var(--s05);
+    padding-inline: var(--s05);
+    font-size: var(--t-xs);
+  }
+
+  .core .chips .icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .talk .contacts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .intro .contacts {
     grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
   }
