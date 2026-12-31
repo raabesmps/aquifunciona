@@ -38,7 +38,7 @@ const covered = (page: Page) =>
     const found: string[] = []
     const texts = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
     for (let node = texts.nextNode(); node; node = texts.nextNode()) {
-      if (!node.textContent?.trim() || node.parentElement?.closest('.sr-only, .bubble, .tip, .site-header, details:not([open]) > :not(summary)')) continue
+      if (!node.textContent?.trim() || node.parentElement?.closest('.sr-only, .bubble, .site-header, details:not([open]) > :not(summary)')) continue
       const range = document.createRange()
       range.selectNodeContents(node)
       if ([...range.getClientRects()].some(hits)) found.push(node.textContent.trim())

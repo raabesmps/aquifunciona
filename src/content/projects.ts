@@ -84,8 +84,8 @@ export const projects: readonly Project[] = [
     },
     tech: ['Vue 3', 'TypeScript', 'Leaflet', 'Python'],
     url: site('demo-erilea'),
-    // O branch em que os testes citados foram executados (o padrão do repositório não os tem).
-    repo: `${repo('erilea-map')}/tree/demo/adarlan`,
+    // Commit em que os testes citados rodaram e de onde a demo publicada foi gerada.
+    repo: `${repo('erilea-map')}/tree/1c74c3b`,
     devlog: site('erilea'),
     cv: { text: erileaText, tech: { pt: 'Vue 3, TypeScript e Leaflet', en: 'Vue 3, TypeScript and Leaflet' } },
     inProgress: true,

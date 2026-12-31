@@ -437,50 +437,6 @@ h4 {
   gap: 0.4rem;
 }
 
-.icons li {
-  position: relative;
-  padding: 0;
-  border: 0;
-  background: none;
-}
-
-.icons .chip {
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  padding: 0;
-  border: 1px solid var(--line);
-  border-radius: var(--r-md);
-  background: var(--soft);
-  color: var(--ink);
-  font: inherit;
-  cursor: help;
-}
-
-.tip {
-  position: absolute;
-  bottom: 100%;
-  left: 50%;
-  z-index: 8;
-  display: none;
-  padding: 0.2rem 0.55rem;
-  border-radius: var(--r-sm);
-  background: var(--ink);
-  color: var(--surface);
-  font-size: var(--t-xs);
-  white-space: nowrap;
-  translate: -50% 0;
-}
-
-.icons .chip:hover .tip,
-.icons .chip:focus .tip {
-  display: block;
-}
-
-.monogram[data-initials]::before {
-  content: attr(data-initials);
-}
-
 .proof {
   display: grid;
   gap: var(--s1);

@@ -7,7 +7,7 @@ function parts(month: Month): [number, number] {
   return [year, value]
 }
 
-export function formatMonth(month: Month): string {
+function formatMonth(month: Month): string {
   const [year, value] = parts(month)
   return `${String(value).padStart(2, '0')}/${year}`
 }
