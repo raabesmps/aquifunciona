@@ -12,7 +12,7 @@ export const profile: Profile = {
   },
   summary: {
     pt: `Desenvolvedora com ${experienceClaim.pt} em plataformas SaaS, pagamentos e turismo. Trabalho com PHP, Laravel, Vue.js e TypeScript, da modelagem de dados e integração de APIs à entrega de interfaces e ao monitoramento em produção. Tenho experiência com processamento assíncrono, cobrança recorrente e IA generativa em produtos digitais.`,
-    en: `Developer with ${experienceClaim.en} in SaaS platforms, payments and travel. I work with PHP, Laravel, Vue.js and TypeScript, from data modelling and API integration to shipping interfaces and monitoring production. I have experience with asynchronous processing, recurring billing and generative AI in digital products.`,
+    en: `Developer with ${experienceClaim.en} in SaaS platforms, payments and travel. I work with PHP, Laravel, Vue.js and TypeScript, from data modeling and API integration to shipping interfaces and monitoring production. I have experience with asynchronous processing, recurring billing and generative AI in digital products.`,
   },
   // resumo pessoal do hero; o inglês aguarda a aprovação dela
   about: {
@@ -23,6 +23,8 @@ export const profile: Profile = {
   email: { user: 'raabesmps', domain: 'gmail.com' },
   linkedin: 'https://www.linkedin.com/in/ssampaior',
   github: 'https://github.com/raabesmps',
+  devto: 'https://dev.to/raabesmps',
+  medium: 'https://medium.com/@raabesmps',
   website: 'https://aquifunciona.dev.br',
   languages: [
     { pt: 'Português (nativo)', en: 'Portuguese (native)' },

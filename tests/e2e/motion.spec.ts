@@ -66,8 +66,11 @@ for (const viewport of [{ width: 360, height: 640 }, { width: 412, height: 823 }
         await expect(page.locator('.bubble')).toHaveText(line)
         await expect(page.locator('.bubble')).toBeInViewport({ ratio: 0.99 })
         const bubble = (await page.locator('.bubble').boundingBox())!
-        // o balão abre para o lado oposto ao do pouso
-        if (center > viewport.width / 2) expect(bubble.x + bubble.width, id).toBeLessThanOrEqual(center)
+        // o balão abre para o lado oposto ao do pouso; sem largura ali, fica acima e cresce para o mesmo lado
+        const above = (await page.locator('.cat-hopper').getAttribute('data-bubble')) === 'above'
+        const middle = bubble.x + bubble.width / 2
+        if (above) expect(center > viewport.width / 2 ? middle < center : middle > center, id).toBe(true)
+        else if (center > viewport.width / 2) expect(bubble.x + bubble.width, id).toBeLessThanOrEqual(center)
         else expect(bubble.x, id).toBeGreaterThanOrEqual(center)
       }
       expect(await covered(page), id).toEqual([])
@@ -118,6 +121,21 @@ for (const [id, act, pose] of [
     })
   }
 }
+
+// em 320px sobra pouco lado do título: vale o que se publica, as falas reais
+test('com as falas publicadas, o gato não cobre texto nem botão em 320px', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 })
+  for (const path of ['/', '/en']) {
+    await page.goto(path)
+    for (const id of blocks) {
+      await visit(page, id)
+      expect(await covered(page), `${path} ${id}`).toEqual([])
+      // legível: o balão nunca vira uma coluna de uma palavra cortada
+      const width = await page.locator('.bubble').evaluate((bubble: HTMLElement) => (bubble.hidden ? null : bubble.offsetWidth))
+      if (width !== null) expect(width, `${path} ${id}`).toBeGreaterThanOrEqual(72)
+    }
+  }
+})
 
 test('o pulo agacha, sai do chão e amassa no pouso', async ({ page }) => {
   await open(page)

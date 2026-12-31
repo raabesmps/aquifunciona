@@ -41,7 +41,7 @@ for (const page of indexable) {
     const data = (await tab.locator('script[type="application/ld+json"]').textContent())!
     const graph = (JSON.parse(data) as { '@graph': Record<string, unknown>[] })['@graph']
     expect(graph.map((node) => node['@type'])).toEqual(['Person', 'WebSite'])
-    expect(graph[0]).toMatchObject({ name: profile.name, sameAs: [profile.linkedin, profile.github], knowsAbout: profile.mainStack })
+    expect(graph[0]).toMatchObject({ name: profile.name, sameAs: [profile.linkedin, profile.github, profile.devto, profile.medium], knowsAbout: profile.mainStack })
     expect(data).not.toMatch(/telephone|address|homeLocation/)
     expect(data).not.toContain(address)
   })

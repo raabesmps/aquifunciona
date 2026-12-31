@@ -4,6 +4,10 @@ import type { Dictionary } from './pt'
 export const en: Dictionary = {
   htmlLang: 'en',
   skipToContent: 'Skip to content',
+  writing: {
+    title: 'Beyond the code',
+    text: 'I write about software development, architecture, integrations, and the things I discover along the way.',
+  },
   contact: {
     title: "Let's talk?",
     text: "I'm open to remote software engineering opportunities, particularly in full-stack development, backend systems and integrations.",

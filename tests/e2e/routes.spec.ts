@@ -97,3 +97,12 @@ test('a troca de idioma preserva a página', async ({ page }) => {
   await page.getByRole('link', { name: 'Ler em português' }).click()
   await expect(page).toHaveURL('/devplay')
 })
+
+test('os endereços antigos dos currículos redirecionam para os novos', async ({ request }) => {
+  for (const lang of ['pt', 'en']) {
+    const old = await request.get(`/assets/docs/cv-raabe-sampaio-${lang}.pdf`, { maxRedirects: 0 })
+    expect(old.status()).toBe(301)
+    expect(old.headers()['location']).toBe(`/cv/cv-raabe-sampaio-${lang}.pdf`)
+    expect((await request.get(`/assets/docs/cv-raabe-sampaio-${lang}.pdf`)).headers()['content-type']).toBe('application/pdf')
+  }
+})

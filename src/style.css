@@ -553,7 +553,8 @@ h4 {
   --on-sec: var(--on-plum);
 }
 
-.sec-stack {
+.sec-stack,
+.sec-writing {
   --sec: var(--pink);
   --on-sec: var(--on-pink);
 }
@@ -711,6 +712,20 @@ h4 {
 .cat-hopper[data-side='right'] .bubble {
   left: calc(100% + 4px);
   border-bottom-left-radius: 0;
+}
+
+/* sem largura ao lado: o mesmo balão, acima, abrindo para o lado livre */
+.cat-hopper[data-bubble='above'] .bubble {
+  bottom: calc(100% + 4px);
+  max-width: 9.5rem;
+}
+
+.cat-hopper[data-bubble='above'][data-side='left'] .bubble {
+  right: 0;
+}
+
+.cat-hopper[data-bubble='above'][data-side='right'] .bubble {
+  left: 0;
 }
 
 .bubble[hidden] {
@@ -1112,6 +1127,35 @@ details.more > summary {
   font-size: var(--t-xs);
 }
 
+/* publicações: compacta, texto e dois links na mesma ficha */
+.writing {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+}
+
+.writing p {
+  flex: 1 1 20rem;
+  max-width: var(--measure);
+  margin: 0;
+}
+
+.writing .contacts {
+  flex: 1 1 16rem;
+  max-width: 22rem;
+}
+
+.writing .contacts a {
+  font-size: var(--t-sm);
+}
+
+.writing .contacts .icon {
+  width: 24px;
+  height: 24px;
+}
+
 /* contato: uma frase e quatro ações com nome; não é um segundo hero */
 .talk {
   border-top: 6px solid var(--orange);
@@ -1456,6 +1500,13 @@ details.more > summary {
 
 }
 
+/* em 320px o balão de "Experiência" fica alto e alcançava o "Mais projetos" */
+@media (max-width: 22rem) {
+  .sec-experience .head {
+    margin-top: 4.5rem;
+  }
+}
+
 /* telas estreitas: menos folga na barra */
 /* antes de quebrar a marca, a barra abre espaço: menos folga e letra um pouco menor */
 @media (max-width: 26rem) {
@@ -1489,6 +1540,11 @@ details.more > summary {
 
   .talk {
     padding-inline: var(--s15);
+  }
+
+  /* o balão sobe acima do título: mais respiro para não cobrir os links da seção anterior */
+  .sec-contact .head {
+    margin-top: 4.5rem;
   }
 
   /* o título mais longo precisa deixar lugar para o gato na mesma linha */

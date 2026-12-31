@@ -21,6 +21,8 @@ export interface Profile {
   about: Text
   linkedin: string
   github: string
+  devto: string
+  medium: string
   website: string
   languages: readonly Text[]
 }

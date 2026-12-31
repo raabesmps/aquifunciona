@@ -45,6 +45,9 @@ export async function startServer({ port = 4173, root = 'dist' } = {}) {
 
   const server = createServer(async (request, response) => {
     const path = decodeURIComponent(new URL(request.url, 'http://localhost').pathname)
+    const moved = (config.redirects ?? []).find((r) => r.status === 301 && matches(r.from, path))
+    if (moved) return response.writeHead(301, { Location: moved.to }).end()
+
     const trimmed = path.replace(/\/+$/, '')
     const candidates = trimmed ? [trimmed, `${trimmed}.html`, `${trimmed}/index.html`] : ['/index.html']
 

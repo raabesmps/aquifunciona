@@ -5,6 +5,10 @@
 export const pt = {
   htmlLang: 'pt-BR',
   skipToContent: 'Pular para o conteúdo',
+  writing: {
+    title: 'Além do código',
+    text: 'Escrevo sobre desenvolvimento de software, arquitetura, integrações e as coisas que descubro enquanto programo.',
+  },
   contact: {
     title: 'Vamos conversar?',
     text: 'Estou disponível para oportunidades remotas em desenvolvimento de software, especialmente em aplicações full stack, backend e integrações.',
