@@ -40,7 +40,7 @@ const jsonLd = (lang: Lang) =>
         jobTitle: profile.role[lang],
         description: about(lang),
         url: `${SITE}/`,
-        sameAs: [profile.linkedin, profile.github],
+        sameAs: [profile.linkedin, profile.github, profile.devto, profile.medium],
         knowsAbout: profile.mainStack,
         seeks: { '@type': 'Demand', name: profile.availability[lang] },
       },
@@ -103,6 +103,8 @@ export const llms = () => {
     `- [Site](${absolute(routeFor('home', lang).path)})`,
     `- [LinkedIn](${profile.linkedin})`,
     `- [GitHub](${profile.github})`,
+    `- [DEV.to](${profile.devto})`,
+    `- [Medium](${profile.medium})`,
     '',
   ]
   return [

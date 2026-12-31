@@ -7,7 +7,7 @@ export const experience: readonly Job[] = [
     role: { pt: 'Analista de Sistemas II', en: 'Systems Analyst II' },
     start: '2021-12',
     end: '2026-11',
-    focus: { pt: 'Desenvolvimento full stack', en: 'Full stack development' },
+    focus: { pt: 'Desenvolvimento full stack', en: 'Full-stack development' },
     mainTech: ['PHP', 'Laravel', 'Vue.js', 'RabbitMQ', 'Amazon SQS', 'Python'],
     tech: ['PHP', 'Laravel', 'Vue.js', 'Vindi', 'eNotas', 'RabbitMQ', 'Amazon SQS', 'Python', 'Apache Airflow', 'Figma', 'Sentry', 'Grafana', 'OpenAI', 'Claude Code', 'PHPUnit', 'GitLab CI/CD', 'Azure DevOps'],
     highlights: [
@@ -90,7 +90,7 @@ export const experience: readonly Job[] = [
       },
       {
         pt: 'Criei um editor de campanhas integrado à API da Locaweb. Modernizei a plataforma de e-mail marketing e gerenciei a infraestrutura SMTP.',
-        en: 'Created a campaign editor integrated with the Locaweb API. Modernised the email marketing platform and managed the SMTP infrastructure.',
+        en: 'Created a campaign editor integrated with the Locaweb API. Modernized the email marketing platform and managed the SMTP infrastructure.',
       },
       {
         pt: 'Investiguei as causas de bounces e refinei os fluxos de disparo de e-mails, melhorando a taxa de entrega.',
@@ -98,11 +98,11 @@ export const experience: readonly Job[] = [
       },
       {
         pt: 'Processei arquivos CSV de contatos em lotes para limitar o consumo de memória. Modelei tabelas, otimizei consultas SQL e implementei paginação nos sistemas de reservas.',
-        en: 'Processed contact CSV files in batches to limit memory use. Modelled tables, optimised SQL queries and implemented pagination in the booking systems.',
+        en: 'Processed contact CSV files in batches to limit memory use. Modeled tables, optimized SQL queries and implemented pagination in the booking systems.',
       },
       {
         pt: 'Desenvolvi temas e plugins personalizados em WordPress e componentes que permitiam aos clientes montar páginas. Mantive um CMS proprietário usado por mais de 50 sites ativos.',
-        en: 'Developed custom WordPress themes and plugins and components that let clients assemble pages. Maintained an in-house CMS used by more than 50 live sites.',
+        en: 'Developed custom WordPress themes, plugins and components that let clients assemble pages. Maintained an in-house CMS used by more than 50 live sites.',
       },
     ],
   },

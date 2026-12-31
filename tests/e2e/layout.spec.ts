@@ -207,3 +207,43 @@ test('sem JavaScript o endereço continua legível e o botão de copiar não apa
   await expect(page.locator('.copy')).toBeHidden()
   await context.close()
 })
+
+for (const [path, title] of [['/', 'Além do código'], ['/en', 'Beyond the code']] as const) {
+  for (const width of [320, 390, 1280]) {
+    test(`publicações: entre formação e contato, com os dois canais, em ${path} a ${width}px`, async ({ page, browserName }) => {
+      await page.setViewportSize({ width, height: 800 })
+      await page.goto(path)
+      expect(await page.locator('main > section').evaluateAll((nodes) => nodes.slice(-3).map((n) => n.querySelector('h2')!.id))).toEqual(['education', 'writing', 'contact'])
+      const section = page.locator('.sec-writing')
+      await expect(section.getByRole('heading', { name: title })).toBeVisible()
+      await expect(section.getByRole('link', { name: 'DEV.to' })).toHaveAttribute('href', 'https://dev.to/raabesmps')
+      await expect(section.getByRole('link', { name: 'Medium' })).toHaveAttribute('href', 'https://medium.com/@raabesmps')
+      await expect(section.locator('a svg')).toHaveCount(2)
+      for (const box of await boxes(page, '.writing .contacts a')) expect(box.height).toBeGreaterThanOrEqual(44)
+      expect(await section.locator('a, p, h2').evaluateAll((nodes) => nodes.filter((n) => n.clientWidth && n.scrollWidth > n.clientWidth + 1).length)).toBe(0)
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0)
+
+      await section.getByRole('link', { name: 'DEV.to' }).focus()
+      // o WebKit não leva o Tab a links (é opção do Safari): nele confere-se só que o link aceita foco
+      if (browserName === 'webkit') await section.getByRole('link', { name: 'Medium' }).focus()
+      else await page.keyboard.press('Tab')
+      await expect(section.getByRole('link', { name: 'Medium' })).toBeFocused()
+    })
+  }
+}
+
+test('a página não pede nada a DEV.to nem a Medium, e os perfis estão nos dados estruturados', async ({ page }) => {
+  const outside: string[] = []
+  page.on('request', (request) => {
+    if (/dev\.to|medium\.com/.test(request.url())) outside.push(request.url())
+  })
+  await page.goto('/')
+  await page.locator('.sec-writing').scrollIntoViewIfNeeded()
+  await page.waitForLoadState('networkidle')
+  expect(outside).toEqual([])
+  const data = await page.locator('script[type="application/ld+json"]').textContent()
+  for (const url of ['https://dev.to/raabesmps', 'https://medium.com/@raabesmps']) {
+    expect(data).toContain(url)
+    expect(await (await page.request.get('/llms.txt')).text()).toContain(url)
+  }
+})

@@ -7,7 +7,7 @@ const same = (name: string) => ({ pt: name, en: name })
 
 // Textos do currículo da Raabe. O do Erilea também aparece na página.
 const mesCertoText = {
-  pt: 'Desenvolvi um plugin WordPress que gera melhor mês, atrações, mapa e roteiro de qualquer cidade com dados abertos, cache e fallback. Tem 41 testes PHPUnit no CI e checagem de contraste WCAG nas cores do tema.',
+  pt: 'Desenvolvi um plugin WordPress que gera o melhor mês, atrações, mapa e roteiro de qualquer cidade com dados abertos, cache e fallback. Tem 41 testes PHPUnit no CI e checagem de contraste WCAG nas cores do tema.',
   en: 'Built a WordPress plugin that generates the best month, attractions, map and itinerary for any city using open data, caching and fallback. It has 41 PHPUnit tests in CI and checks theme colors for WCAG contrast.',
 }
 const studyplanText = {
@@ -38,17 +38,17 @@ export const projects: readonly Project[] = [
     story: {
       challenge: {
         pt: 'Agências montam à mão quando ir e o que fazer em cada destino.',
-        en: 'Agencies put together by hand when to go and what to do at each destination.',
+        en: 'Agencies work out by hand when to go and what to do at each destination.',
       },
       solution: {
-        pt: 'Plugin que gera melhor mês, atrações, mapa e roteiro com dados abertos, cache e fallback.',
-        en: 'A plugin that generates best month, attractions, map and itinerary using open data, caching and fallback.',
+        pt: 'Plugin que gera o melhor mês, atrações, mapa e roteiro com dados abertos, cache e fallback.',
+        en: 'A plugin that generates the best month, attractions, map and itinerary using open data, caching and fallback.',
       },
       outcome: {
         kind: 'result',
         text: {
           pt: '41 testes PHPUnit no CI, buscas em cache e cores do tema com checagem de contraste WCAG.',
-          en: '41 PHPUnit tests in CI, cached searches and theme colours checked for WCAG contrast.',
+          en: '41 PHPUnit tests in CI, cached searches and theme colors checked for WCAG contrast.',
         },
       },
     },

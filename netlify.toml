@@ -7,6 +7,17 @@
 [build.environment]
   NODE_VERSION = "26"
 
+# Os currículos mudaram de endereço: quem guardou o link antigo continua chegando.
+[[redirects]]
+  from = "/assets/docs/cv-raabe-sampaio-pt.pdf"
+  to = "/cv/cv-raabe-sampaio-pt.pdf"
+  status = 301
+
+[[redirects]]
+  from = "/assets/docs/cv-raabe-sampaio-en.pdf"
+  to = "/cv/cv-raabe-sampaio-en.pdf"
+  status = 301
+
 # 404 em inglês para URLs desconhecidas sob /en. As demais usam dist/404.html.
 [[redirects]]
   from = "/en/*"

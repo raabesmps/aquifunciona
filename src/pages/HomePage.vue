@@ -6,6 +6,7 @@ import ContactSection from '../components/ContactSection.vue'
 import JobList from '../components/JobList.vue'
 import ProjectList from '../components/ProjectList.vue'
 import TechChips from '../components/TechChips.vue'
+import WritingSection from '../components/WritingSection.vue'
 import { certificates, education } from '../content/education'
 import { formatStudy } from '../content/dates'
 import { heroProof } from '../content/metrics'
@@ -120,6 +121,8 @@ const itemName = (area: (typeof stack)[number], name: string) => area.items.find
       </div>
     </div>
   </section>
+
+  <WritingSection :lang="lang" />
 
   <ContactSection :lang="lang" />
 </template>

@@ -6,16 +6,16 @@ const same = (...names: string[]): Text[] => names.map((name) => ({ pt: name, en
 export const stack: readonly StackArea[] = [
   {
     id: 'back-end',
-    title: { pt: 'Backend e dados', en: 'Back-end and data' },
+    title: { pt: 'Backend e dados', en: 'Backend and data' },
     items: [
       ...same('PHP', 'Laravel', 'CodeIgniter', 'Node.js', 'Python', 'REST', 'GraphQL', 'OAuth 2.0'),
       ...same('MySQL', 'PostgreSQL', 'SQL Server', 'MongoDB', 'Redis'),
-      { pt: 'Modelagem relacional', en: 'Relational modelling' },
+      { pt: 'Modelagem relacional', en: 'Relational modeling' },
     ],
   },
   {
     id: 'front-end',
-    title: { pt: 'Frontend', en: 'Front-end' },
+    title: { pt: 'Frontend', en: 'Frontend' },
     items: [
       ...same('JavaScript', 'TypeScript', 'Vue.js', 'Nuxt.js', 'React', 'HTML', 'CSS', 'Tailwind CSS'),
       { pt: 'Acessibilidade', en: 'Accessibility' },

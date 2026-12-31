@@ -119,6 +119,18 @@ for (const [id, act, pose] of [
   }
 }
 
+// em 320px sobra pouco lado do título: vale o que se publica, as falas reais
+test('com as falas publicadas, o gato não cobre texto nem botão em 320px', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 })
+  for (const path of ['/', '/en']) {
+    await page.goto(path)
+    for (const id of blocks) {
+      await visit(page, id)
+      expect(await covered(page), `${path} ${id}`).toEqual([])
+    }
+  }
+})
+
 test('o pulo agacha, sai do chão e amassa no pouso', async ({ page }) => {
   await open(page)
   const cat = page.locator('.cat-hopper')
