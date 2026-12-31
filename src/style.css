@@ -714,6 +714,20 @@ h4 {
   border-bottom-left-radius: 0;
 }
 
+/* sem largura ao lado: o mesmo balão, acima, abrindo para o lado livre */
+.cat-hopper[data-bubble='above'] .bubble {
+  bottom: calc(100% + 4px);
+  max-width: 9.5rem;
+}
+
+.cat-hopper[data-bubble='above'][data-side='left'] .bubble {
+  right: 0;
+}
+
+.cat-hopper[data-bubble='above'][data-side='right'] .bubble {
+  left: 0;
+}
+
 .bubble[hidden] {
   display: none;
 }

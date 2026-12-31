@@ -22,6 +22,8 @@ const lasts: Record<Exclude<Act, 'stroll'>, number> = { lick: 2800, yarn: 3600, 
 /** Milissegundos por pixel andado, e o menor trecho que vale uma caminhada. */
 const PACE = 16
 const SHORTEST = 24
+/** Ao lado, com menos que isto o balão vira uma coluna: ele sobe para cima do gato. */
+const NARROWEST_LINE = 72
 
 function hopper(cat: HTMLElement, perches: HTMLElement[]) {
   const home = perches[0]!
@@ -50,14 +52,16 @@ function hopper(cat: HTMLElement, perches: HTMLElement[]) {
   }
   const translate = ({ x, y }: { x: number; y: number }) => `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`
 
-  /** O balão (e o novelo) ficam do lado oposto ao do pouso, onde sobra espaço. */
+  /** O balão (e o novelo) ficam do lado oposto ao do pouso, onde sobra espaço; sem espaço, o balão vai acima. */
   const aim = () => {
     const perch = current.getBoundingClientRect()
     const at = spot(current).left
     const side = at > perch.left + perch.width / 2 ? 'left' : 'right'
     cat.dataset.side = side
     const room = (side === 'left' ? at - perch.left : perch.right - at) - cat.offsetWidth / 2 - 10
-    bubble.style.maxWidth = `${Math.max(0, room)}px`
+    const above = room < NARROWEST_LINE
+    cat.dataset.bubble = above ? 'above' : 'beside'
+    bubble.style.maxWidth = above ? '' : `${room}px`
   }
 
   /** Onde ele está desenhado agora, mesmo no meio de um passo. */
