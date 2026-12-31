@@ -26,7 +26,7 @@ export const profile: Profile = {
   website: 'https://aquifunciona.dev.br',
   languages: [
     { pt: 'Português (nativo)', en: 'Portuguese (native)' },
-    { pt: 'Inglês (avançado, C2)', en: 'English (advanced, C2)' },
+    { pt: 'Inglês (proficiente, C2)', en: 'English (proficient, C2)' },
     { pt: 'Espanhol (intermediário)', en: 'Spanish (intermediate)' },
   ],
 }

@@ -2,7 +2,7 @@
 import { brandFor } from '../icons'
 import AppIcon from './AppIcon.vue'
 
-defineProps<{ items: readonly string[]; label: string; iconsOnly?: boolean; plain?: boolean }>()
+defineProps<{ items: readonly string[]; label: string; plain?: boolean }>()
 
 /** Sem ícone de marca, a ficha mostra as iniciais no mesmo quadrado. */
 const initials = (name: string) => {
@@ -12,16 +12,14 @@ const initials = (name: string) => {
 </script>
 
 <template>
-  <ul class="chips" :class="{ icons: iconsOnly }" :aria-label="label">
+  <ul class="chips" :aria-label="label">
     <li v-for="item in items" :key="item" :class="{ wide: item.length > 17 }">
-      <!-- botão para o nome aparecer também no toque e no teclado -->
-      <component :is="iconsOnly ? 'button' : 'span'" class="chip" :type="iconsOnly ? 'button' : undefined" :aria-label="iconsOnly ? item : undefined">
+      <span class="chip">
         <AppIcon v-if="brandFor(item)" :path="brandFor(item)!.path" />
         <span v-else-if="plain" class="dot" aria-hidden="true" />
-        <span v-else class="monogram" :data-initials="iconsOnly ? initials(item) : undefined" aria-hidden="true">{{ iconsOnly ? '' : initials(item) }}</span>
-        <span v-if="iconsOnly" class="tip" aria-hidden="true">{{ item }}</span>
-        <template v-else>{{ item }}</template>
-      </component>
+        <span v-else class="monogram" aria-hidden="true">{{ initials(item) }}</span>
+        {{ item }}
+      </span>
     </li>
   </ul>
 </template>

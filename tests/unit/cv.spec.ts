@@ -23,7 +23,7 @@ async function read(lang: Lang) {
 describe.each(['pt', 'en'] as Lang[])('currículo em PDF (%s)', (lang) => {
   it('confere com o conteúdo da página', async () => {
     const { text, pages } = await read(lang)
-    expect(pages).toBeLessThanOrEqual(3)
+    expect(pages).toBeLessThanOrEqual(2)
     expect(text).toContain(profile.name)
     expect(text).toContain(email)
     for (const job of experience) expect(text).toContain(job.company)

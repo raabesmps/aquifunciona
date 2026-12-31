@@ -14,7 +14,7 @@ Portfólio de Raabe Sampaio em duas portas: uma página para quem recruta e um l
 | `/en/devplay` | EN | DevPlay |
 | qualquer outra | PT ou EN (`/en/*`) | 404 com status 404 |
 
-A página de recrutadores já tem o layout, os dois temas e o gato; o livro do `/devplay` ainda vem. Os trechos marcados com `[PLACEHOLDER]` aguardam texto.
+A página de recrutadores está completa nos dois idiomas. O livro do `/devplay` ainda não foi escrito ([issue #6](https://github.com/raabesmps/aquifunciona/issues/6)): a rota abre, mas não é anunciada nem indexada.
 
 ## Conteúdo
 
@@ -54,6 +54,8 @@ Os testes barram telefone no site e no currículo. Há também uma lista de term
 ## Estrutura
 
 Vue 3, TypeScript e Vite. Sem router: cada rota é um HTML próprio, gerado por [`scripts/prerender.mjs`](scripts/prerender.mjs). Só o `/devplay` hidrata no navegador. Todas as páginas carregam [`public/theme.js`](public/theme.js), que aplica o tema claro ou escuro. As de recrutadores levam também um script pequeno e sem Vue ([`src/companion.ts`](src/companion.ts)), que leva o gato de bloco em bloco e carrega os vídeos; sem script a página continua completa.
+
+As imagens de compartilhamento e os ícones do site são gerados por `node scripts/make-images.mjs`; os arquivos resultantes são versionados. A investigação sobre o desempenho medido no CI está em [`docs/investigacoes/`](docs/investigacoes).
 
 As falas do gato ficam em [`src/content/catLines.ts`](src/content/catLines.ts) e só entram ali depois de aprovadas.
 

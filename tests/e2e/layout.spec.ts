@@ -169,3 +169,41 @@ test('no desktop o menu do celular não existe', async ({ page }) => {
   await expect(page.locator('.menu')).toBeHidden()
   await expect(page.locator('.bar > nav')).toBeVisible()
 })
+
+for (const [path, name, done] of [['/', 'Copiar endereço de e-mail', 'E-mail copiado.'], ['/en', 'Copy email address', 'Email copied.']] as const) {
+  test(`o e-mail aparece escrito e o botão copia, pelo teclado, em ${path}`, async ({ page }) => {
+    // a área de transferência de verdade exige permissão diferente em cada motor: aqui se confere o que é pedido
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, 'clipboard', { value: { writeText: async (text: string) => void (document.documentElement.dataset.clip = text) } })
+    })
+    await page.goto(path)
+    const address = (await page.locator('.mail').textContent())!
+    expect(address).toMatch(/^[^@ ]+@[^@ ]+\.com$/)
+    await expect(page.getByRole('link', { name: /Enviar e-mail|Send an email/ })).toHaveAttribute('href', `mailto:${address}`)
+    const button = page.getByRole('button', { name })
+    await button.focus()
+    await page.keyboard.press('Enter')
+    await expect(page.locator('.copy-status')).toHaveText(done)
+    await expect(page.locator('html')).toHaveAttribute('data-clip', address)
+    expect((await button.boundingBox())!.height).toBeGreaterThanOrEqual(44)
+  })
+}
+
+test('se o navegador recusa a cópia, o endereço fica selecionado', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText: () => Promise.reject(new Error('negado')) } })
+  })
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Copiar endereço de e-mail' }).click()
+  await expect(page.locator('.copy-status')).toContainText('selecionado')
+  expect(await page.evaluate(() => getSelection()!.toString())).toBe(await page.locator('.mail').textContent())
+})
+
+test('sem JavaScript o endereço continua legível e o botão de copiar não aparece', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false })
+  const page = await context.newPage()
+  await page.goto('/')
+  await expect(page.locator('.mail')).toBeVisible()
+  await expect(page.locator('.copy')).toBeHidden()
+  await context.close()
+})

@@ -109,12 +109,12 @@ describe.each(['pt', 'en'] as Lang[])('o conteúdo chega às duas páginas (%s)'
 it('o hero mostra os três números aprovados, com a redação exata', () => {
   const proof = heroProof
   expect(proof.map((item) => `${item.value.pt} ${item.label.pt}`)).toEqual([
-    '70% das novas compras via PIX e boleto',
+    '70% das novas compras via Pix e boleto',
     '5 mil clientes pagantes',
     '−60% em erros de agendamento por desconexão',
   ])
   expect(proof.map((item) => `${item.value.en} ${item.label.en}`)).toEqual([
-    '70% of new purchases via PIX and boleto',
+    '70% of new purchases via Pix and boleto',
     '5K paying customers',
     '−60% in scheduling errors due to disconnected accounts',
   ])
