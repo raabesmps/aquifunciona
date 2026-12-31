@@ -18,6 +18,23 @@
     // sem armazenamento, segue o sistema
   }
   addEventListener('DOMContentLoaded', paint)
+  // copiar o e-mail: recurso do próprio navegador; se ele recusar, deixa o texto selecionado
+  addEventListener('DOMContentLoaded', () => {
+    for (const button of document.querySelectorAll('[data-copy]')) button.hidden = false
+  })
+  addEventListener('click', async (event) => {
+    const button = event.target.closest?.('[data-copy]')
+    if (!button) return
+    const status = document.querySelector('.copy-status')
+    status.textContent = ''
+    try {
+      await navigator.clipboard.writeText(button.dataset.copy)
+      status.textContent = button.dataset.done
+    } catch {
+      getSelection().selectAllChildren(button.previousElementSibling)
+      status.textContent = button.dataset.fallback
+    }
+  })
   // menu do celular: fecha ao escolher um destino, ao tocar fora e com Esc
   const openMenu = () => document.querySelector('.menu[open]')
   addEventListener('click', (event) => {

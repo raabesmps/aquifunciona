@@ -131,6 +131,27 @@ test('o pulo agacha, sai do chão e amassa no pouso', async ({ page }) => {
   await expect(cat).toHaveAttribute('data-seen', /crouch.*jump.*land.*sit/)
 })
 
+test('com a página travada no meio do voo, o pouso ainda aparece', async ({ page }) => {
+  await open(page)
+  const cat = page.locator('.cat-hopper')
+  await cat.evaluate((element) => {
+    new MutationObserver(() => {
+      element.dataset.seen = `${element.dataset.seen ?? ''} ${element.dataset.state}`
+    }).observe(element, { attributeFilter: ['data-state'] })
+    // trava por mais que o voo inteiro, pouco depois de ele sair do chão
+    new MutationObserver((_, observer) => {
+      if (element.dataset.state !== 'jump') return
+      observer.disconnect()
+      setTimeout(() => {
+        const end = performance.now() + 900
+        while (performance.now() < end);
+      }, 100)
+    }).observe(element, { attributeFilter: ['data-state'] })
+  })
+  await visit(page, 'stack')
+  await expect(cat).toHaveAttribute('data-seen', /crouch.*jump.*land.*sit/)
+})
+
 for (const viewport of [{ width: 360, height: 640 }, { width: 1280, height: 800 }]) {
   const area = viewport.width < 700 ? '.menu' : '.bar > nav'
   test(`o gato vai junto para a seção escolhida no menu em ${viewport.width}px`, async ({ page }) => {
@@ -209,13 +230,19 @@ for (const viewport of [{ width: 360, height: 640 }, { width: 1280, height: 800 
     await expect(cat).toHaveAttribute('data-state', 'walk', { timeout: 30_000 })
     await expect(cat.locator('.walk')).toBeVisible()
     await expect(page.locator('.bubble')).toBeHidden()
+    // o passeio é parado e conferido em momentos fixos: máquina lenta não muda o que se mede
     const places = new Set<number>()
-    for (let step = 0; step < 5; step++) {
-      expect(await covered(page)).toEqual([])
+    for (const part of [0.05, 0.2, 0.35, 0.5, 0.65, 0.8, 0.95]) {
+      await cat.evaluate((element, fraction) => {
+        const walk = element.getAnimations()[0]!
+        walk.pause()
+        walk.currentTime = Number(walk.effect!.getTiming().duration) * fraction
+      }, part)
+      expect(await covered(page), `em ${part}`).toEqual([])
       places.add(Math.round((await cat.boundingBox())!.x))
-      await page.waitForTimeout(250)
     }
     expect(places.size).toBeGreaterThan(2)
+    await cat.evaluate((element) => element.getAnimations()[0]!.play())
     const steps = await cat.locator('.step-a, .step-b').evaluateAll((legs) => new Set(legs.map((leg) => getComputedStyle(leg).rotate)).size)
     expect(steps).toBeGreaterThan(1)
     await expect(cat).toHaveAttribute('data-state', 'sit', { timeout: 30_000 })

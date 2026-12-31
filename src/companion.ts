@@ -252,8 +252,15 @@ function hopper(cat: HTMLElement, perches: HTMLElement[]) {
       window.setTimeout(() => (cat.dataset.state = 'land'), duration * 0.8),
     ]
     jumping[0]!.onfinish = () => {
-      settle()
-      choose()
+      const arrive = () => {
+        settle()
+        choose()
+      }
+      if (cat.dataset.state !== 'jump' || still()) return arrive()
+      // com a página travada, o pulo acaba antes do relógio do pouso: o pouso aparece assim mesmo
+      for (const phase of phases) clearTimeout(phase)
+      cat.dataset.state = 'land'
+      phases = [window.setTimeout(arrive, duration * 0.2)]
     }
   }
 

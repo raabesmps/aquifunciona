@@ -26,6 +26,12 @@ const other: Lang = props.lang === 'pt' ? 'en' : 'pt'
         <li><a :href="profile.github"><AppIcon :path="glyphs.github" />GitHub</a></li>
         <li><a :href="cvPath(lang)" download><AppIcon :path="glyphs.download" />{{ t.labels.cvShort }}</a></li>
       </ul>
+      <p class="address">
+        <span class="mail">{{ email }}</span>
+        <!-- só aparece com script: sem ele, o endereço se seleciona à mão -->
+        <button type="button" class="copy" hidden :data-copy="email" :data-done="t.contact.copied" :data-fallback="t.contact.selected" :aria-label="t.contact.copyLabel">{{ t.contact.copy }}</button>
+      </p>
+      <p class="copy-status" role="status" />
       <p class="other-cv"><a :href="cvPath(other)" :hreflang="t.languageSwitch.lang" download>{{ t.contact.otherCv }}</a></p>
     </div>
   </section>
