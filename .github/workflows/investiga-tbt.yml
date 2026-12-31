@@ -1,0 +1,50 @@
+# Experimento da issue #20. Fica só nesta branch: não entra em PR nem muda o porteiro.
+name: Investiga TBT
+
+on:
+  push:
+    branches: [investiga/tbt]
+
+permissions:
+  contents: read
+
+jobs:
+  medir:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        braco: [base, aquece-lighthouse, aquece-chrome, sem-companion]
+        amostra: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Medir
+        env:
+          BRACO: ${{ matrix.braco }}
+        run: |
+          mkdir -p saida
+          (node scripts/serve.mjs > serve.log 2>&1 &)
+          timeout 30 sh -c 'until curl -sf http://localhost:4173/ >/dev/null; do sleep 1; done'
+          medir() { npx lighthouse "$1" --quiet --chrome-flags="--headless=new" --output=json --output-path="$2" "${@:3}"; }
+          case "$BRACO" in
+            aquece-lighthouse) medir 'data:text/html,<title>x</title><p>x</p>' saida/aquecimento.json || true ;;
+            aquece-chrome) google-chrome --headless=new --dump-dom about:blank > /dev/null ;;
+          esac
+          extra=()
+          if [ "$BRACO" = sem-companion ]; then extra=(--blocked-url-patterns='*companion*'); fi
+          medir http://localhost:4173/ saida/1.json --save-assets "${extra[@]}"
+          medir http://localhost:4173/ saida/2.json "${extra[@]}"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: tbt-${{ matrix.braco }}-${{ matrix.amostra }}
+          path: saida/
+          retention-days: 30
