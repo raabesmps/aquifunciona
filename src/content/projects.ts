@@ -6,6 +6,10 @@ const repo = (name: string) => `https://github.com/raabesmps/${name}`
 const same = (name: string) => ({ pt: name, en: name })
 
 // Textos do currículo da Raabe. O do Erilea também aparece na página.
+const mesCertoText = {
+  pt: 'Desenvolvi um plugin WordPress que gera melhor mês, atrações, mapa e roteiro de qualquer cidade com dados abertos, cache e fallback. Tem 41 testes PHPUnit no CI e checagem de contraste WCAG nas cores do tema.',
+  en: 'Built a WordPress plugin that generates the best month, attractions, map and itinerary for any city using open data, caching and fallback. It has 41 PHPUnit tests in CI and checks theme colors for WCAG contrast.',
+}
 const studyplanText = {
   pt: 'Implementei rotas no servidor para gerar planos de estudo com base em metas e prazos. Configurei a troca automática entre Gemini e Claude em caso de falha e desenvolvi o acompanhamento de progresso.',
   en: 'Implemented server routes that generate study plans from goals and deadlines. Set up automatic failover between Gemini and Claude and built progress tracking.',
@@ -28,6 +32,7 @@ export const projects: readonly Project[] = [
       en: 'A plugin showing the best month, attractions, map and itinerary for any city.',
     },
     tech: ['PHP 8', 'React', 'WordPress', 'PHPUnit'],
+    cv: { text: mesCertoText, tech: { pt: 'PHP 8, React e WordPress', en: 'PHP 8, React and WordPress' } },
     url: site('mes-certo'),
     repo: repo('mes-certo'),
     story: {

@@ -5,6 +5,7 @@ export const education: readonly Education[] = [
     id: 'anhembi',
     course: { pt: 'Engenharia de Software', en: 'Software Engineering' },
     institution: 'Anhembi Morumbi',
+    // atualizar em fevereiro de 2027: "início em" deixa de valer quando o curso começa
     start: '2027-02',
   },
   {

@@ -15,8 +15,8 @@ export const experience: readonly Job[] = [
     ],
     details: [
       {
-        pt: 'Implementei pagamentos via PIX e boleto, eliminando a dependência exclusiva do cartão de crédito e ampliando as possibilidades de conversão. Após a implementação, os novos meios de pagamento passaram a representar aproximadamente 70% das novas compras.',
-        en: 'Implemented PIX and boleto payment integrations, removing the platform\'s reliance on credit cards and expanding purchase opportunities. Following implementation, the new payment methods accounted for approximately 70% of new purchases.',
+        pt: 'Implementei pagamentos via Pix e boleto, eliminando a dependência exclusiva do cartão de crédito e ampliando as possibilidades de conversão. Após a implementação, os novos meios de pagamento passaram a representar aproximadamente 70% das novas compras.',
+        en: 'Implemented Pix and boleto payment integrations, removing the platform\'s reliance on credit cards and expanding purchase opportunities. Following implementation, the new payment methods accounted for approximately 70% of new purchases.',
       },
       {
         pt: 'Implementei a renovação de conexões de 10 plataformas sociais em 10 dias, automatizando a reconexão quando suportada por refresh tokens e notificando clientes nos demais casos. A solução contribuiu para uma redução de aproximadamente 60% nos erros de agendamento por desconexão, conforme acompanhamento de três meses via Power BI.',

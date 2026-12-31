@@ -3,7 +3,7 @@
 export const heroProof = [
   {
     value: { pt: '70%', en: '70%' },
-    label: { pt: 'das novas compras via PIX e boleto', en: 'of new purchases via PIX and boleto' },
+    label: { pt: 'das novas compras via Pix e boleto', en: 'of new purchases via Pix and boleto' },
   },
   {
     value: { pt: '5 mil', en: '5K' },
